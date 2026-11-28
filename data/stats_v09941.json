@@ -7,7 +7,7 @@
   {
    "id": "atk",
    "name": "ATK",
-   "unit": "",
+   "unit": "%",
    "base": "100",
    "rule": "Base 100 + every source added together.",
    "special": [

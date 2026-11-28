@@ -3205,11 +3205,11 @@ header h1 {
    v13 — IN-GAME ICONS, DAMAGE NUMBERS & MAGIC INDEX
    ========================================================================== */
 .ico { box-shadow: 0 0 0 1px rgba(216, 199, 142, 0.22); }
-.ico-sm { width: 18px; height: 18px; border-radius: 4px; margin-right: 5px; }
-.ico-chip { width: 18px; height: 18px; border-radius: 4px; margin-right: 6px; }
-.ico-recipe { width: 22px; height: 22px; border-radius: 5px; }
-.ico-md { width: 28px; height: 28px; border-radius: 6px; margin-right: 2px; }
-.ico-lg { width: 40px; height: 40px; border-radius: 8px; margin-right: 10px; }
+.ico.ico-sm { width: 18px; height: 18px; border-radius: 4px; margin-right: 5px; }
+.ico.ico-chip { width: 18px; height: 18px; border-radius: 4px; margin-right: 6px; }
+.ico.ico-recipe { width: 22px; height: 22px; border-radius: 5px; }
+.ico.ico-md { width: 28px; height: 28px; border-radius: 6px; margin-right: 2px; }
+.ico.ico-lg { width: 40px; height: 40px; border-radius: 8px; margin-right: 10px; }
 
 .recipe-plus { width: 12px; text-align: center; flex-shrink: 0; }
 .recipe-magic { overflow: hidden; text-overflow: ellipsis; }
@@ -3354,3 +3354,98 @@ header h1 {
 .ult-tag { font-family: var(--font-mono); font-size: 0.64rem; line-height: 1; padding: 3px 6px; border-radius: 5px; border: 1px solid var(--gold-border); color: var(--gold); background: var(--gold-bg); white-space: nowrap; }
 .card-meta { flex-wrap: wrap; }
 img.ico-combo { object-fit: cover; background: #000; }
+
+/* v15 — clickable artifacts, synergies, magics, classes + detail sheets */
+button.artifact-chip { font: inherit; font-size: 0.74rem; cursor: pointer; text-align: left; }
+button.artifact-chip:hover, .detail-link:hover, .detail-combo:hover { filter: brightness(1.25); }
+button.artifact-chip.is-current { box-shadow: 0 0 0 1px var(--gold) inset; }
+.entity-chip { border-color: var(--gold-border); color: var(--text-heading); }
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted rgba(216, 199, 142, 0.45);
+  text-underline-offset: 3px;
+}
+.detail-link > span { overflow: hidden; text-overflow: ellipsis; }
+.detail-link.effect-link { gap: 0; }
+.planner-slot-sub .detail-link { display: inline; }
+.planner-slot-sub .detail-link .ico { vertical-align: -4px; }
+.detail-link:focus-visible, button.artifact-chip:focus-visible, .detail-combo:focus-visible, .detail-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.ico.ico-xl { width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0; }
+.detail-head { display: flex; align-items: center; gap: 12px; margin: 2px 44px 14px 0; }
+.detail-head-text { min-width: 0; }
+.detail-kind { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.detail-section { margin-bottom: 14px; }
+.detail-section .modal-mechanics-title { margin-bottom: 6px; }
+.detail-text { font-size: 0.84rem; line-height: 1.5; color: var(--buff-blue); }
+.detail-text.penalty { color: var(--mat-crimson); }
+.detail-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.detail-syn { padding: 8px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.detail-syn-text { font-size: 0.78rem; color: var(--text); margin: 4px 0 6px; line-height: 1.45; }
+.detail-traits { display: flex; flex-direction: column; gap: 6px; }
+.magic-trait.is-highlight { border-color: var(--gold); background: var(--gold-bg); box-shadow: 0 0 0 1px var(--gold-border) inset; }
+.detail-combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.detail-combo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+.detail-combo img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+.detail-combo-sub { font-size: 0.64rem; color: var(--text-muted); }
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+/* v15 review fixes */
+.modal-body > .detail-back:first-child { margin-top: 14px; }
+.modal-body > .detail-head:first-child { margin-top: 18px; }
+.modal-body > .detail-back:first-child + .modal-hero { margin-top: 0; }
+.planner-slot-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.55; }
+.num-label .stat-flag { margin-left: 6px; }
+.num-bar-name .detail-link { max-width: 100%; }
+.stat-source-name .detail-link { min-width: 0; }
+.planner-slot-sub { display: flex; flex-direction: column; gap: 3px; line-height: 1.35; }
+.slot-magic-line { display: flex; align-items: flex-start; min-width: 0; }
+.slot-magic-line .detail-link { display: inline-flex; align-items: flex-start; }
+.slot-magic-line .detail-link .ico { vertical-align: 0; margin-top: 1px; }
+.slot-plus { width: 12px; flex-shrink: 0; color: var(--text-dim); }
+.slot-magic-line:first-child { padding-left: 12px; }
+@media (max-width: 420px) {
+  .planner-slot-card:not(.empty) { gap: 8px; padding-left: 10px; padding-right: 8px; }
+  .planner-slot-card:not(.empty) .planner-slot-thumb { width: 44px; height: 44px; }
+}

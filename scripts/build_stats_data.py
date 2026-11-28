@@ -15,7 +15,7 @@ OUT = CODE_DIR / "data" / "stats_v09941.json"
 # (id, name, unit, base, rule, special multipliers, [(source, value, flag)], sheet total)
 U, E = "unrealistic", "estimate"
 STATS = [
-    ("atk", "ATK", "", "100", "Base 100 + every source added together.",
+    ("atk", "ATK", "%", "100", "Base 100 + every source added together.",
      ["Titan's Power: x1.5 on the total"],
      [("Subject (Arcanist)", 2), ("Class (Arcanist)", 5), ("Research (Intelligence)", 30), ("Research (Growth)", 25),
       ("Green Passive", 50), ("Yellow Passive", 27), ("Arcana", 15), ("War Magic", 8), ("Adrenaline", 5),
