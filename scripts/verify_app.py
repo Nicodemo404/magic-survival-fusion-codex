@@ -331,6 +331,31 @@ def check_magics_and_icons(ids):
                 if c[part]["magic_id"] not in mids:
                     err(f"{c['id']}: {part} magic '{c[part]['magic_id']}' missing from magics_v09941.json")
 
+    # v14: every ultimate (community data-mine) points at a real combination and class / test subject
+    cs_doc = load_json("classes_subjects_v09941.json") or {}
+    cls_ids = {c["id"] for c in cs_doc.get("classes", [])}
+    sub_ids = {s["id"] for s in cs_doc.get("subjects", [])}
+    ults = mg.get("ultimates", [])
+    if not ults:
+        warn("magics: no ultimates list")
+    for u in ults:
+        if ids is not None and u.get("combination_id") not in ids:
+            err(f"ultimates: {u.get('ultimate')} -> unknown combination '{u.get('combination_id')}'")
+        if u.get("required_class_id") and u["required_class_id"] not in cls_ids:
+            err(f"ultimates: {u.get('ultimate')} -> unknown class '{u['required_class_id']}'")
+        if u.get("required_subject_id") and u["required_subject_id"] not in sub_ids:
+            err(f"ultimates: {u.get('ultimate')} -> unknown subject '{u['required_subject_id']}'")
+        if not u.get("required_class_id") and not u.get("required_subject_id"):
+            warn(f"ultimates: {u.get('ultimate')} has no class or subject requirement")
+    stats = load_json("stats_v09941.json")
+    if stats:
+        for s in stats.get("stats", []):
+            if not s.get("sources"):
+                err(f"stats: '{s.get('id')}' has no sources")
+            for x in s.get("sources", []):
+                if not isinstance(x.get("value"), (int, float)):
+                    err(f"stats: '{s.get('id')}' source '{x.get('source')}' has a non-numeric value")
+
     icon_dir = CODE_DIR / "assets" / "icons"
     css_path = icon_dir / "icons.css"
     if not css_path.exists():

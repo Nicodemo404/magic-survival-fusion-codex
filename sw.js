@@ -1,6 +1,6 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v13';
+const CACHE_NAME = 'ms-codex-v09941-v14';
 
 const APP_SHELL = [
   './',
@@ -13,6 +13,7 @@ const APP_SHELL = [
   './data/classes_subjects_v09941.json',
   './data/artifacts_v09941.json',
   './data/magics_v09941.json',
+  './data/stats_v09941.json',
   './assets/icons/icons.css',
   './assets/icons/magic.webp',
   './assets/icons/artifact.webp',

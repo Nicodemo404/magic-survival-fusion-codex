@@ -18,9 +18,9 @@
   };
 
   const CACHE_PREFIX = 'ms-codex-';
-  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v13';
+  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v14';
   // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
-  const APP_SHELL_ASSET_COUNT = 20;
+  const APP_SHELL_ASSET_COUNT = 21;
 
   // --- Build Planner Slot Rules ---
   const BASE_SLOT_LEVELS = [25, 50, 75];
@@ -131,6 +131,7 @@
     classesData: null,
     artifactsData: null,
     magicsData: null,
+    statsData: null,
     comboMap: new Map(),
     magicMap: new Map(),
     elementMap: new Map(),
@@ -249,6 +250,10 @@
   }
 
   // Small in-game icon from the generated sprite sheets (assets/icons/icons.css): kind = magic|artifact|synergy|class|subject
+  function getUltimate(comboId) {
+    return (state.magicsData?.ultimates || []).find(u => u.combination_id === comboId) || null;
+  }
+
   function iconHtml(kind, id, extraClass = '') {
     if (!id) return '';
     return `<span class="ico ico-${kind} ico-${kind}-${escapeHtml(String(id))}${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"></span>`;
@@ -890,7 +895,8 @@
           combo.material.attribute,
           ...(combo.mechanics || []),
           ...(combo.buffs || []),
-          ...(combo.penalties || [])
+          ...(combo.penalties || []),
+          getUltimate(combo.id)?.ultimate || ''
         ].join(' ').toLowerCase();
 
         if (!deepCorpus.includes(q)) return false;
@@ -1035,6 +1041,7 @@
             </div>
             <div class="card-meta">
               <span class="cat-tag ${catClass}">${catLabel}</span>
+              ${getUltimate(combo.id) ? `<span class="ult-tag" title="Ultimate">Ult · ${escapeHtml(getUltimate(combo.id).ultimate)}</span>` : ''}
               ${isConflict ? '<span class="conflict-tag">Shares a magic with your build</span>' : ''}
             </div>
             <div class="card-recipe">
@@ -2006,10 +2013,25 @@
       }
     }
 
-    const ult = (state.magicsData.ultimate_checks || []).find(u => u.combination_id === combo.id);
+    const ult = getUltimate(combo.id);
     if (ult) {
-      rows.push(row(`Ultimate ${escapeHtml(ult.ultimate)} ×${formatNumber(ult.ultimate_multiplier)}`, formatNumber(ult.computed_base_damage), 'num-key'));
-      rows.push(`<div class="num-note">${ult.match ? 'Matches' : 'Differs from'} the community-published base damage (${formatNumber(ult.published_base_damage)}).</div>`);
+      const multText = ult.multiplier ? ` ×${formatNumber(ult.multiplier)}${ult.multiplier_max ? `–${formatNumber(ult.multiplier_max)}` : ''}` : '';
+      const hasComputed = ult.computed_base_damage !== null && ult.computed_base_damage !== undefined;
+      rows.push(row(`Ultimate ${escapeHtml(ult.ultimate)}${multText}`, hasComputed ? formatNumber(ult.computed_base_damage) : '—', 'num-key'));
+      const reqCls = ult.required_class_id ? state.classMap.get(ult.required_class_id) : null;
+      const reqSub = ult.required_subject_id ? state.subjectMap.get(ult.required_subject_id) : null;
+      if (reqCls) rows.push(row('Ultimate needs class', `${iconHtml('class', reqCls.id, 'ico-sm')}${escapeHtml(reqCls.name)}`));
+      if (reqSub) rows.push(row('Ultimate needs test subject', `${iconHtml('subject', subjectIconId(reqSub), 'ico-sm')}${escapeHtml(reqSub.name)}`));
+      if (ult.description) rows.push(`<div class="num-note num-ult-desc">${escapeHtml(ult.description)}</div>`);
+      const pub = Array.isArray(ult.published_base_damage) ? ult.published_base_damage.map(formatNumber).join('–') : formatNumber(ult.published_base_damage);
+      const notes = [];
+      if (ult.published_base_damage !== null && ult.published_base_damage !== undefined) {
+        notes.push(hasComputed ? `${ult.match ? 'Matches' : 'Differs from'} the community-reported base damage (${pub}).` : `Community-reported base damage: ${pub}.`);
+      }
+      if (ult.note) notes.push(escapeHtml(ult.note));
+      if (ult.older_multiplier) notes.push(`Earlier community value: ×${formatNumber(ult.older_multiplier)}.`);
+      notes.push(`Source: ${escapeHtml(ult.source)}.`);
+      rows.push(`<div class="num-note">${notes.join(' ')}</div>`);
     }
 
     // Same Main Magic: fusion base damage side by side (before traits, artifacts, class and ultimates)
@@ -2063,6 +2085,22 @@
     renderCombinations();
   }
 
+  // Per-level stat gains and the Enchant bonus of an active magic (community data-mine of the game files).
+  function renderLevelUpsHtml(m) {
+    const byLevel = new Map();
+    for (const u of m.level_ups || []) {
+      if (!byLevel.has(u.level)) byLevel.set(u.level, []);
+      byLevel.get(u.level).push(u.text);
+    }
+    if (byLevel.size === 0 && !(m.enchant || []).length) return '';
+    return `
+      <div class="magic-levelups">
+        <div class="magic-sub-title">Level-ups</div>
+        ${[...byLevel].map(([lv, texts]) => `<div class="magic-lv-row"><span class="trait-lv">Lv.${lv}</span><span>${texts.map(escapeHtml).join(' · ')}</span></div>`).join('')}
+        ${(m.enchant || []).length ? `<div class="magic-lv-row"><span class="trait-lv">Enchant</span><span>${m.enchant.map(escapeHtml).join(' · ')}</span></div>` : ''}
+      </div>`;
+  }
+
   function renderMagicIndex() {
     const filterRow = document.getElementById('magic-kind-filters');
     const list = document.getElementById('magic-index-list');
@@ -2071,11 +2109,12 @@
     const kinds = [
       { id: 'active', label: 'Active' },
       { id: 'passive', label: 'Passive' },
-      { id: 'special', label: 'Special Passive' }
+      { id: 'special', label: 'Special Passive' },
+      { id: 'talent', label: 'Talents' }
     ];
     filterRow.innerHTML = kinds.map(k => `
       <button type="button" class="filter-chip ${selectedMagicKind === k.id ? 'active' : ''}" data-magic-kind="${k.id}">
-        <span>${k.label} (${magics.filter(m => m.kind === k.id).length})</span>
+        <span>${k.label} (${k.id === 'talent' ? (state.magicsData.research_talents || []).length : magics.filter(m => m.kind === k.id).length})</span>
       </button>
     `).join('');
     filterRow.querySelectorAll('.filter-chip').forEach(btn => {
@@ -2084,6 +2123,20 @@
         renderMagicIndex();
       });
     });
+
+    if (selectedMagicKind === 'talent') {
+      list.innerHTML = (state.magicsData.research_talents || []).map(t => `
+        <div class="magic-entry talent">
+          <div class="magic-entry-head">
+            <div class="magic-entry-title">
+              <span class="magic-entry-name">${escapeHtml(t.name)}</span>
+              <span class="magic-entry-sub">Max Lv.${t.max_level}${t.note ? ` · ${escapeHtml(t.note)}` : ''}</span>
+            </div>
+          </div>
+          <div class="magic-effect">Per level: ${escapeHtml(t.per_level)}</div>
+        </div>`).join('') + '<div class="num-source">Talent (Research) values per level, from the community data-mine of the game files.</div>';
+      return;
+    }
 
     const inCombos = new Set(state.db.combinations.flatMap(c => [c.main.magic_id, c.material.magic_id]));
     const items = magics.filter(m => m.kind === selectedMagicKind);
@@ -2121,6 +2174,7 @@
           <div class="magic-entry-body">
             ${m.description ? `<div class="magic-desc">${escapeHtml(m.description)}</div>` : ''}
             <div class="magic-stat-grid">${Object.entries(stats).map(([k, v]) => `<div class="magic-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}</div>
+            ${renderLevelUpsHtml(m)}
             ${(m.traits || []).map(t => `
               <div class="magic-trait">
                 <div class="magic-trait-head"><span class="trait-lv">Lv.${t.level}</span><strong>${escapeHtml(t.name)}</strong></div>
@@ -2139,6 +2193,77 @@
         viewFusionsFor(btn.dataset.magic);
       });
     });
+  }
+
+  // --- Codex Tab: Stat Sources & Stacking (community sheet "MS Stat Breakdown" by DolgerMS) ---
+  let selectedStat = 'atk';
+  let sourceIconIndex = null;
+  const normName = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+  function sourceIconHtml(name) {
+    if (!sourceIconIndex) {
+      sourceIconIndex = new Map();
+      const add = (n, kind, id) => { const k = normName(n); if (!sourceIconIndex.has(k)) sourceIconIndex.set(k, [kind, id]); };
+      state.artifactsData.artifacts.forEach(a => add(a.name, 'artifact', a.id));
+      state.artifactsData.synergies.forEach(s => add(s.name, 'synergy', s.id));
+      state.magicsData.magics.forEach(m => add(m.name, 'magic', m.id));
+      state.classesData.classes.forEach(c => add(c.name, 'class', c.id));
+    }
+    let m = name.match(/^(?:Active )?Class \((.+)\)$/);
+    if (m) {
+      const c = state.classesData.classes.find(x => normName(x.name) === normName(m[1]));
+      return c ? iconHtml('class', c.id, 'ico-sm') : '';
+    }
+    m = name.match(/^Subject \((.+)\)$/);
+    if (m) {
+      const s = state.classesData.subjects.find(x => normName(x.name) === normName(m[1]));
+      return s ? iconHtml('subject', subjectIconId(s), 'ico-sm') : '';
+    }
+    if (/^(Research|Base|DEM|Green Passive|Yellow Passive)\b/.test(name)) return '';
+    const combo = state.db.combinations.find(c => normName(c.name) === normName(name));
+    if (combo) return `<img class="ico ico-sm ico-combo" src="./assets/thumbs/${escapeHtml(combo.id)}.webp" alt="" draggable="false" />`;
+    const inner = (name.match(/\((.+)\)/) || [])[1];
+    const hit = sourceIconIndex.get(normName(name.replace(/\s*\(.*\)\s*$/, ''))) || (inner && sourceIconIndex.get(normName(inner)));
+    return hit ? iconHtml(hit[0], hit[1], 'ico-sm') : '';
+  }
+
+  function renderStatSources() {
+    const filterRow = document.getElementById('stat-filters');
+    const detail = document.getElementById('stat-detail');
+    if (!filterRow || !detail || !state.statsData) return;
+    const stats = state.statsData.stats;
+    filterRow.innerHTML = stats.map(s => `
+      <button type="button" class="filter-chip ${selectedStat === s.id ? 'active' : ''}" data-stat="${escapeHtml(s.id)}">
+        <span>${escapeHtml(s.name)}</span>
+      </button>
+    `).join('');
+    filterRow.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStat = btn.dataset.stat;
+        renderStatSources();
+      });
+    });
+
+    const s = stats.find(x => x.id === selectedStat) || stats[0];
+    const max = Math.max(...s.sources.map(x => x.value));
+    const unit = s.unit && s.unit.startsWith('%') ? '%' : '';
+    detail.innerHTML = `
+      <div class="stat-rule">
+        <div class="num-row"><span class="num-label">Base</span><span class="num-value">${escapeHtml(s.base)}</span></div>
+        <div class="stat-rule-text">${escapeHtml(s.rule)}</div>
+        ${s.special.map(x => `<div class="stat-rule-special">${escapeHtml(x)}</div>`).join('')}
+      </div>
+      <div class="stat-source-list">${s.sources.map(x => `
+        <div class="stat-source-row">
+          <span class="stat-source-name">${sourceIconHtml(x.source)}<span class="stat-source-text">${escapeHtml(x.source)}</span>${x.flag ? `<span class="stat-flag">${escapeHtml(x.flag)}</span>` : ''}</span>
+          <span class="num-bar-track"><span class="num-bar-fill" data-pct="${Math.max(3, Math.round(x.value / max * 100))}"></span></span>
+          <span class="num-bar-val">${formatNumber(x.value)}</span>
+        </div>`).join('')}
+      </div>
+      <div class="num-row num-key"><span class="num-label">Sheet total (every source at once)</span><span class="num-value">${formatNumber(s.sheet_total)}${unit}</span></div>
+      <div class="num-source">${escapeHtml(state.statsData.meta.note)}</div>
+    `;
+    applyBarWidths(detail);
   }
 
   // --- Setup Event Listeners ---
@@ -2329,12 +2454,13 @@
   // --- Initial Data Loader & App Bootstrap ---
   async function init() {
     try {
-      const [dbRes, taxRes, classesRes, artifactsRes, magicsRes] = await Promise.all([
+      const [dbRes, taxRes, classesRes, artifactsRes, magicsRes, statsRes] = await Promise.all([
         fetch('./data/combinations_v09941.json'),
         fetch('./data/filter_taxonomy_v09941.json'),
         fetch('./data/classes_subjects_v09941.json'),
         fetch('./data/artifacts_v09941.json'),
-        fetch('./data/magics_v09941.json')
+        fetch('./data/magics_v09941.json'),
+        fetch('./data/stats_v09941.json')
       ]);
 
       state.db = await dbRes.json();
@@ -2342,6 +2468,7 @@
       state.classesData = await classesRes.json();
       state.artifactsData = await artifactsRes.json();
       state.magicsData = await magicsRes.json();
+      state.statsData = await statsRes.json();
 
       for (const a of state.artifactsData.artifacts) state.artifactMap.set(a.id, a);
       for (const s of state.artifactsData.synergies) state.synergyMap.set(s.id, s);
@@ -2374,6 +2501,7 @@
       renderClassesDirectory();
       renderArtifactIndex();
       renderMagicIndex();
+      renderStatSources();
       observePinnedStrip();
       checkCacheStatus();
       updateOnlineIndicator();

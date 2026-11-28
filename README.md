@@ -13,7 +13,10 @@ Hosted on GitHub Pages with zero external runtime dependencies, self-contained a
 - Verified Game Data: 182 artifacts, 63 synergies, 24 classes and 25 test subjects transcribed from the v0.9941 in-game Encyclopedia, class-select and Test Subject screens, with a searchable Artifact & Synergy Index in the Codex tab.
 - In-Game Icons: 339 icons (55 magics, 182 artifacts, 63 synergies, 24 classes, 25 test subjects) cropped from the game, packed into 5 sprite sheets and shown next to every magic, artifact, synergy, class and test subject.
 - Damage Numbers: every combination shows its Main Magic's Encyclopedia base damage, the card's fusion multiplier, the resulting fusion base damage, the trait multiplier (separate tag) and, for ultimates, the ultimate value checked against the community-published numbers (17/17 match). Combinations sharing a Main Magic are compared side by side (base damage per hit only, not DPS).
-- Magic Index: all 21 active magics (base stats + Lv.4 / Lv.7 traits) and 34 passives / special passives from the in-game Encyclopedia.
+- Magic Index: all 21 active magics (base stats, Lv.4 / Lv.7 traits, per-level upgrades and Enchant), 34 passives / special passives and 22 talents.
+- Ultimates: all 24 ultimates with their required class (or test subject), multiplier and computed base damage, checked against community-reported values (20 match; the rest are not a flat multiplier).
+- Stat Sources & Stacking: every source of 17 stats (ATK, Amplify, All Magic Damage, Crit, Cooldown, Size, HP, ...) and how each stat stacks, from the community "MS Stat Breakdown" sheet by DolgerMS.
+- Community sources: level-ups, talents and ultimate classes come from the Magic Survival Calculator data-mine by SunlessDriedTomatoes, cross-checked against the in-game capture (base stats and traits match 100%).
 - Share and Export: Share builds via URL hash (#build=...) and copy formatted Markdown tables ready for r/magic_survival.
 - Offline PWA: Pre-cached app shell and assets via Service Worker with isolated storage scope. Code and data are network-first (always the latest version online, cached copy offline); images stay cache-first.
 - In-Game Card Inspector: Mechanics, buff stats, penalty stats, artifact scaling guidance, and full-resolution screenshot viewer.
@@ -26,6 +29,7 @@ Hosted on GitHub Pages with zero external runtime dependencies, self-contained a
 python scripts/prepare_assets.py --only <id>[,<id>]   # screenshots in ../Lvl -> assets/thumbs + assets/cards (.webp)
 python scripts/build_sw.py --cache ms-codex-v09941-vN  # resync sw.js precache list + bump cache key in sw.js & app.js
 python scripts/build_game_data.py                      # ../research/ingame_*.{json,md} + icons -> data/artifacts, classes_subjects, magics + assets/icons sprites
+python scripts/build_stats_data.py                     # community stat sheet -> data/stats_v09941.json
 python scripts/verify_app.py                           # data, asset, precache, cache-key and CSP integrity checks
 ```
 
@@ -45,7 +49,8 @@ Code/
 |   |-- filter_taxonomy_v09941.json
 |   |-- classes_subjects_v09941.json
 |   |-- artifacts_v09941.json
-|   `-- magics_v09941.json
+|   |-- magics_v09941.json
+|   `-- stats_v09941.json
 |-- assets/
 |   |-- icon-192.png
 |   |-- icon-512.png

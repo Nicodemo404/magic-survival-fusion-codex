@@ -3331,3 +3331,26 @@ header h1 {
   scrollbar-width: thin;
   scrollbar-color: var(--border-active) transparent;
 }
+
+/* v14 — ultimates, level-ups, talents, stat sources */
+.num-ult-desc { color: var(--text); }
+.magic-levelups { padding: 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+.magic-sub-title { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 4px; }
+.magic-lv-row { display: flex; gap: 8px; align-items: baseline; font-size: 0.78rem; color: var(--text); padding: 2px 0; line-height: 1.45; }
+.magic-lv-row .trait-lv { flex-shrink: 0; min-width: 3.4rem; text-align: center; }
+.magic-entry.talent .magic-effect { padding-left: 0; }
+.stat-rule { padding: 10px 12px; border: 1px solid var(--gold-border); border-radius: 12px; background: linear-gradient(180deg, var(--gold-bg), transparent 70%), var(--surface-2); margin: 10px 0; }
+.stat-rule .num-row { border-bottom: none; padding: 0; }
+.stat-rule-text { font-size: 0.8rem; color: var(--text); margin-top: 4px; line-height: 1.45; }
+.stat-rule-special { font-size: 0.78rem; color: var(--gold); margin-top: 4px; }
+.stat-source-list { display: flex; flex-direction: column; margin-bottom: 6px; }
+.stat-source-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(48px, 1fr) 3.2rem; gap: 8px; align-items: center; font-size: 0.78rem; padding: 3px 0; color: var(--text); }
+.stat-source-name { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; }
+.stat-source-text { overflow: hidden; text-overflow: ellipsis; }
+.stat-flag { margin-left: 6px; font-size: 0.6rem; padding: 0 4px; border: 1px solid var(--border-light); border-radius: 4px; color: var(--text-muted); flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; max-width: 6rem; }
+.stat-source-row .num-bar-fill { background: var(--gold); opacity: 0.7; }
+.stat-source-row .num-bar-val { color: var(--text-bright); }
+#stat-filters .filter-chip { white-space: nowrap; flex-shrink: 0; }
+.ult-tag { font-family: var(--font-mono); font-size: 0.64rem; line-height: 1; padding: 3px 6px; border-radius: 5px; border: 1px solid var(--gold-border); color: var(--gold); background: var(--gold-bg); white-space: nowrap; }
+.card-meta { flex-wrap: wrap; }
+img.ico-combo { object-fit: cover; background: #000; }

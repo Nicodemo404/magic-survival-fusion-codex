@@ -1016,16 +1016,14 @@
         "Amplify ATK by 7%",
         "Increase ATK by 7%",
         "Increase All Magic Damage by 7%"
-      ],
-      "transcription_note": "7% values read from a small in-game font"
+      ]
     },
     {
       "id": "asi",
       "name": "ASI",
       "rarity": "Special",
       "effects": [
-        "Increase ATK by 30%  (name rendered \"ASI\"",
-        "community calls an artifact \"AI Magic\")"
+        "Increase ATK by 30%"
       ]
     },
     {
@@ -1391,15 +1389,14 @@
       "effects": [
         "8% chance to instakill an enemy when dealing damage to it for the first time.",
         "Decrease the Max HP of all enemies by 13%"
-      ],
-      "transcription_note": "13% read from a small in-game font (could be 15%)"
+      ]
     },
     {
       "id": "iron_maiden",
       "name": "Iron Maiden",
       "rarity": "Legendary",
       "effects": [
-        "15% chance to cause an Explosion when killing an enemy. (Explosion Damage is 15% of the enemy's Max HP)"
+        "15% chance to cause an Explosion when killing an enemy. (Explosion Damage is 75% of the enemy's Max HP)"
       ]
     },
     {
@@ -1427,7 +1424,7 @@
         "ATK is Amplified by 1% per current level 2",
         "Current Level and Max Level increase by 5"
       ],
-      "transcription_note": "In-game text reads 'per current level 2' (likely a formatting glyph)"
+      "transcription_note": "In-game text reads 'per current level 2': ATK is Amplified by 1% per 2 levels (community sheet: 59% at Lv.118)"
     },
     {
       "id": "dna",
@@ -1680,7 +1677,7 @@
       "id": "necromancer",
       "name": "Necromancer",
       "effects": [
-        "Enemies killed by the effect of Reaper's Scythe Explode (Explosion Damage is 15% of the enemy's Max HP)"
+        "Enemies killed by the effect of Reaper's Scythe Explode (Explosion Damage is 75% of the enemy's Max HP)"
       ],
       "requires": [
         "reapers_scythe",
@@ -1707,7 +1704,7 @@
       "name": "Trickster",
       "effects": [
         "Criticals from Four-Leaf Clover activate the effect of Joker",
-        "Increase Critical Strike Rate by 1%"
+        "Increase Critical Strike Rate by 7%"
       ],
       "requires": [
         "joker",

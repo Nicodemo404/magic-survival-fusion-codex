@@ -1,0 +1,1172 @@
+{
+ "meta": {
+  "source": "MS Stat Breakdown (community spreadsheet by DolgerMS, updated 2026-09-29)",
+  "note": "Max value of every source per stat and how the stat stacks. Totals are the sheet's theoretical maximum with every source at once, not a reachable build. Green / Yellow Passive = normal / bonus passive levels; Research = Talents; DEM = Deus Ex Machina."
+ },
+ "stats": [
+  {
+   "id": "atk",
+   "name": "ATK",
+   "unit": "",
+   "base": "100",
+   "rule": "Base 100 + every source added together.",
+   "special": [
+    "Titan's Power: x1.5 on the total"
+   ],
+   "sources": [
+    {
+     "source": "Subject (Arcanist)",
+     "value": 2
+    },
+    {
+     "source": "Class (Arcanist)",
+     "value": 5
+    },
+    {
+     "source": "Research (Intelligence)",
+     "value": 30
+    },
+    {
+     "source": "Research (Growth)",
+     "value": 25
+    },
+    {
+     "source": "Green Passive",
+     "value": 50
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 27
+    },
+    {
+     "source": "Arcana",
+     "value": 15
+    },
+    {
+     "source": "War Magic",
+     "value": 8
+    },
+    {
+     "source": "Adrenaline",
+     "value": 5
+    },
+    {
+     "source": "Juggernaut",
+     "value": 10
+    },
+    {
+     "source": "Ruby",
+     "value": 12
+    },
+    {
+     "source": "Magic Scroll",
+     "value": 10
+    },
+    {
+     "source": "Spell Cape",
+     "value": 18
+    },
+    {
+     "source": "Bomb",
+     "value": 8
+    },
+    {
+     "source": "Diamond",
+     "value": 10
+    },
+    {
+     "source": "Mana Ore",
+     "value": 25
+    },
+    {
+     "source": "Wizard's Hat",
+     "value": 45,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Starlight",
+     "value": 7
+    },
+    {
+     "source": "ASI",
+     "value": 30
+    },
+    {
+     "source": "Cyborg",
+     "value": 50
+    },
+    {
+     "source": "Abyss",
+     "value": 91
+    },
+    {
+     "source": "Uranium",
+     "value": 100
+    },
+    {
+     "source": "Cube",
+     "value": 10
+    },
+    {
+     "source": "Dragon's Magic",
+     "value": 40
+    },
+    {
+     "source": "Gaia",
+     "value": 265.5
+    },
+    {
+     "source": "Red Dragon",
+     "value": 40
+    },
+    {
+     "source": "Oracle",
+     "value": 15
+    },
+    {
+     "source": "Nuclear",
+     "value": 81.7,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Monarch",
+     "value": 137,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "AGI",
+     "value": 100.8,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "War Machine",
+     "value": 20
+    },
+    {
+     "source": "Titan's Power",
+     "value": 546.5
+    }
+   ],
+   "sheet_total": 1940
+  },
+  {
+   "id": "amplify",
+   "name": "Amplify ATK",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up (separate multiplier tag from ATK).",
+   "special": [
+    "Dragon's Heart: x1.3 on the total"
+   ],
+   "sources": [
+    {
+     "source": "Active Class (Arcanist)",
+     "value": 10
+    },
+    {
+     "source": "Blood Magic",
+     "value": 10
+    },
+    {
+     "source": "Meisner Effect",
+     "value": 25
+    },
+    {
+     "source": "Overmind",
+     "value": 181.5,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Mana Circuit",
+     "value": 200,
+     "flag": "estimate"
+    },
+    {
+     "source": "Pyramid",
+     "value": 189,
+     "flag": "all synergies"
+    },
+    {
+     "source": "War Flag",
+     "value": 20
+    },
+    {
+     "source": "Magic Fountain",
+     "value": 100,
+     "flag": "no cap; 20,000 orbs assumed"
+    },
+    {
+     "source": "Starlight",
+     "value": 7
+    },
+    {
+     "source": "Merlin's Cape",
+     "value": 25
+    },
+    {
+     "source": "Necronomicon",
+     "value": 50
+    },
+    {
+     "source": "Hunter",
+     "value": 25
+    },
+    {
+     "source": "Jet Engine",
+     "value": 20
+    },
+    {
+     "source": "Plasma",
+     "value": 40
+    },
+    {
+     "source": "Akashic Record",
+     "value": 59,
+     "flag": "at Lv.118"
+    },
+    {
+     "source": "DNA",
+     "value": 53.3,
+     "flag": "at minute 175"
+    },
+    {
+     "source": "Sacrosanct",
+     "value": 75
+    },
+    {
+     "source": "Dragon's Magic",
+     "value": 40
+    },
+    {
+     "source": "Crown",
+     "value": 231,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Countess",
+     "value": 30
+    },
+    {
+     "source": "Red Dragon",
+     "value": 40
+    },
+    {
+     "source": "Zero to Hundred",
+     "value": 40
+    },
+    {
+     "source": "Chronos",
+     "value": 30,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Architect",
+     "value": 100
+    },
+    {
+     "source": "AGI",
+     "value": 100.8,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Dragon's Heart",
+     "value": 510.5
+    }
+   ],
+   "sheet_total": 2212
+  },
+  {
+   "id": "all_magic_damage",
+   "name": "All Magic Damage",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [
+    "Arbiter: x1.25 on the total"
+   ],
+   "sources": [
+    {
+     "source": "Scholar",
+     "value": 118
+    },
+    {
+     "source": "Mana Flame",
+     "value": 15
+    },
+    {
+     "source": "Starlight",
+     "value": 7
+    },
+    {
+     "source": "Halo",
+     "value": 30
+    },
+    {
+     "source": "Matrix",
+     "value": 100.8,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Creation",
+     "value": 50
+    },
+    {
+     "source": "Transcendence",
+     "value": 255
+    },
+    {
+     "source": "Red Dragon",
+     "value": 40
+    },
+    {
+     "source": "The Fifth Element",
+     "value": 50
+    },
+    {
+     "source": "Nymph",
+     "value": 100
+    },
+    {
+     "source": "Arbiter",
+     "value": 191.5
+    }
+   ],
+   "sheet_total": 957
+  },
+  {
+   "id": "crit_rate",
+   "name": "Critical Strike Rate",
+   "unit": "%",
+   "base": "3",
+   "rule": "Base 3% + every source added together.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Subject (Magician)",
+     "value": 1
+    },
+    {
+     "source": "Class (Magician)",
+     "value": 3
+    },
+    {
+     "source": "Research",
+     "value": 6
+    },
+    {
+     "source": "Green Passive",
+     "value": 15
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 9
+    },
+    {
+     "source": "Adrenaline",
+     "value": 5
+    },
+    {
+     "source": "Target",
+     "value": 6
+    },
+    {
+     "source": "Crow",
+     "value": 3
+    },
+    {
+     "source": "Radar",
+     "value": 9
+    },
+    {
+     "source": "Masked Ball",
+     "value": 5
+    },
+    {
+     "source": "Oculus",
+     "value": 20
+    },
+    {
+     "source": "Carnival",
+     "value": 16
+    },
+    {
+     "source": "Werewolf",
+     "value": 3
+    },
+    {
+     "source": "Cube",
+     "value": 5
+    },
+    {
+     "source": "Widowmaker",
+     "value": 10
+    },
+    {
+     "source": "Oracle",
+     "value": 5
+    },
+    {
+     "source": "Trickster",
+     "value": 7
+    }
+   ],
+   "sheet_total": 131
+  },
+  {
+   "id": "crit_damage",
+   "name": "Critical Strike Multiplier",
+   "unit": "%",
+   "base": "200",
+   "rule": "Base 200% + every source added together.",
+   "special": [
+    "Heartbreaker: x1.25 on the total"
+   ],
+   "sources": [
+    {
+     "source": "Green Passive",
+     "value": 45
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 45
+    },
+    {
+     "source": "Smite",
+     "value": 30
+    },
+    {
+     "source": "Rainbow",
+     "value": 30
+    },
+    {
+     "source": "Crow",
+     "value": 25
+    },
+    {
+     "source": "Watcher's Eye",
+     "value": 50
+    },
+    {
+     "source": "Siege Hammer",
+     "value": 20
+    },
+    {
+     "source": "Assassination",
+     "value": 40
+    },
+    {
+     "source": "Ballista",
+     "value": 50
+    },
+    {
+     "source": "Executioner's Ax",
+     "value": 100
+    },
+    {
+     "source": "Cube",
+     "value": 15
+    },
+    {
+     "source": "Widowmaker",
+     "value": 130
+    },
+    {
+     "source": "Oracle",
+     "value": 15
+    },
+    {
+     "source": "Heartbreaker",
+     "value": 198.8
+    }
+   ],
+   "sheet_total": 994
+  },
+  {
+   "id": "cooldown",
+   "name": "All Magic Cooldown",
+   "unit": "%",
+   "base": "0",
+   "rule": "Multiplicative: remaining cooldown = (1 - a) x (1 - b) x ... for every source.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 12
+    },
+    {
+     "source": "Subject (Archmage)",
+     "value": 1
+    },
+    {
+     "source": "Class (Archmage)",
+     "value": 3
+    },
+    {
+     "source": "Overmind",
+     "value": 35.4,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "DEM",
+     "value": 11.8,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Green Passive",
+     "value": 15
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 9
+    },
+    {
+     "source": "Silent Casting",
+     "value": 7
+    },
+    {
+     "source": "Magic Scroll",
+     "value": 3
+    },
+    {
+     "source": "Magic Grimoire",
+     "value": 5
+    },
+    {
+     "source": "Hourglass",
+     "value": 6
+    },
+    {
+     "source": "Harmony",
+     "value": 3
+    },
+    {
+     "source": "Diamond",
+     "value": 3
+    },
+    {
+     "source": "Black Cat",
+     "value": 9
+    },
+    {
+     "source": "AI Magic",
+     "value": 5
+    },
+    {
+     "source": "Accelerator",
+     "value": 44,
+     "flag": "Frenzy Rune, no Cloaking"
+    },
+    {
+     "source": "Ouroboros",
+     "value": 15
+    },
+    {
+     "source": "Cube",
+     "value": 5
+    },
+    {
+     "source": "Oracle",
+     "value": 5
+    },
+    {
+     "source": "Chronos",
+     "value": 5
+    }
+   ],
+   "sheet_total": 90
+  },
+  {
+   "id": "size",
+   "name": "All Magic Size",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [
+    "Amplifier: x1.28 on the total (not shown on the stat screen)"
+   ],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 12
+    },
+    {
+     "source": "Overmind",
+     "value": 60.5,
+     "flag": "unrealistic"
+    },
+    {
+     "source": "Subject (Black Mage)",
+     "value": 2
+    },
+    {
+     "source": "Class (Black Mage)",
+     "value": 3
+    },
+    {
+     "source": "War Magic",
+     "value": 8
+    },
+    {
+     "source": "Green Passive",
+     "value": 15
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 18
+    },
+    {
+     "source": "Gunpowder",
+     "value": 10
+    },
+    {
+     "source": "Bomb",
+     "value": 8
+    },
+    {
+     "source": "Uranium",
+     "value": 25
+    },
+    {
+     "source": "Cube",
+     "value": 5
+    },
+    {
+     "source": "Oracle",
+     "value": 5
+    },
+    {
+     "source": "Nuclear",
+     "value": 20
+    },
+    {
+     "source": "Amplifier",
+     "value": 53.6
+    }
+   ],
+   "sheet_total": 245
+  },
+  {
+   "id": "duration",
+   "name": "All Magic Duration",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 20
+    },
+    {
+     "source": "Green Passive",
+     "value": 30
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 27
+    },
+    {
+     "source": "Timekeeper",
+     "value": 12
+    },
+    {
+     "source": "Harp",
+     "value": 12
+    },
+    {
+     "source": "Harmony",
+     "value": 12
+    },
+    {
+     "source": "Pocket Watch",
+     "value": 24
+    },
+    {
+     "source": "Cube",
+     "value": 10
+    },
+    {
+     "source": "Oracle",
+     "value": 10
+    },
+    {
+     "source": "Steampunk",
+     "value": 12
+    }
+   ],
+   "sheet_total": 169
+  },
+  {
+   "id": "enemy_hp",
+   "name": "Enemy Max HP Reduction",
+   "unit": "%",
+   "base": "0",
+   "rule": "Multiplicative: enemy HP left = (1 - a) x (1 - b) x ...; Venom then raises the total reduction by x1.15. Damage multiplier = 1 / HP left.",
+   "special": [
+    "Venom: x1.15 on the total reduction"
+   ],
+   "sources": [
+    {
+     "source": "Priest",
+     "value": 3
+    },
+    {
+     "source": "Curse",
+     "value": 6
+    },
+    {
+     "source": "Sample",
+     "value": 3
+    },
+    {
+     "source": "Exorcism",
+     "value": 3
+    },
+    {
+     "source": "Basilisk",
+     "value": 10
+    },
+    {
+     "source": "Occult",
+     "value": 5
+    },
+    {
+     "source": "Genome Map",
+     "value": 20
+    },
+    {
+     "source": "Reaper's Scythe",
+     "value": 13
+    },
+    {
+     "source": "Holy Chest",
+     "value": 10
+    },
+    {
+     "source": "Wonderland",
+     "value": 9
+    }
+   ],
+   "sheet_total": 66.9
+  },
+  {
+   "id": "max_hp",
+   "name": "Max HP",
+   "unit": "%",
+   "base": "100 (200 HP)",
+   "rule": "Every source adds up; HP = 2 x total %.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research (Vitality)",
+     "value": 70
+    },
+    {
+     "source": "Research (Growth)",
+     "value": 25
+    },
+    {
+     "source": "Green Passive",
+     "value": 100
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 90
+    },
+    {
+     "source": "Guardian Angel",
+     "value": 30
+    },
+    {
+     "source": "Blood Pack",
+     "value": 30
+    },
+    {
+     "source": "Golem Core",
+     "value": 50
+    },
+    {
+     "source": "Diamond",
+     "value": 20
+    },
+    {
+     "source": "Second Heart",
+     "value": 50
+    },
+    {
+     "source": "Occult",
+     "value": 66.9
+    },
+    {
+     "source": "Gaia",
+     "value": 50
+    },
+    {
+     "source": "Cube",
+     "value": 20
+    },
+    {
+     "source": "DNA",
+     "value": 53.3,
+     "flag": "at minute 175"
+    },
+    {
+     "source": "Oracle",
+     "value": 30
+    },
+    {
+     "source": "Archangel",
+     "value": 100
+    }
+   ],
+   "sheet_total": 885
+  },
+  {
+   "id": "hp_regen",
+   "name": "HP Regen / sec",
+   "unit": "% Max HP",
+   "base": "0",
+   "rule": "Every source adds up, as % of Max HP per second.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 0.2
+    },
+    {
+     "source": "Priest",
+     "value": 0.3
+    },
+    {
+     "source": "Blood Pack",
+     "value": 0.3
+    },
+    {
+     "source": "Crucifix",
+     "value": 0.3
+    },
+    {
+     "source": "Holy Grail",
+     "value": 0.5
+    },
+    {
+     "source": "Rapture (Armageddon)",
+     "value": 0.1
+    },
+    {
+     "source": "Avalon",
+     "value": 0.1
+    },
+    {
+     "source": "Healing Factor",
+     "value": 0.5
+    }
+   ],
+   "sheet_total": 2.3
+  },
+  {
+   "id": "orb_recovery",
+   "name": "HP Orb Recovery",
+   "unit": "%",
+   "base": "15% Max HP",
+   "rule": "An orb heals 15% of Max HP; each source adds its % of that 15%.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Mandrake",
+     "value": 50
+    },
+    {
+     "source": "Green Passive",
+     "value": 50
+    },
+    {
+     "source": "Research",
+     "value": 35
+    },
+    {
+     "source": "Cube",
+     "value": 10
+    },
+    {
+     "source": "Oracle",
+     "value": 15
+    },
+    {
+     "source": "Elixir",
+     "value": 50
+    }
+   ],
+   "sheet_total": 46.5
+  },
+  {
+   "id": "damage_reduction",
+   "name": "Damage Reduction",
+   "unit": "%",
+   "base": "0",
+   "rule": "Multiplicative: damage taken = (1 - a) x (1 - b) x ... for every source.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 20
+    },
+    {
+     "source": "Subject (Bishop)",
+     "value": 2
+    },
+    {
+     "source": "Class (Bishop)",
+     "value": 5
+    },
+    {
+     "source": "Juggernaut",
+     "value": 15
+    },
+    {
+     "source": "Crucifix",
+     "value": 12
+    },
+    {
+     "source": "Dragonscale",
+     "value": 30
+    },
+    {
+     "source": "Mana Shield",
+     "value": 50
+    },
+    {
+     "source": "Aegis",
+     "value": 10
+    },
+    {
+     "source": "Sacrosanct",
+     "value": 25
+    },
+    {
+     "source": "Paladin",
+     "value": 5
+    }
+   ],
+   "sheet_total": 87
+  },
+  {
+   "id": "evasion",
+   "name": "Evasion",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 20
+    },
+    {
+     "source": "Subject (Jack o' Lantern)",
+     "value": 1
+    },
+    {
+     "source": "Shadow Cape",
+     "value": 10
+    },
+    {
+     "source": "Breeze",
+     "value": 8
+    },
+    {
+     "source": "Masked Ball",
+     "value": 5
+    },
+    {
+     "source": "Carnival",
+     "value": 5
+    }
+   ],
+   "sheet_total": 49
+  },
+  {
+   "id": "move_speed",
+   "name": "Movement Speed",
+   "unit": "%",
+   "base": "100",
+   "rule": "Base 100 + every source; Cloaking and Frenzy Rune are not shown on the stat screen.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 20
+    },
+    {
+     "source": "Green Passive",
+     "value": 20
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 18
+    },
+    {
+     "source": "Pioneer",
+     "value": 3
+    },
+    {
+     "source": "Adrenaline",
+     "value": 5
+    },
+    {
+     "source": "Broom",
+     "value": 10
+    },
+    {
+     "source": "Breeze",
+     "value": 8
+    },
+    {
+     "source": "Jet Engine",
+     "value": 5
+    },
+    {
+     "source": "Cube",
+     "value": 10
+    },
+    {
+     "source": "Oracle",
+     "value": 7.5
+    },
+    {
+     "source": "Cloaking",
+     "value": 20,
+     "flag": "hidden"
+    },
+    {
+     "source": "Frenzy Rune",
+     "value": 25,
+     "flag": "hidden"
+    }
+   ],
+   "sheet_total": 251.5
+  },
+  {
+   "id": "pickup_range",
+   "name": "Pickup Range",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 50
+    },
+    {
+     "source": "Subject (Archaeologist)",
+     "value": 5
+    },
+    {
+     "source": "Class (Archaeologist)",
+     "value": 20
+    },
+    {
+     "source": "Green Passive",
+     "value": 99
+    },
+    {
+     "source": "Yellow Passive",
+     "value": 90
+    },
+    {
+     "source": "Pioneer",
+     "value": 50
+    },
+    {
+     "source": "Spell Bag",
+     "value": 50
+    },
+    {
+     "source": "Lantern",
+     "value": 20
+    },
+    {
+     "source": "Oculus",
+     "value": 30
+    },
+    {
+     "source": "Clairvoyance",
+     "value": 100
+    },
+    {
+     "source": "Treasure Map",
+     "value": 30
+    },
+    {
+     "source": "Cube",
+     "value": 33
+    },
+    {
+     "source": "Oracle",
+     "value": 33
+    }
+   ],
+   "sheet_total": 610
+  },
+  {
+   "id": "mana",
+   "name": "Mana Acquisition",
+   "unit": "%",
+   "base": "0",
+   "rule": "Every source adds up.",
+   "special": [],
+   "sources": [
+    {
+     "source": "Research",
+     "value": 20
+    },
+    {
+     "source": "Active Class (Archaeologist)",
+     "value": 10
+    },
+    {
+     "source": "Class (Scholar)",
+     "value": 5
+    },
+    {
+     "source": "Subject (Scholar)",
+     "value": 2
+    },
+    {
+     "source": "Sapphire",
+     "value": 12
+    },
+    {
+     "source": "Aurora",
+     "value": 15
+    },
+    {
+     "source": "Owl",
+     "value": 10
+    },
+    {
+     "source": "Cube",
+     "value": 25
+    },
+    {
+     "source": "Genius",
+     "value": 25
+    },
+    {
+     "source": "Genie",
+     "value": 10
+    },
+    {
+     "source": "Soul Harvest (Cloaking)",
+     "value": 33
+    },
+    {
+     "source": "Material Synthesis (Magic Circle)",
+     "value": 15
+    }
+   ],
+   "sheet_total": 182
+  }
+ ]
+}

@@ -23,9 +23,9 @@ RARITY_ORDER = ["Normal", "Rare", "Epic", "Special", "Legendary"]
 
 # Annotations added while transcribing (not in-game text) -> (clean text, note)
 TRANSCRIPTION_NOTES = {
-    "  (digit 7 read from small font)": "7% values read from a small in-game font",
-    " (digit 13 vs 15 uncertain)": "13% read from a small in-game font (could be 15%)",
-    " (as rendered)": "In-game text reads 'per current level 2' (likely a formatting glyph)",
+    "  (digit 7 read from small font)": None,  # 7% confirmed by the community data-mine and the DolgerMS sheet
+    " (digit 13 vs 15 uncertain)": None,  # 13% confirmed by the community data-mine and the DolgerMS sheet
+    " (as rendered)": "In-game text reads 'per current level 2': ATK is Amplified by 1% per 2 levels (community sheet: 59% at Lv.118)",
     '  (name rendered "ASI"; community calls an artifact "AI Magic")': None,
 }
 PENALTY_MARKERS = (" (penalty, red)", " (penalty)")
@@ -232,6 +232,19 @@ def main():
 # ---------------------------------------------------------------- Magics, traits & combination numbers
 MAGICS_RAW = CODE_DIR.parent / "research" / "ingame_magics_raw.md"
 ICONS_SRC = CODE_DIR.parent / "research" / "icons"
+# Curated from the community Magic Survival Calculator data-mine (scratch script make_community_subset.py):
+# ultimate -> combination + required class (game files), spell level-ups, enchants, research talents.
+COMMUNITY_DATA = CODE_DIR.parent / "research" / "community_calculator_data.json"
+# Short, objective notes for ultimates that are not a flat multiplier (community-reported mechanics).
+ULTIMATE_NOTES = {
+    "Aura Blade": "6% chance of 5x damage at 0% Crit Rate, rising to 12% at 100% Crit Rate (x1.5 to x2 on average).",
+    "Darkness": "Every 2nd Cyclone cast combines; x4.25 is the average per cast.",
+    "Omega": "Cyclone duration turns into an end-of-life explosion; x5 is the total over one Cyclone.",
+    "Quantum Laser": "Damage = Arcane Ray base x (active rays)^2: 4 rays = 144, 7 rays = 441.",
+    "Inquisitor": "Reported as an 'up to' value.",
+    "Abaddon": "Reported at 8 Satellites; stacks with Nuclear Fusion's per-Satellite multiplier.",
+    "Hallucination": "Explosions chain 5 times (each 80% of the previous) and scale with Cloaking Duration.",
+}
 ICONS_OUT = CODE_DIR / "assets" / "icons"
 SPRITE_CELL = 64
 
@@ -242,10 +255,10 @@ ULTIMATE_CHECKS = [
     ("Nemesis", "demon_equation", 4, 186), ("Berserk", "frenzy", 3.5, 441),
     ("Death Storm", "lightning_bolts", 3, 540), ("Mega Tsunami", "great_flood", 9, 504),
     ("Zero Nova", "snowflake_blossom", 2, 576), ("Blitz", "origin_explosion", 2.25, 216),
-    ("Equilibrium", "avatar", 3.3, 165), ("Arc", "current_overload", 12, 480),
+    ("Equilibrium", "avatar", 3.3, 165), ("Arc", "heart_of_lightning", 12, 480),
     ("Giant Impact", "great_impact", 5, 900), ("Lockdown", "meisner_effect", 6, 36),
     ("Ascension", "gate", 3.5, 756), ("Core", "magnetic_field", 5, 175),
-    ("Cosmos", "genesis", 3.25, 683), ("Overlord", "age_of_the_sun", 2.5, 375),
+    ("Cosmos", "genesis", 3.25, 683), ("Overload", "age_of_the_sun", 2.5, 375),
     ("Terminator", "destroyer", 5.5, 545),
 ]
 
@@ -352,9 +365,45 @@ def build_magics(db):
                        "published_base_damage": published, "computed_base_damage": computed,
                        "match": computed is not None and abs(computed - published) <= max(1.0, published * 0.01)})
 
+    # Merge the community data-mine: every ultimate with its required class, spell level-ups and talents.
+    community = json.loads(COMMUNITY_DATA.read_text(encoding="utf-8")) if COMMUNITY_DATA.exists() else {}
+    for m in magics:
+        sp = community.get("spells", {}).get(m["id"])
+        if sp:
+            m["level_ups"] = sp["level_ups"]
+            m["enchant"] = sp["enchant"]
+    thread = {c["combination_id"]: c for c in checks}
+    ultimates = []
+    for u in community.get("ultimates", []):
+        cid = u["combination_id"]
+        t = thread.get(cid)
+        fb = numbers.get(cid, {}).get("fusion_base_damage")
+        mult = t["ultimate_multiplier"] if t else u.get("multiplier")
+        published = t["published_base_damage"] if t else u.get("reported_base_damage")
+        computed = round(fb * mult, 2) if fb and isinstance(mult, (int, float)) else None
+        first = published[0] if isinstance(published, list) else published
+        entry = {
+            "ultimate": u["ultimate"], "combination_id": cid, "description": u["description"],
+            "required_class_id": u["required_class_id"], "multiplier": mult,
+            "published_base_damage": published, "computed_base_damage": computed,
+            "match": (computed is not None and isinstance(first, (int, float))
+                      and abs(computed - first) <= max(1.0, first * 0.01)),
+            "source": "Discord thread" if t else "Community calculator",
+        }
+        if u.get("multiplier_max"):
+            entry["multiplier_max"] = u["multiplier_max"]
+        if u["ultimate"] == "Hallucination":
+            entry["required_subject_id"] = "subject_jack_o_lantern"
+        if t and isinstance(u.get("multiplier"), (int, float)) and u["multiplier"] != mult:
+            entry["older_multiplier"] = u["multiplier"]
+        if u["ultimate"] in ULTIMATE_NOTES:
+            entry["note"] = ULTIMATE_NOTES[u["ultimate"]]
+        ultimates.append(entry)
+
     doc = {
         "meta": {
             "game": "Magic Survival", "version": "v0.9941",
+            "community_source": (community.get("meta") or {}).get("source"),
             "source": "In-game Encyclopedia (Magic tab: base stats, traits, passives), captured 2026-11-28",
             "total_magics": len(magics),
             "counts": {k: sum(1 for m in magics if m["kind"] == k) for k in ("active", "passive", "special")},
@@ -365,6 +414,8 @@ def build_magics(db):
         "magics": magics,
         "combination_numbers": numbers,
         "ultimate_checks": checks,
+        "ultimates": ultimates,
+        "research_talents": community.get("research_talents", []),
     }
     write_json(DATA_DIR / "magics_v09941.json", doc)
     if changed:
@@ -372,7 +423,8 @@ def build_magics(db):
         (DATA_DIR / "combinations_v09941.json").write_bytes(text.encode("utf-8"))
     ok = sum(1 for c in checks if c["match"])
     print(f"magics: {len(magics)} {doc['meta']['counts']}; attribute names fixed: {changed}; "
-          f"ultimate cross-check {ok}/{len(checks)} match")
+          f"ultimate cross-check {ok}/{len(checks)} match; ultimates {len(ultimates)} "
+          f"({sum(1 for u in ultimates if u['match'])} computed = published); talents {len(doc['research_talents'])}")
 
 
 def build_icon_sprites():

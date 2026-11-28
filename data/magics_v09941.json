@@ -2,6 +2,7 @@
   "meta": {
     "game": "Magic Survival",
     "version": "v0.9941",
+    "community_source": "Magic Survival Calculator by SunlessDriedTomatoes (community data-mine of the game files), https://sunlessdriedtomatoes.github.io/magic-survival-calculator/",
     "source": "In-game Encyclopedia (Magic tab: base stats, traits, passives), captured 2026-11-28",
     "total_magics": 55,
     "counts": {
@@ -86,6 +87,28 @@
             "Increase Magic Bolt Cooldown by 50%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Magic Bolts by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Magic Bolt Damage by 50%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Magic Bolts by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Magic Bolt Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Magic Bolt Damage by 50%",
+        "Decrease Magic Bolt Cooldown by 5%"
       ]
     },
     {
@@ -127,6 +150,32 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Fireballs by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Fireball Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Fireball Size by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Fireballs by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Fireball Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Fireball Damage by 50%",
+        "Increase Fireball Size by 10%"
       ]
     },
     {
@@ -170,6 +219,52 @@
             "Increase Thunderstorm Cooldown by 2X"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Thunderstorm Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "Increase the number of Thunderstorms by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Thunderstorm Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase the number of Thunderstorms by 1"
+        },
+        {
+          "level": 4,
+          "text": "Increase Thunderstorm Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase the number of Thunderstorms by 1"
+        },
+        {
+          "level": 5,
+          "text": "Increase Thunderstorm Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Thunderstorms by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Thunderstorm Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase the number of Thunderstorms by 1"
+        }
+      ],
+      "enchant": [
+        "Increase Thunderstorm Damage by 50%",
+        "Decrease Thunderstorm Cooldown by 5%"
       ]
     },
     {
@@ -215,6 +310,32 @@
             "Increase Meteor Cooldown by 2X"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Meteors by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Meteor Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Meteor Size by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Meteors by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Meteor Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Meteor Damage by 50%",
+        "Decrease Meteor Cooldown by 5%"
       ]
     },
     {
@@ -263,6 +384,32 @@
             "Increase Cyclone Cooldown by 2X"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Cyclones by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Cyclone Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Cyclone Duration by 30%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Cyclones by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Cyclone Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Cyclone Damage by 50%",
+        "Increase Cyclone Duration by 15%"
       ]
     },
     {
@@ -303,6 +450,52 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Electric Shock Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "Increase the number of Electric Shocks by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Electric Shock Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase the number of Electric Shocks by 1"
+        },
+        {
+          "level": 4,
+          "text": "Increase Electric Shock Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase the number of Electric Shocks by 1"
+        },
+        {
+          "level": 5,
+          "text": "Increase Electric Shock Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Electric Shocks by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Electric Shock Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase the number of Electric Shocks by 1"
+        }
+      ],
+      "enchant": [
+        "Increase Electric Shock Damage by 50%",
+        "Decrease Electric Shock Cooldown by 5%"
       ]
     },
     {
@@ -349,6 +542,52 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Energy Bolt Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "2 Additional Energy Bolts"
+        },
+        {
+          "level": 3,
+          "text": "Increase Energy Bolt Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "2 Additional Energy Bolts"
+        },
+        {
+          "level": 4,
+          "text": "Increase Energy Bolt Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "2 Additional Energy Bolts"
+        },
+        {
+          "level": 5,
+          "text": "Increase Energy Bolt Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "2 Additional Energy Bolts"
+        },
+        {
+          "level": 6,
+          "text": "Increase Energy Bolt Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "2 Additional Energy Bolts"
+        }
+      ],
+      "enchant": [
+        "Increase Energy Bolt Damage by 50%",
+        "Increase Energy Bolt Size by 10%"
       ]
     },
     {
@@ -394,6 +633,32 @@
             "Decrease the number of Incinerations by 33%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Incinerations by 6"
+        },
+        {
+          "level": 3,
+          "text": "Increase Incineration Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Incineration Size by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Incinerations by 6"
+        },
+        {
+          "level": 6,
+          "text": "Increase Incineration Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Incineration Damage by 50%",
+        "Decrease Incineration Cooldown by 5%"
       ]
     },
     {
@@ -440,6 +705,32 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Blizzards by 8"
+        },
+        {
+          "level": 3,
+          "text": "Increase Blizzard Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Decrease Blizzard Cooldown by 15%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Blizzards by 8"
+        },
+        {
+          "level": 6,
+          "text": "Increase Blizzard Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Blizzard Damage by 50%",
+        "Decrease Blizzard Cooldown by 5%"
       ]
     },
     {
@@ -484,6 +775,32 @@
             "Increase Tsunami Cooldown by 30%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Tsunamis by 3"
+        },
+        {
+          "level": 3,
+          "text": "Increase Tsunami Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Decrease Tsunami Cooldown by 15%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Tsunamis by 3"
+        },
+        {
+          "level": 6,
+          "text": "Increase Tsunami Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Tsunami Damage by 50%",
+        "Decrease Tsunami Cooldown by 5%"
       ]
     },
     {
@@ -527,6 +844,52 @@
             "Increase Spirit Cooldown by 5X"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Spirit Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "Increase the number of Spirits by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Spirit Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase the number of Spirits by 1"
+        },
+        {
+          "level": 4,
+          "text": "Increase Spirit Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase the number of Spirits by 1"
+        },
+        {
+          "level": 5,
+          "text": "Increase Spirit Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Spirits by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Spirit Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase the number of Spirits by 1"
+        }
+      ],
+      "enchant": [
+        "Increase Spirit Damage by 50%",
+        "Decrease Spirit Cooldown by 5%"
       ]
     },
     {
@@ -572,6 +935,52 @@
             "Decrease Satellite Rotation Speed by 50%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Satellite Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "Increase the number of Satellites by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Satellite Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase the number of Satellites by 1"
+        },
+        {
+          "level": 4,
+          "text": "Increase Satellite Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase the number of Satellites by 1"
+        },
+        {
+          "level": 5,
+          "text": "Increase Satellite Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Satellites by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Satellite Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase the number of Satellites by 1"
+        }
+      ],
+      "enchant": [
+        "Increase Satellite Damage by 50%",
+        "Increase Satellite Rotation Speed by 25%"
       ]
     },
     {
@@ -617,6 +1026,52 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Arcane Ray Damage by 20%"
+        },
+        {
+          "level": 2,
+          "text": "Increase the number of Arcane Rays by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Arcane Ray Damage by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase the number of Arcane Rays by 1"
+        },
+        {
+          "level": 4,
+          "text": "Increase Arcane Ray Damage by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase the number of Arcane Rays by 1"
+        },
+        {
+          "level": 5,
+          "text": "Increase Arcane Ray Damage by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Arcane Rays by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Arcane Ray Damage by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase the number of Arcane Rays by 1"
+        }
+      ],
+      "enchant": [
+        "Increase Arcane Ray Damage by 50%",
+        "Decrease Arcane Ray Cooldown by 5%"
       ]
     },
     {
@@ -660,6 +1115,32 @@
             "Increase Electric Zone Damage Interval by 3X"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Electric Zone Size by 15%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Electric Zone Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Electric Zone Size by 15%"
+        },
+        {
+          "level": 5,
+          "text": "Increase Electric Zone Size by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase Electric Zone Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Electric Zone Damage by 50%",
+        "Increase Electric Zone Size by 10%"
       ]
     },
     {
@@ -702,6 +1183,32 @@
           ],
           "penalties": []
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Frost Nova Size by 15%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Frost Nova Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Decrease Frost Nova Cooldown by 15%"
+        },
+        {
+          "level": 5,
+          "text": "Increase Frost Nova Size by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase Frost Nova Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Frost Nova Damage by 50%",
+        "Increase Frost Nova Size by 10%"
       ]
     },
     {
@@ -750,6 +1257,32 @@
             "Increase Lava Zone Cooldown by 50%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase the number of Lava Zones by 1"
+        },
+        {
+          "level": 3,
+          "text": "Increase Lava Zone Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Lava Zone Size by 20%"
+        },
+        {
+          "level": 5,
+          "text": "Increase the number of Lava Zones by 1"
+        },
+        {
+          "level": 6,
+          "text": "Increase Lava Zone Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Lava Zone Damage by 50%",
+        "Decrease Lava Zone Cooldown by 5%"
       ]
     },
     {
@@ -788,7 +1321,22 @@
           "buffs": [],
           "penalties": []
         }
-      ]
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Decrease Shield Cooldown by 10%"
+        },
+        {
+          "level": 3,
+          "text": "Decrease Shield Cooldown by 10%"
+        },
+        {
+          "level": 4,
+          "text": "Decrease Shield Cooldown by 10%"
+        }
+      ],
+      "enchant": []
     },
     {
       "id": "cloaking",
@@ -823,7 +1371,22 @@
           "buffs": [],
           "penalties": []
         }
-      ]
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Cloaking Duration by 30%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Cloaking Duration by 30%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Cloaking Duration by 30%"
+        }
+      ],
+      "enchant": []
     },
     {
       "id": "magic_circle",
@@ -865,7 +1428,34 @@
             "Increase Magic Circle Cooldown by 33%"
           ]
         }
-      ]
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Magic Circle Effect by 5%"
+        },
+        {
+          "level": 2,
+          "text": "Increase Magic Circle Duration by 20%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Magic Circle Effect by 5%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Magic Circle Duration by 20%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Magic Circle Effect by 5%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Magic Circle Duration by 20%"
+        }
+      ],
+      "enchant": []
     },
     {
       "id": "armageddon",
@@ -901,7 +1491,22 @@
           ],
           "penalties": []
         }
-      ]
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Decrease Armageddon Cooldown by 10%"
+        },
+        {
+          "level": 3,
+          "text": "Decrease Armageddon Cooldown by 10%"
+        },
+        {
+          "level": 4,
+          "text": "Decrease Armageddon Cooldown by 10%"
+        }
+      ],
+      "enchant": []
     },
     {
       "id": "flash_shock",
@@ -946,6 +1551,32 @@
             "Decrease Flash Shock Size by 50%"
           ]
         }
+      ],
+      "level_ups": [
+        {
+          "level": 2,
+          "text": "Increase Flash Shock Size by 15%"
+        },
+        {
+          "level": 3,
+          "text": "Increase Flash Shock Damage by 50%"
+        },
+        {
+          "level": 4,
+          "text": "Increase Flash Shock Size by 15%"
+        },
+        {
+          "level": 5,
+          "text": "Decrease Flash Shock Cooldown by 20%"
+        },
+        {
+          "level": 6,
+          "text": "Increase Flash Shock Damage by 50%"
+        }
+      ],
+      "enchant": [
+        "Increase Flash Shock Damage by 50%",
+        "Decrease Flash Shock Cooldown by 5%"
       ]
     },
     {
@@ -1607,9 +2238,10 @@
     },
     "energy_bombardment": {
       "main_base_damage": 9.0,
-      "fusion_multiplier": null,
-      "fusion_base_damage": null,
+      "fusion_multiplier": 20.0,
+      "fusion_base_damage": 180.0,
       "trait_multiplier": 2.0,
+      "with_trait_multiplier": 360.0,
       "main_cooldown": "3.5 s"
     },
     "great_impact": {
@@ -1778,7 +2410,7 @@
     },
     {
       "ultimate": "Arc",
-      "combination_id": "current_overload",
+      "combination_id": "heart_of_lightning",
       "ultimate_multiplier": 12,
       "published_base_damage": 480,
       "computed_base_damage": 480.0,
@@ -1825,7 +2457,7 @@
       "match": true
     },
     {
-      "ultimate": "Overlord",
+      "ultimate": "Overload",
       "combination_id": "age_of_the_sun",
       "ultimate_multiplier": 2.5,
       "published_base_damage": 375,
@@ -1839,6 +2471,407 @@
       "published_base_damage": 545,
       "computed_base_damage": 544.5,
       "match": true
+    }
+  ],
+  "ultimates": [
+    {
+      "ultimate": "Stormbringer",
+      "combination_id": "empyrean_wrath",
+      "description": "Thunderstorm strikes instantly.",
+      "required_class_id": "shaman",
+      "multiplier": 6,
+      "published_base_damage": 450,
+      "computed_base_damage": 450.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Aura Blade",
+      "combination_id": "telekinetic_sword",
+      "description": "Spirit projectiles have a low chance to greatly amplify their power and are strengthened in proportion to Critical Rate.",
+      "required_class_id": "summoner",
+      "multiplier": 1.5,
+      "published_base_damage": [
+        31.5,
+        42
+      ],
+      "computed_base_damage": 31.5,
+      "match": true,
+      "source": "Community calculator",
+      "multiplier_max": 2,
+      "note": "6% chance of 5x damage at 0% Crit Rate, rising to 12% at 100% Crit Rate (x1.5 to x2 on average)."
+    },
+    {
+      "ultimate": "Ground Zero",
+      "combination_id": "war_climate",
+      "description": "Meteor becomes massive and bombards the entire field.",
+      "required_class_id": "warlock",
+      "multiplier": 9,
+      "published_base_damage": 810,
+      "computed_base_damage": 810.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Nemesis",
+      "combination_id": "demon_equation",
+      "description": "Fireball Damage increases with each consecutive explosion.",
+      "required_class_id": "pyromancer",
+      "multiplier": 4,
+      "published_base_damage": 186,
+      "computed_base_damage": 186.48,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Berserk",
+      "combination_id": "frenzy",
+      "description": "Flash Shock cast count stacks are always maintained at the maximum, and the maximum stack count increases in proportion to Critical Rate.",
+      "required_class_id": "battlemage",
+      "multiplier": 3.5,
+      "published_base_damage": 441,
+      "computed_base_damage": 441.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Darkness",
+      "combination_id": "vortex",
+      "description": "Cyclone occasionally manifests in an intensified, unified form.",
+      "required_class_id": "druid",
+      "multiplier": 4.25,
+      "published_base_damage": 191,
+      "computed_base_damage": 191.25,
+      "match": true,
+      "source": "Community calculator",
+      "note": "Every 2nd Cyclone cast combines; x4.25 is the average per cast."
+    },
+    {
+      "ultimate": "Omega",
+      "combination_id": "neutron_generation",
+      "description": "Cyclone Duration is converted into Damage, and it explodes upon expiration.",
+      "required_class_id": "druid",
+      "multiplier": 5,
+      "published_base_damage": 250,
+      "computed_base_damage": 250.0,
+      "match": true,
+      "source": "Community calculator",
+      "note": "Cyclone duration turns into an end-of-life explosion; x5 is the total over one Cyclone."
+    },
+    {
+      "ultimate": "Quantum Laser",
+      "combination_id": "plasma_ray",
+      "description": "Arcane Ray increases in power and rotates faster in proportion to the number of active rays.",
+      "required_class_id": "occultist",
+      "multiplier": null,
+      "published_base_damage": [
+        144,
+        441
+      ],
+      "computed_base_damage": null,
+      "match": false,
+      "source": "Community calculator",
+      "note": "Damage = Arcane Ray base x (active rays)^2: 4 rays = 144, 7 rays = 441."
+    },
+    {
+      "ultimate": "Death Storm",
+      "combination_id": "lightning_bolts",
+      "description": "Thunderstorm increases its consecutive cast count and is generated faster.",
+      "required_class_id": "shaman",
+      "multiplier": 3,
+      "published_base_damage": 540,
+      "computed_base_damage": 540.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Inquisitor",
+      "combination_id": "inferno",
+      "description": "Incineration erupts explosively in an instant.",
+      "required_class_id": "warlord",
+      "multiplier": 3,
+      "published_base_damage": 450,
+      "computed_base_damage": null,
+      "match": false,
+      "source": "Community calculator",
+      "note": "Reported as an 'up to' value."
+    },
+    {
+      "ultimate": "Mega Tsunami",
+      "combination_id": "great_flood",
+      "description": "Tsunami occurs simultaneously across a wide area.",
+      "required_class_id": "arbiter",
+      "multiplier": 9,
+      "published_base_damage": 504,
+      "computed_base_damage": 504.0,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 7.5
+    },
+    {
+      "ultimate": "Zero Nova",
+      "combination_id": "snowflake_blossom",
+      "description": "Frost Nova explosions are generated rapidly in large quantities.",
+      "required_class_id": "cryomancer",
+      "multiplier": 2,
+      "published_base_damage": 576,
+      "computed_base_damage": 576.0,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 1.5
+    },
+    {
+      "ultimate": "Blitz",
+      "combination_id": "origin_explosion",
+      "description": "Energy Bolt splits consecutively two times.",
+      "required_class_id": "alchemist",
+      "multiplier": 2.25,
+      "published_base_damage": 216,
+      "computed_base_damage": 216.0,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 1.75
+    },
+    {
+      "ultimate": "Abaddon",
+      "combination_id": "hyperion",
+      "description": "Satellites merge into a single sun, dealing 33% damage to all enemies across the field.",
+      "required_class_id": "astronomer",
+      "multiplier": 3.3,
+      "published_base_damage": 198,
+      "computed_base_damage": null,
+      "match": false,
+      "source": "Community calculator",
+      "note": "Reported at 8 Satellites; stacks with Nuclear Fusion's per-Satellite multiplier."
+    },
+    {
+      "ultimate": "Equilibrium",
+      "combination_id": "avatar",
+      "description": "Doppelganger creates 3 additional clones.",
+      "required_class_id": "wizard",
+      "multiplier": 3.3,
+      "published_base_damage": 165,
+      "computed_base_damage": 164.84,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Arc",
+      "combination_id": "heart_of_lightning",
+      "description": "Electric Shock is enhanced; projectiles no longer split during chains but do not lose power.",
+      "required_class_id": "sorcerer",
+      "multiplier": 12,
+      "published_base_damage": 480,
+      "computed_base_damage": 480.0,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 9
+    },
+    {
+      "ultimate": "Giant Impact",
+      "combination_id": "great_impact",
+      "description": "Meteor Fall unifies into a single impact, stunning all nearby enemies upon explosion.",
+      "required_class_id": "warlock",
+      "multiplier": 5,
+      "published_base_damage": 900,
+      "computed_base_damage": 900.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Lockdown",
+      "combination_id": "meisner_effect",
+      "description": "Electric Zone is generated as waves, and the interval becomes faster in proportion to Cooldown.",
+      "required_class_id": "electromancer",
+      "multiplier": 6,
+      "published_base_damage": 36,
+      "computed_base_damage": 36.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Hallucination",
+      "combination_id": "teleport",
+      "description": "Etherealization explosions chain 5 times.",
+      "required_class_id": null,
+      "multiplier": 1.25,
+      "published_base_damage": 1875,
+      "computed_base_damage": null,
+      "match": false,
+      "source": "Community calculator",
+      "required_subject_id": "subject_jack_o_lantern",
+      "note": "Explosions chain 5 times (each 80% of the previous) and scale with Cloaking Duration."
+    },
+    {
+      "ultimate": "Ascension",
+      "combination_id": "gate",
+      "description": "Flash Shock is generated without limit and accelerates proportionally to Cooldown and Quantity.",
+      "required_class_id": "battlemage",
+      "multiplier": 3.5,
+      "published_base_damage": 756,
+      "computed_base_damage": 756.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Core",
+      "combination_id": "magnetic_field",
+      "description": "Satellites rotate rapidly across a wide radius with increased power.",
+      "required_class_id": "astronomer",
+      "multiplier": 5,
+      "published_base_damage": 175,
+      "computed_base_damage": 175.0,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Cosmos",
+      "combination_id": "genesis",
+      "description": "Blizzard occurs simultaneously over a wide area.",
+      "required_class_id": "mage",
+      "multiplier": 3.25,
+      "published_base_damage": 683,
+      "computed_base_damage": 682.5,
+      "match": true,
+      "source": "Discord thread"
+    },
+    {
+      "ultimate": "Overload",
+      "combination_id": "age_of_the_sun",
+      "description": "Lava Zone is enhanced and generates faster.",
+      "required_class_id": "witch",
+      "multiplier": 2.5,
+      "published_base_damage": 375,
+      "computed_base_damage": 375.0,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 2
+    },
+    {
+      "ultimate": "Terminator",
+      "combination_id": "destroyer",
+      "description": "Electric Zone is cast at shorter intervals with heightened destructive force.",
+      "required_class_id": "electromancer",
+      "multiplier": 5.5,
+      "published_base_damage": 545,
+      "computed_base_damage": 544.5,
+      "match": true,
+      "source": "Discord thread",
+      "older_multiplier": 5
+    }
+  ],
+  "research_talents": [
+    {
+      "name": "Intelligence",
+      "max_level": 6,
+      "per_level": "Increase ATK by 5%"
+    },
+    {
+      "name": "Vitality",
+      "max_level": 6,
+      "per_level": "Increase Max HP by 20% · Increase Life Orb HP Recovery by 10%"
+    },
+    {
+      "name": "Mana Refining",
+      "max_level": 6,
+      "per_level": "Increase Mana Acquisition by 5%"
+    },
+    {
+      "name": "Fast Casting",
+      "max_level": 6,
+      "per_level": "Decrease All Magic Cooldown by 2%"
+    },
+    {
+      "name": "Snipe",
+      "max_level": 6,
+      "per_level": "Increase Critical Strike Rate by 1%"
+    },
+    {
+      "name": "Resistance",
+      "max_level": 4,
+      "per_level": "Decrease Damage Taken by 5%"
+    },
+    {
+      "name": "Agility",
+      "max_level": 4,
+      "per_level": "Increase Evasion by 5%"
+    },
+    {
+      "name": "Haste",
+      "max_level": 4,
+      "per_level": "Increase Movement Speed by 5%"
+    },
+    {
+      "name": "Regeneration",
+      "max_level": 4,
+      "per_level": "Increase HP Regen per sec. by 0.05%"
+    },
+    {
+      "name": "Explorer",
+      "max_level": 4,
+      "per_level": "Increase Item Pickup Range by 20%"
+    },
+    {
+      "name": "Arcane Effuse",
+      "max_level": 4,
+      "per_level": "Increase All Magic Size by 3%"
+    },
+    {
+      "name": "Concentration",
+      "max_level": 4,
+      "per_level": "Increase All Magic Duration by 5%"
+    },
+    {
+      "name": "Recycle",
+      "max_level": 4,
+      "per_level": "Retrieve 10% more Mana when retrieving Mana."
+    },
+    {
+      "name": "Analysis",
+      "max_level": 5,
+      "per_level": "5% increased chance to have 4 Magic choices."
+    },
+    {
+      "name": "Blessing",
+      "max_level": 3,
+      "per_level": "Increase the duration of Rune effects by 10%."
+    },
+    {
+      "name": "Awakening",
+      "max_level": 5,
+      "per_level": "Leveling up causes an Explosion around the character and restores 5% HP."
+    },
+    {
+      "name": "Growth",
+      "max_level": 4,
+      "per_level": "Every 20 levels increase ATK and Max HP by 2%."
+    },
+    {
+      "name": "Support",
+      "max_level": 6,
+      "per_level": "Increase the amount of Mana Orbs created around the character when the game starts by 10%.",
+      "note": "the game files list 2 talents named Support"
+    },
+    {
+      "name": "Luck",
+      "max_level": 5,
+      "per_level": "Field items are created 10% more often."
+    },
+    {
+      "name": "Loot",
+      "max_level": 6,
+      "per_level": "Treasure Chests are created 5% more frequently."
+    },
+    {
+      "name": "Bargain",
+      "max_level": 5,
+      "per_level": "All products sold by Merchants are 1% Discounted"
+    },
+    {
+      "name": "Support",
+      "max_level": 6,
+      "per_level": "Gain 50 Mana Orb Currency at the start of the game.",
+      "note": "the game files list 2 talents named Support"
     }
   ]
 }

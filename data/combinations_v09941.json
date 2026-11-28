@@ -1742,7 +1742,7 @@
         "Increase Thunderstorm Size by 25%"
       ],
       "penalties": [
-        "Increase Thunderstorm Cooldown by 25%"
+        "Increase Thunderstorm Cooldown by 25X"
       ],
       "source_file": "Screenshot_2026-11-22-18-56-19-255_com.vkslrzm.Zombie.jpg",
       "verified": true,
@@ -1853,7 +1853,7 @@
         "Arcane Rays do not rotate anymore."
       ],
       "buffs": [
-        "Increase Arcane Ray Damage by 20%",
+        "Increase Arcane Ray Damage by 20X",
         "Increase Arcane Ray Size by 5X"
       ],
       "penalties": [
@@ -2010,7 +2010,7 @@
         "Increase Thunderstorm Size by 30%"
       ],
       "penalties": [
-        "Increase Thunderstorm Cooldown by 30%"
+        "Increase Thunderstorm Cooldown by 30X"
       ],
       "source_file": "Screenshot_2026-11-22-18-55-13-976_com.vkslrzm.Zombie.jpg",
       "verified": true,
