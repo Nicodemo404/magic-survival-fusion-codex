@@ -64,7 +64,7 @@ function synergyRowHtml(r, oneAway) {
     : '';
   return `
     <div class="tracker-syn">
-      <div class="tracker-syn-head">${detailLink(`synergy:${r.s.id}`, `${iconHtml('synergy', r.s.id, 'ico-sm')}<strong>${escapeHtml(r.s.name)}</strong>`)}<span class="tracker-count">${r.got}/${r.need}</span></div>
+      <div class="tracker-syn-head">${detailLink(`synergy:${r.s.id}`, `${iconHtml('synergy', r.s.id, 'ico-sm')}<strong>${escapeHtml(r.s.name)}</strong>`)}<span class="tracker-count">${Math.min(r.got, r.need)}/${r.need}</span></div>
       ${missingHtml}
       ${oneAway ? '' : (r.s.effects || []).map(e => `<div class="tracker-effect">${escapeHtml(e)}</div>`).join('')}
     </div>`;

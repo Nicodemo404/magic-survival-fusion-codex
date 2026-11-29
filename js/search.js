@@ -5,10 +5,10 @@ import { getMagicName, iconHtml, subjectIconId } from './build.js';
 import { openDetail, registerDetailKind } from './details.js';
 
 const KIND_LABELS = {
-  combo: 'Combination', ultimate: 'Ultimate', magic: 'Magic', artifact: 'Artifact',
+  combo: 'Combination', ultimate: 'Ultimate', magic: 'Magic', trait: 'Trait', artifact: 'Artifact',
   synergy: 'Synergy', class: 'Class', subject: 'Test subject'
 };
-const KIND_ORDER = ['combo', 'ultimate', 'magic', 'artifact', 'synergy', 'class', 'subject'];
+const KIND_ORDER = ['combo', 'ultimate', 'magic', 'trait', 'artifact', 'synergy', 'class', 'subject'];
 const MAX_RESULTS = 60;
 let searchIndex = null;
 
@@ -18,13 +18,13 @@ function comboThumb(id) {
 
 function buildSearchIndex() {
   const items = [];
-  const add = (kind, spec, name, extra, icon, sub = '', aliases = []) => items.push({
-    kind, spec, name, sub, icon, key: name.toLowerCase(), aliases: aliases.map(a => a.toLowerCase()),
+  const add = (kind, spec, name, extra, icon, sub = '', aliases = [], trait = '') => items.push({
+    kind, spec, name, sub, icon, trait, key: name.toLowerCase(), aliases: aliases.map(a => a.toLowerCase()),
     extra: String(extra || '').toLowerCase()
   });
   for (const c of state.db.combinations) {
     add('combo', `combo:${c.id}`, c.name,
-      [...(c.aliases || []), getMagicName(c.main.magic_id), getMagicName(c.material.magic_id), ...(c.mechanics || [])].join(' '),
+      [...(c.aliases || []), getMagicName(c.main.magic_id), c.main.attribute, getMagicName(c.material.magic_id), c.material.attribute, ...(c.mechanics || [])].join(' '),
       comboThumb(c.id), `${getMagicName(c.main.magic_id)} + ${c.recipe ? c.material.attribute : getMagicName(c.material.magic_id)}`,
       c.aliases || []);
   }
@@ -35,6 +35,11 @@ function buildSearchIndex() {
   for (const m of state.magicsData?.magics || []) {
     const kindLabel = { active: 'Active', passive: 'Passive', special: 'Special passive' }[m.kind] || '';
     add('magic', `magic:${m.id}`, m.name, [m.description, ...(m.effects || [])].join(' '), iconHtml('magic', m.id, 'ico-md'), kindLabel);
+    // Lv.4 / Lv.7 traits open their magic's sheet with the trait highlighted
+    for (const t of m.traits || []) {
+      add('trait', `magic:${m.id}`, t.name, [t.text, ...(t.buffs || [])].join(' '), iconHtml('magic', m.id, 'ico-md'),
+        `${m.name} · Lv.${t.level} trait`, [], t.name);
+    }
   }
   for (const a of state.artifactsData.artifacts) {
     add('artifact', `artifact:${a.id}`, a.name, (a.effects || []).join(' '), iconHtml('artifact', a.id, 'ico-md'), a.rarity);
@@ -73,12 +78,13 @@ function searchEntities(query) {
 function searchResultsHtml(query) {
   if (!String(query || '').trim()) {
     const n = (arr) => (arr || []).length;
-    return `<div class="gsearch-hint">Type a name or an effect (for example <em>cooldown</em>, <em>DEM</em>, <em>Shaman</em>). Searches ${n(state.db.combinations)} combinations, ${n(state.magicsData?.ultimates)} ultimates, ${n(state.magicsData?.magics)} magics, ${n(state.artifactsData.artifacts)} artifacts, ${n(state.artifactsData.synergies)} synergies, ${n(state.classesData.classes)} classes and ${n(state.classesData.subjects)} test subjects.</div>`;
+    const traits = (state.magicsData?.magics || []).reduce((s, m) => s + n(m.traits), 0);
+    return `<div class="gsearch-hint">Type a name or an effect (for example <em>cooldown</em>, <em>DEM</em>, <em>Shaman</em>). Searches ${n(state.db.combinations)} combinations, ${n(state.magicsData?.ultimates)} ultimates, ${n(state.magicsData?.magics)} magics, ${traits} traits, ${n(state.artifactsData.artifacts)} artifacts, ${n(state.artifactsData.synergies)} synergies, ${n(state.classesData.classes)} classes and ${n(state.classesData.subjects)} test subjects.</div>`;
   }
   const hits = searchEntities(query);
   if (hits.length === 0) return '<div class="gsearch-hint">No match.</div>';
   return hits.map(it => `
-    <button type="button" class="gsearch-row" data-detail="${escapeHtml(it.spec)}">
+    <button type="button" class="gsearch-row" data-detail="${escapeHtml(it.spec)}"${it.trait ? ` data-trait="${escapeHtml(it.trait)}"` : ''}>
       ${it.icon}
       <span class="gsearch-text"><span class="gsearch-name">${escapeHtml(it.name)}</span>${it.sub ? `<span class="gsearch-sub">${escapeHtml(it.sub)}</span>` : ''}</span>
       <span class="gsearch-kind">${KIND_LABELS[it.kind]}</span>

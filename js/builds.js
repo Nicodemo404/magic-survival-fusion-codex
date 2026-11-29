@@ -42,11 +42,13 @@ function renderSavedBuilds() {
   listEl.innerHTML = builds.length
     ? builds.map((b, i) => {
       const combos = b.pinned.map(id => state.comboMap.get(id)).filter(Boolean);
+      const runBits = [state.classMap.get(b.classId)?.name, state.subjectMap.get(b.subjectId) ? `${state.subjectMap.get(b.subjectId).name} subject` : '']
+        .filter(Boolean).join(' · ');
       return `
         <div class="saved-build">
           <div class="saved-build-info">
             <span class="saved-build-name">${escapeHtml(b.name)}</span>
-            <span class="saved-build-sub">${combos.length} combination${combos.length === 1 ? '' : 's'}${b.dop ? ' · Domain of Power' : ''}</span>
+            <span class="saved-build-sub">${combos.length} combination${combos.length === 1 ? '' : 's'}${b.dop ? ' · Domain of Power' : ''}${runBits ? ` · ${escapeHtml(runBits)}` : ''}</span>
             <span class="saved-build-thumbs">${combos.map(c => `<img class="ico ico-sm ico-combo" src="./assets/thumbs/${escapeHtml(c.id)}.webp" alt="" title="${escapeHtml(c.name)}" draggable="false" />`).join('')}</span>
           </div>
           <div class="saved-build-actions">
@@ -66,7 +68,8 @@ function saveCurrentBuild() {
   }
   const builds = savedBuilds();
   const name = (input?.value || '').trim().slice(0, 40) || `Build ${builds.length + 1}`;
-  const entry = { name, pinned: state.pinned.slice(), dop: state.domainOfPower, saved_at: new Date().toISOString() };
+  const setup = runSetup(); // the Ultimate Checklist's class and test subject travel with the build
+  const entry = { name, pinned: state.pinned.slice(), dop: state.domainOfPower, classId: setup.classId, subjectId: setup.subjectId, saved_at: new Date().toISOString() };
   const idx = builds.findIndex(b => b.name.toLowerCase() === name.toLowerCase());
   if (idx !== -1) builds[idx] = entry;
   else if (builds.length >= MAX_BUILDS) {
@@ -87,6 +90,9 @@ function loadBuild(i) {
   if (!b) return;
   state.domainOfPower = Boolean(b.dop);
   state.pinned = normalizePinned(b.pinned, state.domainOfPower);
+  if (typeof b.classId === 'string' || typeof b.subjectId === 'string') {
+    writeJson(RUN_SETUP_KEY, { classId: b.classId || '', subjectId: b.subjectId || '' });
+  }
   savePinnedState();
   renderCombinations();
   renderPlanner();

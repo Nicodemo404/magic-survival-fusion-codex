@@ -209,3 +209,56 @@ def test_support_calculator(app):
     a.click(".modal-close-btn")
     a.click('.combo-card[data-id="gate_of_creation"]')
     assert "+80%" in a.page.locator("#calc-results").inner_text()
+
+
+# --- v21 polish ---
+
+def test_search_finds_traits_and_attributes(app):
+    a = app()
+    a.click("#btn-global-search")
+    a.page.fill("#gsearch-input", "doppelganger")
+    a.page.wait_for_timeout(200)
+    rows = a.page.locator("#gsearch-results .gsearch-row").all_inner_texts()
+    assert any("Trait" in r.replace("TRAIT", "Trait") and "Magic Bolt" in r for r in rows), rows
+    assert any("Avatar" in r for r in rows), rows
+    a.click('#gsearch-results .gsearch-row[data-trait="Doppelganger"]')
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Magic Bolt"
+    assert "Doppelganger" in a.page.locator("#modal-content .magic-trait.is-highlight").inner_text()
+
+
+def test_calculator_footer_fits_the_sheet(app):
+    a = app()
+    a.click('.combo-card[data-id="gate_of_creation"]')
+    assert "Active Magic level" not in a.page.locator("#support-calc .num-source").inner_text()
+    a.click(".modal-close-btn")
+    a.click('.combo-card[data-id="overmind"]')
+    assert "Active Magic level" in a.page.locator("#support-calc .num-source").inner_text()
+
+
+def test_tracker_count_never_exceeds_requirement(app):
+    a = app()
+    a.click("#nav-planner")
+    for aid, name in (("philosophers_stone", "Philosopher"), ("ether", "Ether"), ("abyss", "Abyss"),
+                      ("singularity", "Singularity"), ("pyramid", "Pyramid"), ("dragons_magic", "Dragon's Magic"),
+                      ("dragons_heart", "Dragon's Heart"), ("dragontongue", "Dragontongue"), ("dragonscale", "Dragonscale")):
+        a.page.fill("#tracker-input", name)
+        a.click(f'#tracker-suggest [data-track-add="{aid}"]')
+    assert "Magnum Opus is active" in a.page.locator("#tracker-results").inner_text()
+    for count in a.page.locator("#tracker-results .tracker-count").all_inner_texts():
+        got, need = map(int, count.split("/"))
+        assert got <= need, count
+
+
+def test_saved_build_keeps_class_and_subject(app):
+    a = app("#build=empyrean_wrath")
+    a.click("#nav-planner")
+    a.page.select_option("#run-class-select", "shaman")
+    a.page.select_option("#run-subject-select", "subject_shaman")
+    a.page.fill("#build-name-input", "Shaman run")
+    a.click("#btn-save-build")
+    assert "Shaman" in a.page.locator("#saved-builds-list .saved-build-sub").first.inner_text()
+    a.page.select_option("#run-class-select", "")
+    a.page.select_option("#run-subject-select", "")
+    a.click('[data-build-load="0"]')
+    assert a.page.locator("#run-class-select").input_value() == "shaman"
+    assert a.page.locator("#ultimate-check-list .ult-check.ready").count() == 1

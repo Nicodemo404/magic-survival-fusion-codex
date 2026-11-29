@@ -71,6 +71,13 @@ function calcResultsHtml(comboId, root) {
     + row('Unleash Mana cooldown while the circle is on', '−15%', 'always on, not on the stat screen');
 }
 
+function calcFooter(comboId) {
+  if (comboId === 'overmind' || comboId === 'deus_ex_machina') {
+    return `From the card numbers. Your real Active Magic level count depends on the run (the community sheet's maximum is ${MAX_ACTIVE_LEVELS}).`;
+  }
+  return 'From the card numbers. Lines marked "not confirmed" are open questions (see How it works).';
+}
+
 function renderSupportCalcHtml(combo) {
   if (!combo || !SUPPORT_CALC_IDS.has(combo.id)) return '';
   return `
@@ -78,7 +85,7 @@ function renderSupportCalcHtml(combo) {
       <div class="modal-mechanics-title">Calculator</div>
       <div class="calc-fields">${calcBodyHtml(combo.id)}</div>
       <div class="calc-results" id="calc-results"></div>
-      <div class="num-source">From the card numbers. Your real Active Magic level count depends on the run (the community sheet's maximum is ${MAX_ACTIVE_LEVELS}).</div>
+      <div class="num-source">${escapeHtml(calcFooter(combo.id))}</div>
     </div>`;
 }
 
