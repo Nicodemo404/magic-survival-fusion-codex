@@ -17,3 +17,7 @@ desktop.ini
 
 # Local Logs / Temp
 *.log
+
+# Test runs
+.pytest_cache/
+tests/.style_baseline.json

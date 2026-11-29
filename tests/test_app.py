@@ -1,0 +1,133 @@
+"""Smoke tests for the Fusion Codex (Playwright + installed Chrome).
+
+Run from Code/:  python -m pytest tests -q
+"""
+import json
+
+import pytest
+
+DEM_BUILD = "#build=astrape,overmind,deus_ex_machina&dop=1"
+GOC_BUILD = "#build=astrape,blaster,gate_of_creation,avatar,brandish&dop=1"
+SUPPORT = ["gate_of_creation", "overmind", "deus_ex_machina", "perpetual_engine"]
+
+
+def test_loads_clean_and_offline_only(app):
+    a = app()
+    assert a.page.locator(".combo-card").count() == 63
+    a.click("#nav-planner")
+    a.click("#nav-codex")
+    assert a.errors == []
+    assert a.external == [], "the app must not request anything outside its own folder"
+
+
+@pytest.mark.parametrize("width", [360, 1280])
+def test_no_horizontal_scroll(app, width):
+    a = app(DEM_BUILD, width=width)
+    for tab in ("#nav-combinator", "#nav-planner", "#nav-codex"):
+        a.click(tab)
+        assert a.js("document.documentElement.scrollWidth") <= width, tab
+
+
+def test_search_finds_short_names(app):
+    a = app()
+    for term, combo in (("dem", "Deus Ex Machina"), ("goc", "Gate of Creation"), ("overmind", "Overmind")):
+        a.page.fill("#search-input", term)
+        a.page.wait_for_timeout(300)
+        assert combo in a.page.locator(".combo-card .card-title").all_inner_texts(), term
+
+
+def test_support_sheets_explain_themselves(app):
+    a = app()
+    for cid in SUPPORT:
+        a.click(f'.combo-card[data-id="{cid}"]')
+        assert a.page.locator("#modal-content .how-item").count() >= 4, cid
+        a.click(".modal-close-btn")
+
+
+def test_dem_needs_overmind_first(app):
+    a = app()
+    a.click('.btn-pin[data-pin-id="deus_ex_machina"]')
+    assert "needs Overmind" in a.last_toast()
+    assert a.js("location.hash") in ("", "#")
+
+
+def test_dem_closes_the_slots_after_it(app):
+    a = app(DEM_BUILD)
+    a.click("#nav-planner")
+    assert a.page.locator("#nav-planner-badge").inner_text() == "3/3"
+    assert a.page.locator("#planner-slots-grid .planner-slot-card").count() == 3
+    assert "no Magic Combination is possible" in a.page.locator("#planner-notes-container").inner_text()
+    # DEM itself cannot move, and nothing can move below it
+    assert a.page.locator('.btn-move-slot[data-move="2"]:not([disabled])').count() == 0
+    assert a.page.locator('.btn-move-slot[data-move="1"][data-dir="1"]').is_disabled()
+
+
+def test_removing_overmind_removes_dem(app):
+    a = app(DEM_BUILD)
+    a.click("#nav-planner")
+    a.click('.btn-remove-slot[data-unpin="overmind"]')
+    assert "Deus Ex Machina was removed too" in a.last_toast()
+    assert "deus_ex_machina" not in a.js("location.hash")
+
+
+def test_gate_of_creation_slots_and_reorder(app):
+    a = app(GOC_BUILD)
+    a.click("#nav-planner")
+    labels = a.page.locator("#planner-slots-grid .slot-level-badge").all_inner_texts()
+    assert labels == ["Lv.25", "Lv.50", "Lv.75", "GoC Bonus", "GoC Bonus", "DoP Bonus"]
+    # Gate of Creation (slot 3) must stay in a base slot
+    assert a.page.locator('.btn-move-slot[data-move="2"][data-dir="1"]').is_disabled()
+    a.click('.btn-move-slot[data-move="0"][data-dir="1"]')
+    assert a.js("location.hash").startswith("#build=blaster,astrape,gate_of_creation")
+
+
+def test_reddit_export_rule_row(app):
+    a = app(DEM_BUILD)
+    a.js("() => { window.__copied = ''; navigator.clipboard.writeText = async t => { window.__copied = t; }; }")
+    a.click("#nav-planner")
+    a.click("#btn-copy-reddit")
+    rows = [r for r in a.js("window.__copied").split("\n") if r.startswith("| Lv")]
+    assert rows[-1] == "| Lv.75 | **Deus Ex Machina** | Requires Overmind (Combination Magic) | Available only in the 3rd combination |"
+    assert "Lv.0" not in a.js("window.__copied")
+
+
+def test_detail_sheets_and_back(app):
+    a = app(DEM_BUILD)
+    a.click("#nav-planner")
+    a.click('#artifact-priority-list [data-detail^="artifact:"]')
+    assert a.page.locator("#detail-modal.open").count() == 1
+    first = a.page.locator("#modal-content .modal-title").first.inner_text()
+    a.click('#modal-content [data-detail^="magic:"], #modal-content [data-detail^="synergy:"]')
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() != first
+    a.click("#modal-content .detail-back")
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == first
+
+
+def test_codex_links(app):
+    a = app()
+    a.click("#nav-codex")
+    a.click('#magic-kind-filters .filter-chip[data-magic-kind="passive"]')
+    a.click('#magic-index-list .magic-entry-name[data-detail="magic:intelligence"]')
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Intelligence"
+    a.click(".modal-close-btn")
+    a.click('#stat-filters .filter-chip[data-stat="cooldown"]')
+    assert a.page.locator('#stat-detail [data-detail="combo:deus_ex_machina"]').count() == 1
+
+
+def test_service_worker_precaches_everything(app):
+    a = app(service_workers="allow")
+    expected = a.js("""async () => {
+      const reg = await navigator.serviceWorker.ready;
+      for (let i = 0; i < 60; i++) {
+        const keys = await caches.keys();
+        if (keys.length) {
+          const n = (await (await caches.open(keys[0])).keys()).length;
+          if (n >= 154) return [keys[0], n];
+        }
+        await new Promise(r => setTimeout(r, 500));
+      }
+      return null;
+    }""")
+    assert expected is not None, "service worker did not finish precaching"
+    sw = (a.page.context.request.get(a.base + "sw.js").text())
+    assert f"'{expected[0]}'" in sw

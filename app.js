@@ -18,7 +18,7 @@
   };
 
   const CACHE_PREFIX = 'ms-codex-';
-  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v17';
+  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v18';
   // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
   const APP_SHELL_ASSET_COUNT = 28;
 
@@ -2341,9 +2341,9 @@
         return `
           <div class="magic-entry passive">
             <div class="magic-entry-head">
-              ${iconHtml('magic', m.id, 'ico-lg')}
+              ${detailLink(`magic:${m.id}`, iconHtml('magic', m.id, 'ico-lg'), 'magic-entry-icon')}
               <div class="magic-entry-title">
-                <span class="magic-entry-name">${escapeHtml(m.name)}</span>
+                ${detailLink(`magic:${m.id}`, escapeHtml(m.name), 'magic-entry-name')}
                 <span class="magic-entry-sub">${m.max_level ? `Max Lv.${m.max_level}` : 'Special'}</span>
               </div>
               ${fusionsBtn}
@@ -2359,7 +2359,7 @@
           <summary class="magic-entry-head">
             ${iconHtml('magic', m.id, 'ico-lg')}
             <div class="magic-entry-title">
-              <span class="magic-entry-name">${escapeHtml(m.name)}</span>
+              ${detailLink(`magic:${m.id}`, escapeHtml(m.name), 'magic-entry-name')}
               <span class="magic-entry-sub">${quick || escapeHtml(m.description || '')}</span>
             </div>
           </summary>
