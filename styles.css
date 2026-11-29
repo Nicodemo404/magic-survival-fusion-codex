@@ -3449,3 +3449,76 @@ button.artifact-chip.is-current { box-shadow: 0 0 0 1px var(--gold) inset; }
   .planner-slot-card:not(.empty) { gap: 8px; padding-left: 10px; padding-right: 8px; }
   .planner-slot-card:not(.empty) .planner-slot-thumb { width: 44px; height: 44px; }
 }
+
+/* ===== v17: support "How it works", slot rule lines, slot reorder ===== */
+.recipe-line.rule .recipe-attr { white-space: normal; color: var(--gold); }
+.recipe-line.rule .recipe-attr::before { content: none; }
+.recipe-text-rule { color: var(--gold); }
+
+.modal-how-box {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold-border);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.how-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+.how-item:last-child { margin-bottom: 0; }
+.how-item.unconfirmed .how-text { color: var(--text-muted); font-style: italic; }
+.how-src {
+  flex: 0 0 auto;
+  min-width: 78px;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.how-src-card { color: var(--gold); border-color: var(--gold-border); }
+.how-src-game_files { color: var(--text-heading); }
+.how-src-unconfirmed { border-style: dashed; }
+.how-text { min-width: 0; }
+
+.slot-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.btn-move-slot {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-move-slot:hover:not(:disabled) { color: var(--gold); border-color: var(--gold-border); }
+.btn-move-slot:disabled { opacity: 0.3; cursor: default; }
+@media (max-width: 420px) {
+  .how-item { flex-direction: column; gap: 2px; }
+  .how-src { min-width: 0; }
+}
+@media (max-width: 420px) {
+  .panel-title { white-space: normal; line-height: 1.25; }
+}

@@ -30,6 +30,7 @@ python scripts/prepare_assets.py --only <id>[,<id>]   # screenshots in ../Lvl ->
 python scripts/build_sw.py --cache ms-codex-v09941-vN  # resync sw.js precache list + bump cache key in sw.js & app.js
 python scripts/build_game_data.py                      # ../research/ingame_*.{json,md} + icons -> data/artifacts, classes_subjects, magics + assets/icons sprites
 python scripts/build_stats_data.py                     # community stat sheet -> data/stats_v09941.json
+python scripts/make_og_banner.py                       # assets/og-banner.png link preview (counts read from data)
 python scripts/verify_app.py                           # data, asset, precache, cache-key and CSP integrity checks
 ```
 
@@ -57,12 +58,15 @@ Code/
 |   |-- icon-maskable-512.png
 |   |-- og-banner.png
 |   |-- icons/   (icons.css + magic/artifact/synergy/class/subject .webp sprites)
+|   |-- fonts/   (fonts.css + latin woff2: Inter, JetBrains Mono, Philosopher; SIL OFL 1.1, see LICENSE.md)
 |   |-- thumbs/
 |   `-- cards/
 `-- scripts/
     |-- prepare_assets.py
     |-- build_sw.py
     |-- build_game_data.py
+    |-- build_stats_data.py
+    |-- make_og_banner.py
     `-- verify_app.py
 ```
 

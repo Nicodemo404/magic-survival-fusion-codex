@@ -69,6 +69,12 @@ def check_data():
             err(f"{cid}: category '{c.get('category')}' not in meta.categories")
         if "material_consumed" in c and not isinstance(c["material_consumed"], bool):
             err(f"{cid}: material_consumed must be a boolean")
+        how_sources = (db.get("meta") or {}).get("how_it_works_sources") or {}
+        for item in c.get("how_it_works") or []:
+            if not item.get("text") or item.get("source") not in how_sources:
+                err(f"{cid}: how_it_works item needs text and a source from meta.how_it_works_sources")
+        if not all(isinstance(a, str) and a for a in c.get("aliases") or []):
+            err(f"{cid}: aliases must be non-empty strings")
         recipe = c.get("recipe")
         if recipe:
             # Rule combination (Deus Ex Machina): a required combination + a fixed slot instead of two magics

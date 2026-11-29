@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none';" />
   
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,10 +29,9 @@
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 
-  <!-- Google Fonts: Philosopher, Inter, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Local fonts (latin woff2, SIL OFL 1.1): Philosopher, Inter, JetBrains Mono -->
+  <link rel="preload" href="./assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
 
   <!-- Production Stylesheet -->
   <link rel="stylesheet" href="./styles.css" />
@@ -217,7 +216,7 @@
 
       <!-- Result Count Bar -->
       <div class="filter-status-row">
-        <span id="filtered-count">62 Combinations</span>
+        <span id="filtered-count">63 Combinations</span>
         <button type="button" class="btn-clear-active hidden" id="btn-clear-active-filters">Clear Filters</button>
       </div>
 
@@ -516,7 +515,7 @@
         <h3 class="panel-title panel-title-sm">About &amp; Community</h3>
         <p class="about-lead-text">
           Built for the player community on <a href="https://reddit.com/r/magic_survival" target="_blank" rel="noopener noreferrer" class="gold-link">r/magic_survival</a>.
-          All <span id="about-combo-count">62</span> combination mechanics, attribute thresholds, and stats, plus 55 magics (base stats &amp; traits), 182 artifacts, 63 synergies, 24 classes and 25 test subjects, are verified against game version <strong>v0.9941</strong>.
+          All <span id="about-combo-count">63</span> combination mechanics, attribute thresholds, and stats, plus 55 magics (base stats &amp; traits), 182 artifacts, 63 synergies, 24 classes and 25 test subjects, are verified against game version <strong>v0.9941</strong>.
         </p>
         <p class="about-disclaimer-text">
           <strong>Legal Disclaimer:</strong> Unofficial fan-made tool. Magic Survival and all in-game assets belong to <strong>LEME</strong>.

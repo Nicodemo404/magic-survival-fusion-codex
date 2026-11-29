@@ -31,9 +31,13 @@
       "nuke": "Nuke & Burst Cooldown",
       "support": "Support & Magic Circle"
     },
-    "planned_modules": [
-      "magic_circle_and_dem"
-    ]
+    "planned_modules": [],
+    "how_it_works_sources": {
+      "card": "In-game card text",
+      "game_files": "Decoded game files (community calculator data)",
+      "community": "Magic Survival Discord / community sheet (not official)",
+      "unconfirmed": "Not confirmed yet"
+    }
   },
   "base_magics": [
     {
@@ -2198,7 +2202,45 @@
       "unlock": {
         "map": "Sewage System",
         "source": "community FAQ, Magic Survival Discord"
-      }
+      },
+      "aliases": [
+        "GoC"
+      ],
+      "how_it_works": [
+        {
+          "text": "Not a damage spell: it makes the rest of your build stronger.",
+          "source": "card"
+        },
+        {
+          "text": "Combination slots: it uses one slot and adds 2, so a run holds Gate of Creation + 4 other combinations (Gate of Creation + 5 with Domain of Power). The extra slots open from Lv.75; each combination still costs one level-up.",
+          "source": "community",
+          "ref": "Discord moderator, 5/7/2026; #v09941-general 7/24/2025 and 5/4/2026"
+        },
+        {
+          "text": "ATK is Amplified by 20% for each activated Combination Magic. Amplify is its own multiplier, separate from ATK (v0.9941 raised it from 15%).",
+          "source": "card",
+          "ref": "15% -> 20%: #archived-help-and-questions 6/24/2026"
+        },
+        {
+          "text": "Whether Gate of Creation counts itself for the 20% is not confirmed.",
+          "source": "unconfirmed"
+        },
+        {
+          "text": "Max Level +5: your character's level cap (100 by default) becomes 105, so you get 5 more level-up picks.",
+          "source": "game_files",
+          "ref": "same effect as Akashic Record (+5) and Doctor (+3); base cap 100: Discord 3/15/2025, 9/13/2025"
+        },
+        {
+          "text": "Magic Circle (Material Synthesis) is used up and stops working; Intelligence stays active.",
+          "source": "community",
+          "ref": "#archived-help-and-questions 7/17/2025"
+        },
+        {
+          "text": "Gate of Creation, Overmind and Perpetual Engine each need a different Magic Circle trait, and Magic Circle takes only one trait per run, so a run can have only one of the three.",
+          "source": "game_files",
+          "ref": "Magic Circle has one trait level; the community calculator treats them as exclusive"
+        }
+      ]
     },
     {
       "id": "perpetual_engine",
@@ -2232,7 +2274,40 @@
       "unlock": {
         "map": "Sewage System",
         "source": "community FAQ, Magic Survival Discord"
-      }
+      },
+      "aliases": [
+        "PE"
+      ],
+      "how_it_works": [
+        {
+          "text": "Magic Circle never ends. Normally it Amplifies ATK by 25% (40% at Lv.5, +5% per level) for 5 seconds every 20 seconds.",
+          "source": "game_files",
+          "ref": "40% at max: #archived-help-and-questions 7/17/2025"
+        },
+        {
+          "text": "The circle's effect grows by 1% for every 3% Duration and every 3% Cooldown Decrease you have.",
+          "source": "card"
+        },
+        {
+          "text": "Whether that growth multiplies the circle's Amplify or adds to it is not confirmed.",
+          "source": "unconfirmed"
+        },
+        {
+          "text": "Unleash Mana's -15% All Magic Cooldown (\"when Magic Circle is active\") then works all the time, but it is not shown on the stat screen and does not count for effects that read the Cooldown stat (for example extra Plasma Ray beams).",
+          "source": "community",
+          "ref": "#v09941-general 4/17/2026"
+        },
+        {
+          "text": "Magic Circle keeps working (now permanently) and Intelligence stays active.",
+          "source": "community",
+          "ref": "passives stay on: #archived-help-and-questions 7/17/2025"
+        },
+        {
+          "text": "Gate of Creation, Overmind and Perpetual Engine each need a different Magic Circle trait, and Magic Circle takes only one trait per run, so a run can have only one of the three.",
+          "source": "game_files",
+          "ref": "Magic Circle has one trait level; the community calculator treats them as exclusive"
+        }
+      ]
     },
     {
       "id": "overmind",
@@ -2268,7 +2343,39 @@
       "unlock": {
         "map": "Sewage System",
         "source": "community FAQ, Magic Survival Discord"
-      }
+      },
+      "aliases": [],
+      "how_it_works": [
+        {
+          "text": "Only Combined Spells can be cast: every Active Magic that is not in a combination stops casting, Shield included.",
+          "source": "card",
+          "ref": "Shield: #v09941-general 9/8/2026"
+        },
+        {
+          "text": "For every level of Active Magic you took: Amplify ATK +1.5%, All Magic Size +0.5%, All Magic Cooldown -0.3%. The community calculator adds up the levels of all Active Magics you took, including the ones used in combinations.",
+          "source": "card",
+          "ref": "level count: community calculator (SunlessDriedTomatoes)"
+        },
+        {
+          "text": "At the community sheet's maximum of 121 levels: Amplify ATK +181.5% and All Magic Size +60.5%.",
+          "source": "community",
+          "ref": "MS Stat Breakdown (DolgerMS), #numbers 9/29/2026"
+        },
+        {
+          "text": "Magic Circle (Great Magic Circle) is used up and stops working; Intelligence stays active.",
+          "source": "community",
+          "ref": "#archived-help-and-questions 7/17/2025"
+        },
+        {
+          "text": "Required for Deus Ex Machina.",
+          "source": "card"
+        },
+        {
+          "text": "Gate of Creation, Overmind and Perpetual Engine each need a different Magic Circle trait, and Magic Circle takes only one trait per run, so a run can have only one of the three.",
+          "source": "game_files",
+          "ref": "Magic Circle has one trait level; the community calculator treats them as exclusive"
+        }
+      ]
     },
     {
       "id": "deus_ex_machina",
@@ -2308,7 +2415,31 @@
       "unlock": {
         "map": "Academy",
         "source": "community FAQ, Magic Survival Discord"
-      }
+      },
+      "aliases": [
+        "DEM"
+      ],
+      "how_it_works": [
+        {
+          "text": "Needs Overmind and must be your 3rd combination. No Magic Combination is possible after it, so a Domain of Power slot stays empty.",
+          "source": "card"
+        },
+        {
+          "text": "Max Level +10: your character's level cap (100 by default) becomes 110.",
+          "source": "card",
+          "ref": "base cap 100: Discord 3/15/2025, 9/13/2025"
+        },
+        {
+          "text": "For every level of Active Magic you took: All Magic Damage Multiplier +0.01 and All Magic Cooldown -0.1%. The multiplier is its own damage tag (75 levels = x1.75). Active Magics count even after they stop casting; passives do not.",
+          "source": "card",
+          "ref": "#guide 11/18/2026"
+        },
+        {
+          "text": "All passives and Overmind stay active.",
+          "source": "community",
+          "ref": "#archived-help-and-questions 7/17/2025"
+        }
+      ]
     }
   ]
 }

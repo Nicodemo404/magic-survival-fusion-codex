@@ -1,6 +1,6 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v16';
+const CACHE_NAME = 'ms-codex-v09941-v17';
 
 const APP_SHELL = [
   './',
@@ -15,6 +15,13 @@ const APP_SHELL = [
   './data/magics_v09941.json',
   './data/stats_v09941.json',
   './assets/icons/icons.css',
+  './assets/fonts/fonts.css',
+  './assets/fonts/inter-latin-var.woff2',
+  './assets/fonts/jetbrains-mono-latin-var.woff2',
+  './assets/fonts/philosopher-latin-400.woff2',
+  './assets/fonts/philosopher-latin-700.woff2',
+  './assets/fonts/philosopher-latin-400-italic.woff2',
+  './assets/fonts/philosopher-latin-700-italic.woff2',
   './assets/icons/magic.webp',
   './assets/icons/artifact.webp',
   './assets/icons/synergy.webp',
@@ -264,21 +271,6 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(event.request.url);
-
-  // External font CDN caching with graceful fallback
-  if (url.origin.includes('fonts.googleapis.com') || url.origin.includes('fonts.gstatic.com')) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) => {
-        return fetch(event.request).then((response) => {
-          if (response && response.ok) {
-            cache.put(event.request, response.clone());
-          }
-          return response;
-        }).catch(() => cache.match(event.request));
-      })
-    );
-    return;
-  }
 
   // Network-First for app code & data
   if (isNetworkFirst(event.request, url)) {
