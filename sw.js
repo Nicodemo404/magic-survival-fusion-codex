@@ -1,12 +1,23 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v18';
+const CACHE_NAME = 'ms-codex-v09941-v19';
 
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
-  './app.js',
+  './js/state.js',
+  './js/build.js',
+  './js/combinator.js',
+  './js/planner.js',
+  './js/inspector.js',
+  './js/details.js',
+  './js/codex.js',
+  './js/main.js',
+  './js/search.js',
+  './js/tracker.js',
+  './js/builds.js',
+  './js/calc.js',
   './manifest.json',
   './data/combinations_v09941.json',
   './data/filter_taxonomy_v09941.json',

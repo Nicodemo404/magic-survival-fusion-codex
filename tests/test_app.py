@@ -2,9 +2,11 @@
 
 Run from Code/:  python -m pytest tests -q
 """
-import json
+import re
 
 import pytest
+
+from style_snapshot import CODE_DIR
 
 DEM_BUILD = "#build=astrape,overmind,deus_ex_machina&dop=1"
 GOC_BUILD = "#build=astrape,blaster,gate_of_creation,avatar,brandish&dop=1"
@@ -21,8 +23,9 @@ def test_loads_clean_and_offline_only(app):
 
 
 @pytest.mark.parametrize("width", [360, 1280])
-def test_no_horizontal_scroll(app, width):
-    a = app(DEM_BUILD, width=width)
+@pytest.mark.parametrize("build", [DEM_BUILD, GOC_BUILD])
+def test_no_horizontal_scroll(app, width, build):
+    a = app(build, width=width)
     for tab in ("#nav-combinator", "#nav-planner", "#nav-codex"):
         a.click(tab)
         assert a.js("document.documentElement.scrollWidth") <= width, tab
@@ -114,20 +117,91 @@ def test_codex_links(app):
     assert a.page.locator('#stat-detail [data-detail="combo:deus_ex_machina"]').count() == 1
 
 
+def precache_count():
+    sw = (CODE_DIR / "sw.js").read_text(encoding="utf-8")
+    return sum(len(re.findall(r"'([^']+)'", re.search(rf"const {block} = \[(.*?)\];", sw, re.S).group(1)))
+               for block in ("APP_SHELL", "COMBO_ASSETS"))
+
+
 def test_service_worker_precaches_everything(app):
     a = app(service_workers="allow")
-    expected = a.js("""async () => {
+    want = precache_count()
+    expected = a.js("""async (want) => {
       const reg = await navigator.serviceWorker.ready;
       for (let i = 0; i < 60; i++) {
         const keys = await caches.keys();
         if (keys.length) {
           const n = (await (await caches.open(keys[0])).keys()).length;
-          if (n >= 154) return [keys[0], n];
+          if (n >= want) return [keys[0], n];
         }
         await new Promise(r => setTimeout(r, 500));
       }
       return null;
-    }""")
+    }""", want)
     assert expected is not None, "service worker did not finish precaching"
     sw = (a.page.context.request.get(a.base + "sw.js").text())
     assert f"'{expected[0]}'" in sw
+
+
+# --- v19 features ---
+
+def test_global_search_opens_sheet_and_back_keeps_query(app):
+    a = app()
+    a.click("#btn-global-search")
+    a.page.fill("#gsearch-input", "dragon's heart")
+    a.page.wait_for_timeout(200)
+    a.click("#gsearch-results .gsearch-row")
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Dragon's Heart"
+    a.click("#modal-content .detail-back")
+    assert a.page.locator("#gsearch-input").input_value() == "dragon's heart"
+    a.page.fill("#gsearch-input", "hallucination")
+    a.page.wait_for_timeout(200)
+    assert "Ultimate" in a.page.locator("#gsearch-results .gsearch-row").first.inner_text()
+
+
+def test_run_tracker_finds_synergies_and_persists(app):
+    a = app()
+    a.click("#nav-planner")
+    for name in ("Dragon's Magic", "Dragon's Heart", "Dragontongue"):
+        a.page.fill("#tracker-input", name)
+        a.page.press("#tracker-input", "Enter")
+    results = a.page.locator("#tracker-results").inner_text()
+    assert "ONE ARTIFACT AWAY (1)" in results.upper() and "Red Dragon" in results
+    a.click("#tracker-results .tracker-add-missing")
+    assert "ACTIVE SYNERGIES (1)" in a.page.locator("#tracker-results").inner_text().upper()
+    a.page.reload(wait_until="networkidle")
+    a.click("#nav-planner")
+    assert a.page.locator("#tracker-owned .tracker-owned-chip").count() == 4
+
+
+def test_saved_build_round_trip(app):
+    a = app(DEM_BUILD)
+    a.click("#nav-planner")
+    a.page.fill("#build-name-input", "DEM run")
+    a.click("#btn-save-build")
+    a.click('.btn-remove-slot[data-unpin="astrape"]')  # also drops DEM (fixed slot)
+    assert "deus_ex_machina" not in a.js("location.hash")
+    a.click('[data-build-load="0"]')
+    assert a.js("location.hash") == DEM_BUILD
+
+
+def test_ultimate_checklist(app):
+    a = app("#build=empyrean_wrath,teleport")
+    a.click("#nav-planner")
+    assert a.page.locator("#ultimate-check-list .ult-check").count() == 2
+    a.page.select_option("#run-class-select", "shaman")
+    a.page.select_option("#run-subject-select", "subject_shaman")
+    assert a.page.locator("#ultimate-check-list .ult-check.ready").count() == 1
+    assert a.page.locator("#ultimate-check-list .ult-req.missing").inner_text().strip().endswith("Jack o' Lantern")
+
+
+def test_support_calculator(app):
+    a = app()
+    a.click('.combo-card[data-id="deus_ex_machina"]')
+    a.page.fill("#calc-levels", "100")
+    a.page.dispatch_event("#calc-levels", "input")
+    out = a.page.locator("#calc-results").inner_text()
+    assert "×2" in out and "−37%" in out and "+150%" in out
+    a.click(".modal-close-btn")
+    a.click('.combo-card[data-id="gate_of_creation"]')
+    assert "+80%" in a.page.locator("#calc-results").inner_text()

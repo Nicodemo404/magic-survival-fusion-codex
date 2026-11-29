@@ -20,6 +20,11 @@ Hosted on GitHub Pages with zero external runtime dependencies, self-contained a
 - Share and Export: Share builds via URL hash (#build=...) and copy formatted Markdown tables ready for r/magic_survival.
 - Offline PWA: Pre-cached app shell and assets via Service Worker with isolated storage scope. Code and data are network-first (always the latest version online, cached copy offline); images stay cache-first.
 - In-Game Card Inspector: Mechanics, buff stats, penalty stats, artifact scaling guidance, and full-resolution screenshot viewer.
+- Global Search: one search (header button or the / key) over every combination, ultimate, magic, artifact, synergy, class and test subject; each result opens its own sheet, and Back returns to the results.
+- Run Tracker: add the artifacts you hold during a run to see every active synergy and the ones a single artifact away (Magnum Opus lowers each requirement by one).
+- Saved Builds: name and keep several builds on the device; load them back into the planner.
+- Ultimate Checklist: pick the run's class and test subject to see which pinned combinations meet their ultimate's class / subject requirement.
+- Support Calculator: Overmind, Deus Ex Machina, Gate of Creation and Perpetual Engine sheets compute their bonuses from the card numbers (unconfirmed rules show both readings).
 
 ---
 
@@ -27,7 +32,7 @@ Hosted on GitHub Pages with zero external runtime dependencies, self-contained a
 
 ```text
 python scripts/prepare_assets.py --only <id>[,<id>]   # screenshots in ../Lvl -> assets/thumbs + assets/cards (.webp)
-python scripts/build_sw.py --cache ms-codex-v09941-vN  # resync sw.js precache list + bump cache key in sw.js & app.js
+python scripts/build_sw.py --cache ms-codex-v09941-vN  # resync sw.js precache list + bump cache key in sw.js & js/state.js
 python scripts/build_game_data.py                      # ../research/ingame_*.{json,md} + icons -> data/artifacts, classes_subjects, magics + assets/icons sprites
 python scripts/build_stats_data.py                     # community stat sheet -> data/stats_v09941.json
 python scripts/make_og_banner.py                       # assets/og-banner.png link preview (counts read from data)
@@ -44,7 +49,7 @@ python tests/style_snapshot.py --save base.json        # computed-style snapshot
 Code/
 |-- index.html
 |-- styles.css
-|-- app.js
+|-- js/      (ES modules: main.js entry, state, build, combinator, planner, inspector, details, codex, search, tracker, builds, calc)
 |-- manifest.json
 |-- sw.js
 |-- data/

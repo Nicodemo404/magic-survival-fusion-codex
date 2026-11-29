@@ -219,9 +219,16 @@ def check_data():
     return ids
 
 
+JS_MODULES = sorted((CODE_DIR / "js").glob("*.js"))
+
+
+def app_source():
+    return "\n".join(p.read_text(encoding="utf-8") for p in JS_MODULES)
+
+
 def check_service_worker(ids):
     sw = (CODE_DIR / "sw.js").read_text(encoding="utf-8")
-    app = (CODE_DIR / "app.js").read_text(encoding="utf-8")
+    app = app_source()
 
     shell_m = re.search(r"const APP_SHELL = \[(.*?)\];", sw, re.S)
     combo_m = re.search(r"const COMBO_ASSETS = \[(.*?)\];", sw, re.S)
@@ -253,22 +260,28 @@ def check_service_worker(ids):
     sw_key = re.search(r"const CACHE_NAME = '([^']+)';", sw)
     app_key = re.search(r"const CURRENT_CACHE_NAME = '([^']+)';", app)
     if not sw_key or not app_key or sw_key.group(1) != app_key.group(1):
-        err(f"cache key mismatch: sw.js={sw_key and sw_key.group(1)} app.js={app_key and app_key.group(1)}")
+        err(f"cache key mismatch: sw.js={sw_key and sw_key.group(1)} js/state.js={app_key and app_key.group(1)}")
 
     shell_const = re.search(r"const APP_SHELL_ASSET_COUNT = (\d+);", app)
     if not shell_const or int(shell_const.group(1)) != len(shell):
-        err(f"app.js APP_SHELL_ASSET_COUNT={shell_const and shell_const.group(1)} but sw.js APP_SHELL has {len(shell)}")
+        err(f"js/state.js APP_SHELL_ASSET_COUNT={shell_const and shell_const.group(1)} but sw.js APP_SHELL has {len(shell)}")
+    for p in JS_MODULES:
+        if f"'./js/{p.name}'" not in sw:
+            err(f"sw.js APP_SHELL: js/{p.name} is not precached")
+    html = (CODE_DIR / "index.html").read_text(encoding="utf-8")
+    if '<script type="module" src="./js/main.js"></script>' not in html:
+        err("index.html: entry module ./js/main.js not loaded")
 
     print(f"  precache: {len(shell)} app shell + {len(combo_assets)} combo assets = {len(all_urls)} ({sw_key and sw_key.group(1)})")
 
 
 def check_csp_and_copy():
     html = (CODE_DIR / "index.html").read_text(encoding="utf-8")
-    app = (CODE_DIR / "app.js").read_text(encoding="utf-8")
+    app = app_source()
 
     if 'http-equiv="Content-Security-Policy"' not in html:
         err("index.html: CSP meta tag missing")
-    for name, text in (("index.html", html), ("app.js", app)):
+    for name, text in (("index.html", html), ("js/*.js", app)):
         handlers = re.findall(r"\son[a-z]+\s*=\s*[\"']", text)
         if handlers:
             err(f"{name}: inline event handlers found {handlers[:5]}")
@@ -277,8 +290,7 @@ def check_csp_and_copy():
     if re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html):
         err("index.html: inline <script> block found (blocked by CSP script-src)")
 
-    for name in ("index.html", "app.js", "README.md"):
-        text = (CODE_DIR / name).read_text(encoding="utf-8")
+    for name, text in [("index.html", html), ("js/*.js", app), ("README.md", (CODE_DIR / "README.md").read_text(encoding="utf-8"))]:
         if re.search(r"\b59 (?:verified )?[Cc]ombinations?\b|All 59\b", text):
             err(f"{name}: hardcoded '59' combination count left over")
 
@@ -288,8 +300,9 @@ def check_js_syntax():
     if not node:
         warn("node not found: skipped JS syntax check")
         return
-    for name in ("app.js", "sw.js"):
-        r = subprocess.run([node, "--check", str(CODE_DIR / name)], capture_output=True, text=True)
+    for path in JS_MODULES + [CODE_DIR / "sw.js"]:
+        name = path.relative_to(CODE_DIR).as_posix()
+        r = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
         if r.returncode != 0:
             err(f"{name}: syntax error\n{r.stderr.strip()}")
 

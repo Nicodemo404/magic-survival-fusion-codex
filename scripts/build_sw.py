@@ -3,7 +3,7 @@ Magic Survival — Fusion Codex: Service Worker precache sync
 
 Rewrites only the COMBO_ASSETS block in sw.js from data/combinations_v09941.json
 (one thumb + one card per combination) and, with --cache, bumps the cache key in
-BOTH sw.js (CACHE_NAME) and app.js (CURRENT_CACHE_NAME) so they never drift apart.
+BOTH sw.js (CACHE_NAME) and js/state.js (CURRENT_CACHE_NAME) so they never drift apart.
 Everything else in sw.js is left untouched.
 
 Usage:
@@ -18,7 +18,7 @@ from pathlib import Path
 CODE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = CODE_DIR / "data" / "combinations_v09941.json"
 SW_PATH = CODE_DIR / "sw.js"
-APP_PATH = CODE_DIR / "app.js"
+APP_PATH = CODE_DIR / "js" / "state.js"
 
 COMBO_BLOCK_RE = re.compile(r"(const COMBO_ASSETS = \[)(.*?)(\];)", re.S)
 SW_CACHE_RE = re.compile(r"(const CACHE_NAME = ')([^']+)(';)")
@@ -44,7 +44,7 @@ def sub_once(pattern: re.Pattern, repl, text: str, label: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Sync sw.js precache list and cache key.")
-    parser.add_argument("--cache", help="New cache key, e.g. ms-codex-v09941-v9 (updates sw.js and app.js).")
+    parser.add_argument("--cache", help="New cache key, e.g. ms-codex-v09941-v9 (updates sw.js and js/state.js).")
     args = parser.parse_args()
 
     db = json.loads(DB_PATH.read_text(encoding="utf-8"))
@@ -63,7 +63,7 @@ def main():
             raise ValueError("Cache key must look like ms-codex-v09941-vN")
         sw = sub_once(SW_CACHE_RE, lambda m: m.group(1) + args.cache + m.group(3), sw, "CACHE_NAME in sw.js")
         app, _ = read_text(APP_PATH)
-        app = sub_once(APP_CACHE_RE, lambda m: m.group(1) + args.cache + m.group(3), app, "CURRENT_CACHE_NAME in app.js")
+        app = sub_once(APP_CACHE_RE, lambda m: m.group(1) + args.cache + m.group(3), app, "CURRENT_CACHE_NAME in js/state.js")
         write_text(APP_PATH, app)
 
     write_text(SW_PATH, sw)
