@@ -853,6 +853,15 @@
         "size_scaling",
         "cdr_scaling"
       ]
+    },
+    "deus_ex_machina": {
+      "elements": [
+        "arcane"
+      ],
+      "functional": [
+        "survival_utility",
+        "cdr_scaling"
+      ]
     }
   }
 }

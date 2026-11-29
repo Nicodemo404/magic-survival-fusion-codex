@@ -18,7 +18,7 @@
   };
 
   const CACHE_PREFIX = 'ms-codex-';
-  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v15';
+  const CURRENT_CACHE_NAME = 'ms-codex-v09941-v16';
   // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
   const APP_SHELL_ASSET_COUNT = 21;
 
@@ -133,6 +133,7 @@
     magicsData: null,
     statsData: null,
     detailHistory: [], // Back stack for the detail sheets
+    specialRecipe: {}, // pseudo recipe ids of rule combinations (Deus Ex Machina): name + where they link
     currentView: null,
     comboMap: new Map(),
     magicMap: new Map(),
@@ -248,7 +249,16 @@
   }
 
   function getMagicName(magicId) {
-    return state.magicMap.get(magicId)?.name || magicId;
+    return state.magicMap.get(magicId)?.name || state.specialRecipe[magicId]?.name || magicId;
+  }
+
+  // Deus Ex Machina: needs a combination (Overmind) and a fixed slot instead of two magics
+  function isRuleCombo(combo) {
+    return Boolean(combo && combo.recipe);
+  }
+
+  function ordinal(n) {
+    return `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
   }
 
   // Small in-game icon from the generated sprite sheets (assets/icons/icons.css): kind = magic|artifact|synergy|class|subject
@@ -258,6 +268,10 @@
 
   function iconHtml(kind, id, extraClass = '') {
     if (!id) return '';
+    if (kind === 'magic' && state.specialRecipe[id]) {
+      const sp = state.specialRecipe[id];
+      return sp.comboId ? `<img class="ico ico-combo${extraClass ? ' ' + extraClass : ''}" src="./assets/thumbs/${escapeHtml(sp.comboId)}.webp" alt="" draggable="false" />` : '';
+    }
     return `<span class="ico ico-${kind} ico-${kind}-${escapeHtml(String(id))}${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"></span>`;
   }
 
@@ -297,7 +311,29 @@
       unique.splice(gocIdx, 1);
       unique.splice(BASE_SLOT_LEVELS.length - 1, 0, GOC_ID);
     }
-    return unique.slice(0, getMaxSlots(unique, dop));
+    return dropInvalidRuleCombos(unique.slice(0, getMaxSlots(unique, dop))).ids;
+  }
+
+  // A rule combination must sit in its slot with its required combination before it; nothing may follow it.
+  function dropInvalidRuleCombos(ids) {
+    const removed = [];
+    let list = ids.slice();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i = 0; i < list.length; i++) {
+        const c = state.comboMap.get(list[i]);
+        if (!isRuleCombo(c)) continue;
+        const ok = i === c.recipe.slot - 1 && list.slice(0, i).includes(c.recipe.requires_combination_id) && i === list.length - 1;
+        if (!ok) {
+          removed.push(c.name);
+          list.splice(i, 1);
+          changed = true;
+          break;
+        }
+      }
+    }
+    return { ids: list, removed };
   }
 
   // --- Pinned State & Persistence ---
@@ -398,13 +434,18 @@
     const idx = state.pinned.indexOf(comboId);
     if (idx !== -1) {
       state.pinned.splice(idx, 1);
+      const ruleCheck = dropInvalidRuleCombos(state.pinned);
+      const ruleRemoved = ruleCheck.removed;
+      if (ruleRemoved.length > 0) state.pinned = ruleCheck.ids;
       // Unpinning Gate of Creation closes its 2 bonus slots: trim back to the remaining slot count.
       const dropped = state.pinned.length > getMaxSlots() ? state.pinned.splice(getMaxSlots()) : [];
       if (dropped.length > 0) {
         const names = dropped.map(id => state.comboMap.get(id)?.name || id).join(', ');
         showToast(`GoC Bonus slots closed. Also removed: ${names}.`, 'warning');
       } else {
-        showToast('Removed combination from build planner.', 'info');
+        showToast(ruleRemoved.length > 0
+          ? `Removed. ${ruleRemoved.join(', ')} was removed too: it needs its required combination and its fixed slot.`
+          : 'Removed combination from build planner.', ruleRemoved.length > 0 ? 'warning' : 'info');
       }
     } else {
       const maxSlots = getMaxSlots();
@@ -417,6 +458,23 @@
           : 'All 3 fusion slots are full (Lv.25, Lv.50, Lv.75). Remove one first.';
         showToast(msg, 'warning');
         return;
+      }
+      const ruleHolder = state.pinned.map(id => state.comboMap.get(id)).find(isRuleCombo);
+      if (ruleHolder) {
+        showToast(`Magic Combination is no longer possible after ${ruleHolder.name}.`, 'warning');
+        return;
+      }
+      const candidate = state.comboMap.get(comboId);
+      if (isRuleCombo(candidate)) {
+        const reqName = getMagicName(candidate.main.magic_id);
+        if (!state.pinned.includes(candidate.recipe.requires_combination_id)) {
+          showToast(`${candidate.name} needs ${reqName} in your build first.`, 'warning');
+          return;
+        }
+        if (state.pinned.length !== candidate.recipe.slot - 1) {
+          showToast(`${candidate.name} is available only as the ${ordinal(candidate.recipe.slot)} combination: pin it when ${candidate.recipe.slot - 1} combinations are in your build.`, 'warning');
+          return;
+        }
       }
       state.pinned.push(comboId);
       const combo = state.comboMap.get(comboId);
@@ -485,7 +543,7 @@
     const mainIds = [];
     for (const cid of state.pinned) {
       const c = state.comboMap.get(cid);
-      if (c && !mainIds.includes(c.main.magic_id)) mainIds.push(c.main.magic_id);
+      if (c && !isRuleCombo(c) && !mainIds.includes(c.main.magic_id)) mainIds.push(c.main.magic_id);
     }
 
     const byMagic = mainIds.map(mid => {
@@ -1238,8 +1296,8 @@
       const badgeClass = isBonusSlot(i) ? 'slot-level-badge bonus' : 'slot-level-badge';
       if (cid) {
         const c = state.comboMap.get(cid);
-        const mainM = state.magicMap.get(c.main.magic_id)?.name || c.main.magic_id;
-        const matM = state.magicMap.get(c.material.magic_id)?.name || c.material.magic_id;
+        const mainM = getMagicName(c.main.magic_id);
+        const matM = getMagicName(c.material.magic_id);
         const matClass = isMaterialKept(c) ? 'recipe-text-main' : 'recipe-text-mat';
         return `
           <div class="planner-slot-card" data-slot-index="${i}">
@@ -1328,7 +1386,7 @@
         for (const cid of state.pinned) {
           const c = state.comboMap.get(cid);
           if (!c) continue;
-          if (isPassiveMain(c)) buildWideCombos.push(c.name);
+          if (isPassiveMain(c) || isRuleCombo(c)) buildWideCombos.push(c.name);
           else uniqueMainMagics.add(c.main.magic_id);
         }
 
@@ -1399,7 +1457,7 @@
 
         for (const cid of state.pinned) {
           const c = state.comboMap.get(cid);
-          if (!c) continue;
+          if (!c || isRuleCombo(c)) continue;
 
           // Main magic
           const mId = c.main.magic_id;
@@ -1495,7 +1553,7 @@
     const uniqueMainMagics = new Set();
     for (const cid of state.pinned) {
       const c = state.comboMap.get(cid);
-      if (c && !isPassiveMain(c)) uniqueMainMagics.add(c.main.magic_id);
+      if (c && !isPassiveMain(c) && !isRuleCombo(c)) uniqueMainMagics.add(c.main.magic_id);
     }
     const artifactLines = Array.from(uniqueMainMagics).map(mid => {
       const names = getMagicArtifacts(mid).map(a => a.name);
@@ -1504,8 +1562,8 @@
 
     const rows = state.pinned.map((id, i) => {
       const c = state.comboMap.get(id);
-      const mainM = state.magicMap.get(c.main.magic_id)?.name || c.main.magic_id;
-      const matM = state.magicMap.get(c.material.magic_id)?.name || c.material.magic_id;
+      const mainM = getMagicName(c.main.magic_id);
+      const matM = getMagicName(c.material.magic_id);
       const mainNote = isPassiveMain(c) ? ' *(Passive · Build-wide, no spell artifacts)*' : '';
       const keptNote = isMaterialKept(c) ? ' *(Passive · Kept)*' : '';
       return `| ${getSlotLabel(i)} | **${c.name}** | ${mainM} — ${c.main.attribute} (Lv.${c.main.level})${mainNote} | ${matM} — ${c.material.attribute} (Lv.${c.material.level})${keptNote} |`;
@@ -1562,8 +1620,8 @@
 
     const mainMagic = state.magicMap.get(combo.main.magic_id);
     const matMagic = state.magicMap.get(combo.material.magic_id);
-    const mainName = mainMagic ? mainMagic.name : combo.main.magic_id;
-    const matName = matMagic ? matMagic.name : combo.material.magic_id;
+    const mainName = mainMagic ? mainMagic.name : getMagicName(combo.main.magic_id);
+    const matName = matMagic ? matMagic.name : getMagicName(combo.material.magic_id);
 
     const isPinned = state.pinned.includes(combo.id);
     const kept = isMaterialKept(combo);
@@ -1573,7 +1631,9 @@
     const mainArtifactsText = mainArtifacts.length > 0
       ? `: ${mainArtifacts.map(a => escapeHtml(a.name)).join(', ')}`
       : '';
-    const artifactNoteHtml = passiveMain
+    const artifactNoteHtml = isRuleCombo(combo)
+      ? `<strong>Artifacts:</strong> No Main Magic: ${escapeHtml(combo.name)} scales with your Active Magic levels, not with spell-specific artifacts.`
+      : passiveMain
       ? `<strong>Artifacts:</strong> Build-wide support fusion — <em>${escapeHtml(mainName)}</em> is a passive with no spell-specific artifacts, so this fusion doesn't scale with single-magic artifacts. <em>${escapeHtml(matName)}</em> ${matFate}.`
       : `<strong>Artifacts:</strong> Only <em>${escapeHtml(mainName)}</em> artifacts boost this fusion${mainArtifactsText}. <em>${escapeHtml(matName)}</em> ${matFate}.`;
     const comboNotes = getComboNotes(combo);
@@ -1615,7 +1675,8 @@
         ${ICONS.zoom} <span>View In-Game Card</span>
       </button>
 
-      <div class="modal-recipe-box">
+      ${isRuleCombo(combo) ? renderRuleRecipeHtml(combo) : ''}
+      <div class="modal-recipe-box${isRuleCombo(combo) ? ' hidden' : ''}">
         <div class="modal-recipe-block main">
           <div class="modal-recipe-tag">${passiveMain ? 'MAIN · PASSIVE (BUILD-WIDE)' : 'MAIN · ARTIFACT SCALED'}</div>
           <div class="modal-recipe-val">${detailLink(`magic:${combo.main.magic_id}`, `${iconHtml('magic', combo.main.magic_id, 'ico-lg')}<span>${escapeHtml(mainName)} — ${escapeHtml(combo.main.attribute)} (Lv.${combo.main.level})</span>`, '', combo.main.attribute)}</div>
@@ -1995,7 +2056,23 @@
     return state.magicsData?.combination_numbers?.[comboId] || null;
   }
 
+  function renderRuleRecipeHtml(combo) {
+    const req = state.comboMap.get(combo.recipe.requires_combination_id);
+    return `
+      <div class="modal-recipe-box">
+        <div class="modal-recipe-block main">
+          <div class="modal-recipe-tag">REQUIRES COMBINATION</div>
+          <div class="modal-recipe-val">${req ? detailLink(`combo:${req.id}`, `<img class="ico ico-lg ico-combo" src="./assets/thumbs/${escapeHtml(req.id)}.webp" alt="" draggable="false" /><span>${escapeHtml(req.name)} — in your build</span>`) : escapeHtml(combo.recipe.requires_combination_id)}</div>
+        </div>
+        <div class="modal-recipe-block material">
+          <div class="modal-recipe-tag">SLOT RULE</div>
+          <div class="modal-recipe-val"><span>Available only in the ${ordinal(combo.recipe.slot)} combination. No Magic Combination is possible after it.</span></div>
+        </div>
+      </div>`;
+  }
+
   function renderComboNumbersHtml(combo) {
+    if (isRuleCombo(combo)) return '';
     const nums = getComboNumbers(combo.id);
     if (!nums) return '';
     const mainId = combo.main.magic_id;
@@ -2379,6 +2456,10 @@
     const modalOpen = document.getElementById('detail-modal')?.classList.contains('open');
     if (push && modalOpen && state.currentView && state.currentView.spec === spec && (state.currentView.trait || '') === (trait || '')) return;
     const [kind, id] = String(spec).split(':');
+    if (kind === 'magic' && state.specialRecipe[id]) {
+      if (state.specialRecipe[id].spec) openDetail(state.specialRecipe[id].spec, '', push);
+      return;
+    }
     if (kind === 'combo') {
       if (push) pushDetailView();
       openInspectorModal(id);
@@ -2719,6 +2800,13 @@
       // Fast Lookup Maps
       for (const c of state.db.combinations) {
         state.comboMap.set(c.id, c);
+      }
+      // Rule combinations (Deus Ex Machina) have no two-magic recipe: their main part is a required
+      // combination and their second part is a slot rule.
+      for (const c of state.db.combinations.filter(isRuleCombo)) {
+        const req = state.comboMap.get(c.recipe.requires_combination_id);
+        state.specialRecipe[c.main.magic_id] = { name: req ? req.name : c.recipe.requires_combination_id, spec: `combo:${c.recipe.requires_combination_id}`, comboId: c.recipe.requires_combination_id };
+        state.specialRecipe[c.material.magic_id] = { name: 'Slot rule', spec: null };
       }
       for (const m of state.db.base_magics) {
         state.magicMap.set(m.id, m);

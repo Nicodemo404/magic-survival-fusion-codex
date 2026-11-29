@@ -2333,6 +2333,12 @@
       "fusion_multiplier": null,
       "fusion_base_damage": null,
       "trait_multiplier": null
+    },
+    "deus_ex_machina": {
+      "main_base_damage": null,
+      "fusion_multiplier": null,
+      "fusion_base_damage": null,
+      "trait_multiplier": null
     }
   },
   "ultimate_checks": [

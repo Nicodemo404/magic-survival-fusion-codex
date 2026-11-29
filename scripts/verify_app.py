@@ -69,7 +69,14 @@ def check_data():
             err(f"{cid}: category '{c.get('category')}' not in meta.categories")
         if "material_consumed" in c and not isinstance(c["material_consumed"], bool):
             err(f"{cid}: material_consumed must be a boolean")
-        for role in ("main", "material"):
+        recipe = c.get("recipe")
+        if recipe:
+            # Rule combination (Deus Ex Machina): a required combination + a fixed slot instead of two magics
+            if recipe.get("requires_combination_id") not in {x["id"] for x in combos}:
+                err(f"{cid}: recipe requires unknown combination '{recipe.get('requires_combination_id')}'")
+            if not isinstance(recipe.get("slot"), int) or not 1 <= recipe["slot"] <= 3:
+                err(f"{cid}: recipe slot must be 1-3")
+        for role in (() if recipe else ("main", "material")):
             part = c.get(role) or {}
             magic = magics.get(part.get("magic_id"))
             if not magic:
@@ -327,7 +334,7 @@ def check_magics_and_icons(ids):
     db = load_json("combinations_v09941.json")
     if db:
         for c in db.get("combinations", []):
-            for part in ("main", "material"):
+            for part in (() if c.get("recipe") else ("main", "material")):
                 if c[part]["magic_id"] not in mids:
                     err(f"{c['id']}: {part} magic '{c[part]['magic_id']}' missing from magics_v09941.json")
 

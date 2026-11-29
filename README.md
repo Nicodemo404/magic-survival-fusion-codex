@@ -1,6 +1,6 @@
 # Magic Survival - Fusion Codex (v0.9941)
 
-An offline-first Progressive Web App (PWA) and interactive reference tool for Magic Survival v0.9941, built for the community on r/magic_survival. Covers all 62 verified combinations, including the 3 Magic Circle support combinations.
+An offline-first Progressive Web App (PWA) and interactive reference tool for Magic Survival v0.9941, built for the community on r/magic_survival. Covers all 63 verified combinations, including the 3 Magic Circle support combinations and Deus Ex Machina (Overmind + 3rd combination only).
 
 Hosted on GitHub Pages with zero external runtime dependencies, self-contained assets, and installable on Android and iOS.
 

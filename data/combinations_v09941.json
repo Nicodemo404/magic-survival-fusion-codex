@@ -2,7 +2,7 @@
   "meta": {
     "app_name": "Magic Survival — Fusion Codex",
     "game_version": "v0.9941",
-    "total_combinations": 62,
+    "total_combinations": 63,
     "terminology": {
       "combination": {
         "in_game": "Magic Combination",
@@ -2267,6 +2267,46 @@
       "raw_path": "./assets/cards/overmind.webp",
       "unlock": {
         "map": "Sewage System",
+        "source": "community FAQ, Magic Survival Discord"
+      }
+    },
+    {
+      "id": "deus_ex_machina",
+      "name": "Deus Ex Machina",
+      "category": "support",
+      "main": {
+        "magic_id": "overmind",
+        "attribute": "Combination Magic",
+        "level": 0
+      },
+      "material": {
+        "magic_id": "third_combination_slot",
+        "attribute": "Available only in the 3rd combination",
+        "level": 0
+      },
+      "recipe": {
+        "requires_combination_id": "overmind",
+        "slot": 3,
+        "text": "Overmind + Available only in the 3rd combination"
+      },
+      "mechanics": [
+        "For each level of acquired Active Magic, the following stats are enhanced: All Magic Damage Multiplier increases by 0.01, and All Magic Cooldown decreases by 0.1%."
+      ],
+      "buffs": [
+        "Increase Max Level by 10",
+        "All Magic Damage Multiplier increases by 0.01 per Active Magic level",
+        "Decrease All Magic Cooldown by 0.1% per Active Magic level"
+      ],
+      "penalties": [
+        "Magic Combination is no longer possible"
+      ],
+      "source_file": "Screenshot_2026-11-29_deus_ex_machina.jpg",
+      "verified": true,
+      "thumb_path": "./assets/thumbs/deus_ex_machina.webp",
+      "card_path": "./assets/cards/deus_ex_machina.webp",
+      "raw_path": "./assets/cards/deus_ex_machina.webp",
+      "unlock": {
+        "map": "Academy",
         "source": "community FAQ, Magic Survival Discord"
       }
     }

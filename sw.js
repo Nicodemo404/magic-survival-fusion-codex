@@ -1,6 +1,6 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v15';
+const CACHE_NAME = 'ms-codex-v09941-v16';
 
 const APP_SHELL = [
   './',
@@ -151,6 +151,8 @@ const COMBO_ASSETS = [
   './assets/cards/perpetual_engine.webp',
   './assets/thumbs/overmind.webp',
   './assets/cards/overmind.webp',
+  './assets/thumbs/deus_ex_machina.webp',
+  './assets/cards/deus_ex_machina.webp',
 ];
 
 const PRECACHE_URLS = [...APP_SHELL, ...COMBO_ASSETS];
