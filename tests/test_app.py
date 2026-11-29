@@ -154,6 +154,10 @@ def test_global_search_opens_sheet_and_back_keeps_query(app):
     assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Dragon's Heart"
     a.click("#modal-content .detail-back")
     assert a.page.locator("#gsearch-input").input_value() == "dragon's heart"
+    for short, name in (("dem", "Deus Ex Machina"), ("goc", "Gate of Creation"), ("pe", "Perpetual Engine")):
+        a.page.fill("#gsearch-input", short)
+        a.page.wait_for_timeout(200)
+        assert a.page.locator("#gsearch-results .gsearch-name").first.inner_text() == name, short
     a.page.fill("#gsearch-input", "hallucination")
     a.page.wait_for_timeout(200)
     assert "Ultimate" in a.page.locator("#gsearch-results .gsearch-row").first.inner_text()

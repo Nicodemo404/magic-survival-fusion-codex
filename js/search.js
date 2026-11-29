@@ -18,13 +18,15 @@ function comboThumb(id) {
 
 function buildSearchIndex() {
   const items = [];
-  const add = (kind, spec, name, extra, icon, sub = '') => items.push({
-    kind, spec, name, sub, icon, key: name.toLowerCase(), extra: String(extra || '').toLowerCase()
+  const add = (kind, spec, name, extra, icon, sub = '', aliases = []) => items.push({
+    kind, spec, name, sub, icon, key: name.toLowerCase(), aliases: aliases.map(a => a.toLowerCase()),
+    extra: String(extra || '').toLowerCase()
   });
   for (const c of state.db.combinations) {
     add('combo', `combo:${c.id}`, c.name,
       [...(c.aliases || []), getMagicName(c.main.magic_id), getMagicName(c.material.magic_id), ...(c.mechanics || [])].join(' '),
-      comboThumb(c.id), `${getMagicName(c.main.magic_id)} + ${c.recipe ? c.material.attribute : getMagicName(c.material.magic_id)}`);
+      comboThumb(c.id), `${getMagicName(c.main.magic_id)} + ${c.recipe ? c.material.attribute : getMagicName(c.material.magic_id)}`,
+      c.aliases || []);
   }
   for (const u of state.magicsData?.ultimates || []) {
     const c = state.comboMap.get(u.combination_id);
@@ -49,7 +51,7 @@ function buildSearchIndex() {
   return items;
 }
 
-// Name matches rank first (exact, prefix, word prefix, anywhere); effect text only from 3 letters on.
+// Name and short-name matches rank first (exact, prefix, word prefix, anywhere); effect text only from 3 letters on.
 function searchEntities(query) {
   const q = String(query || '').trim().toLowerCase();
   if (!q) return [];
@@ -57,8 +59,8 @@ function searchEntities(query) {
   const scored = [];
   for (const it of searchIndex) {
     let score = -1;
-    if (it.key === q) score = 0;
-    else if (it.key.startsWith(q)) score = 1;
+    if (it.key === q || it.aliases.includes(q)) score = 0;
+    else if (it.key.startsWith(q) || it.aliases.some(a => a.startsWith(q))) score = 1;
     else if (it.key.split(/[\s'-]+/).some(w => w.startsWith(q))) score = 2;
     else if (it.key.includes(q)) score = 3;
     else if (q.length >= 3 && it.extra.includes(q)) score = 5;

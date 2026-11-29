@@ -10,7 +10,7 @@ const STORAGE_KEYS = {
 };
 
 const CACHE_PREFIX = 'ms-codex-';
-const CURRENT_CACHE_NAME = 'ms-codex-v09941-v19';
+const CURRENT_CACHE_NAME = 'ms-codex-v09941-v20';
 // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
 const APP_SHELL_ASSET_COUNT = 39;
 
