@@ -4022,3 +4022,398 @@ body { font-synthesis: none; }   /* Patrick Hand has one weight: never fake a bo
 .gsearch-row:hover { background: #0e0e0e; }
 .gsearch-name { font-family: var(--font-serif); font-size: 16px; font-weight: 400; }
 .gsearch-kind { border: 0; padding: 0; color: var(--text-dim); font-family: var(--font-sans); font-size: 11px; }
+
+/* ==========================================================================
+   DESIGN D · phase 4 (v24): Build Planner as Build / Run / Gear
+   Text tabs on graphite; slot cards in rows of 3; every tool is one black
+   chalk panel with hairline rows (no boxes inside boxes).
+   ========================================================================== */
+.planner-tabs { display: flex; align-items: baseline; gap: 20px; margin: 2px 4px 12px; }
+.planner-tab {
+  padding: 6px 0 5px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.planner-tab:hover { color: var(--text); }
+.planner-tab.is-active { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text); }
+.planner-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.planner-slot-count { margin-left: auto; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+/* an empty build: one card on Build, one hint line on Run and Gear, no stack of empty panels */
+#tab-planner.is-empty .needs-build,
+#tab-planner.is-empty .planner-slot-count { display: none; }
+#tab-planner:not(.is-empty) .only-empty { display: none; }
+.planner-empty { padding: 30px 20px 26px; margin-bottom: 12px; text-align: center; }
+.planner-empty-title { margin: 0 0 6px; font-family: var(--font-serif); font-size: 30px; font-weight: 400; line-height: 1.1; color: var(--text); }
+.planner-empty p { max-width: 30ch; margin: 0 auto 18px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+.planner-hint { margin: 0 4px 12px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+/* ---------- Build: slot cards in rows of 3 ---------- */
+.planner-build { margin-bottom: 12px; }
+.planner-build-title { margin: 0 4px 8px; font-family: var(--font-serif); font-size: 22px; font-weight: 400; color: var(--text); }
+.planner-slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.planner-slot-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 28px 6px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+}
+.planner-slot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-image: url(assets/ui/chalk-lg.svg) 12 fill / 12px round;
+}
+.slot-level-badge,
+.slot-level-badge.bonus {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.btn-remove-slot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--text-dim);
+}
+.btn-remove-slot svg { width: 13px; height: 13px; }
+.btn-remove-slot:hover { color: var(--pen-red); }
+.detail-link.planner-slot-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.planner-slot-thumb {
+  width: 76%;
+  max-width: 96px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+.planner-slot-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.planner-slot-open:hover .planner-slot-name { color: var(--gold); }
+.planner-slot-recipe {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+.planner-slot-recipe .rc-main { color: var(--main-green); }
+.planner-slot-recipe .rc-mat { color: var(--mat-crimson); }
+.planner-slot-recipe .rc-rule { color: var(--rule-purple); }
+.slot-moves { display: flex; justify-content: space-between; width: 100%; margin-top: auto; padding-top: 2px; }
+.btn-move-slot {
+  width: 38px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+}
+.btn-move-slot svg { width: 16px; height: 16px; }
+.btn-move-slot:hover:not(:disabled) { color: var(--gold); border: 0; }
+.btn-move-slot:disabled { opacity: 0.22; }
+.planner-slot-card.empty {
+  justify-content: center;
+  gap: 4px;
+  min-height: 150px;
+  padding: 28px 6px 10px;
+  color: var(--text-dim);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+.planner-slot-card.empty::before { opacity: 0.5; }
+.planner-slot-card.empty:hover { color: var(--text); background: transparent; border: 0; }
+.planner-empty-plus { font-size: 30px; font-weight: 300; line-height: 1; color: inherit; }
+.planner-empty-text { display: block; line-height: 1.3; }
+.conflict-warning-banner {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  color: var(--pen-red);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.conflict-warning-banner strong { color: var(--pen-red); }
+.planner-note {
+  margin: 0 4px 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.planner-note strong { color: var(--text); }
+.planner-note svg { width: 14px; height: 14px; color: var(--rule-purple); }
+
+/* one black panel with rows: Domain of Power, Ultimates, Saved builds */
+.planner-rows { padding: 4px 16px; margin: 0 0 12px; }
+.planner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 13px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-align: left;
+}
+.planner-row:first-child { border-top: 0; }
+.planner-row-label { font-weight: 500; color: var(--text); }
+.planner-row-value { font-size: 13px; color: var(--text-muted); text-align: right; }
+.planner-row-link { cursor: pointer; }
+.planner-row-link .planner-row-value::after { content: " ›"; color: var(--text-dim); }
+.planner-row-link:hover .planner-row-label { color: var(--gold); }
+.planner-row-stack { flex-direction: column; align-items: stretch; gap: 10px; }
+.planner-dop-toggle { margin: 0; padding: 13px 0; background: none; border-radius: 0; }
+.planner-dop-toggle.planner-row:first-child { border-top: 0; }
+.planner-dop-title { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text); }
+.planner-dop-hint { font-size: 11.5px; color: var(--text-dim); }
+.toggle-switch { width: 40px; height: 22px; }
+.toggle-slider { background: #262626; border: 0; }
+.toggle-slider:before { width: 16px; height: 16px; left: 3px; bottom: 3px; background: var(--text-muted); }
+.toggle-switch input:checked + .toggle-slider { background: var(--gold); border: 0; }
+.toggle-switch input:checked + .toggle-slider:before { transform: translateX(18px); background: #000; }
+.toggle-switch input:focus-visible + .toggle-slider { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* buttons: flat dark inside black panels, cream for the main action, chalk-edged on graphite */
+.btn-action {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 16px;
+  background: #1a1a1a;
+  border: 0;
+  border-radius: 3px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn-action:hover { background: #242424; color: var(--text); border: 0; }
+.btn-action.primary { background: var(--text); color: #000; font-weight: 600; }
+.btn-action.primary:hover { background: #fff; color: #000; }
+.planner-actions-row { flex-direction: row; gap: 8px; margin: 0 0 14px; }
+.planner-actions-row .btn-action { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 10px 8px; background: transparent; border-radius: 0; font-size: 13.5px; white-space: nowrap; }
+.planner-actions-row .btn-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-image: url(assets/ui/chalk-sm.svg) 12 fill / 12px round;
+}
+.planner-actions-row .btn-action:hover { background: transparent; color: var(--gold); }
+
+.build-name-input,
+.run-select {
+  height: 40px;
+  padding: 0 12px;
+  background: #1a1a1a;
+  border: 0;
+  border-radius: 3px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.build-name-input::placeholder { color: var(--text-dim); }
+.build-name-input:focus,
+.run-select:focus { outline: 2px solid var(--gold-border); outline-offset: 0; border: 0; }
+.saved-build-form { margin: 0; }
+.saved-builds-list, .ultimate-check-list { gap: 0; margin-top: 2px; }
+.saved-build { padding: 10px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.saved-builds-list .saved-build:first-child { border-top: 0; }
+.saved-build-name { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--text); }
+.saved-build-sub { font-size: 12px; color: var(--text-muted); }
+.saved-build-thumbs .ico-combo { width: 26px; height: 26px; border-radius: 0; }
+.saved-build-actions { flex-direction: row; align-items: center; gap: 6px; }
+.saved-build-actions .btn-action { padding: 7px 12px; font-size: 13px; }
+
+/* ---------- Run and Gear: one black panel per tool ---------- */
+.planner-tool { padding: 16px 16px 14px; margin: 0 0 12px; }
+.planner-tool .panel-header { flex-wrap: nowrap; margin-bottom: 2px; }
+#tab-planner .panel-title { gap: 0; font-family: var(--font-serif); font-size: 22px; font-weight: 400; color: var(--text); white-space: normal; }
+#tab-planner .panel-subtitle { margin: 2px 0 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+#tab-planner .btn-reset-filters { font-family: var(--font-sans); font-size: 13px; color: var(--text-muted); }
+#tab-planner .btn-reset-filters:hover { color: var(--text); }
+#tab-planner .placeholder-dim-text { font-size: 13px; color: var(--text-dim); }
+
+/* ultimate checklist: a hairline row per ultimate; met = green, missing = red */
+.run-setup { margin-bottom: 4px; }
+.ult-check { padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.ult-check:first-child { border-top: 0; }
+.ult-check.ready { border-color: var(--border); }
+.ult-check.ready .ult-check-head strong { color: var(--gold); }
+.ult-check-head .detail-link { text-decoration: none; }
+.ult-check-head strong { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--text); }
+.ult-check-head .ico-combo { width: 30px; height: 30px; border-radius: 0; }
+.ult-tag { padding: 0; background: none; border: 0; border-radius: 0; font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); }
+.ult-reqs { gap: 4px 14px; margin-top: 6px; }
+.ult-req { padding: 0; background: none; border: 0; border-radius: 0; font-size: 13px; }
+.ult-req .detail-link { color: inherit; text-decoration: none; }
+.ult-req.ok { color: var(--main-green); }
+.ult-req.missing { color: var(--pen-red); }
+.ultimate-check-list .num-source { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* leveling checklist: magic name, then a hairline row per trait */
+.magic-checklist-group { padding: 10px 0 4px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.magic-checklist-group:first-child { border-top: 0; padding-top: 0; }
+.magic-checklist-group.has-conflict { border-color: var(--border); }
+.magic-group-header { margin-bottom: 4px; }
+.magic-group-name { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--text); }
+.magic-group-name .detail-link { text-decoration: none; color: inherit; }
+.conflict-badge { padding: 0; background: none; border: 0; border-radius: 0; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--pen-red); }
+.group-checklist-items { gap: 0; }
+.checklist-item { gap: 12px; padding: 9px 0; background: none; border: 0; border-radius: 0; }
+.checklist-item:hover { background: none; }
+.checklist-item:hover .check-attr-desc { color: var(--gold); }
+.checklist-item.checked { opacity: 1; border: 0; }
+.check-box { width: 20px; height: 20px; border: 1.5px solid #595959; border-radius: 3px; background: none; }
+.checklist-item.checked .check-box { background: var(--main-green); border-color: var(--main-green); color: #000; }
+.check-info { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; }
+.check-attr-desc { font-family: var(--font-sans); font-size: 14px; color: var(--text); }
+.checklist-item.checked .check-attr-desc { color: var(--main-green); text-decoration: none; }
+.check-role-pill, .check-role-pill.main, .check-role-pill.material { padding: 0; background: none; border: 0; border-radius: 0; font-family: var(--font-sans); font-size: 12px; }
+.check-role-pill.main { color: var(--main-green); }
+.check-role-pill.material { color: var(--mat-crimson); }
+
+/* run tracker: owned artifacts as soft chips, synergies as hairline rows */
+.tracker-count-label { margin-left: auto; font-size: 12.5px; color: var(--gold); white-space: nowrap; }
+.tracker-results { gap: 14px; margin-top: 10px; }
+.tracker-group .modal-mechanics-title { margin: 0 0 2px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: normal; font-family: var(--font-sans); }
+.tracker-group { gap: 0; }
+.tracker-syn { padding: 10px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.tracker-syn-head .detail-link { text-decoration: none; }
+.tracker-syn-head strong { font-family: var(--font-serif); font-size: 16px; font-weight: 400; color: var(--gold); }
+.tracker-group + .tracker-group .tracker-syn-head strong { color: var(--text); }
+.tracker-count { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); }
+.tracker-effect { font-size: 13px; color: var(--buff-blue); }
+.tracker-need { font-size: 12.5px; color: var(--text-muted); }
+.tracker-add-missing { margin: 2px 0; padding: 2px 0; background: none; border: 0; border-radius: 0; color: var(--text); font-size: 12.5px; font-weight: 600; }
+.tracker-add-missing:hover { color: var(--gold); }
+.tracker-note { padding: 0; background: none; border: 0; border-radius: 0; font-size: 12.5px; color: var(--text-muted); }
+.tracker-note strong { color: var(--gold); }
+.tracker-remove { color: var(--text-dim); }
+
+/* Gear: class and subject per Main Magic, artifact priority */
+.recommendation-box { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.rec-item { margin: 0; padding: 12px 0; border-top: 1px solid var(--border); }
+.rec-item:first-child { border-top: 0; padding-top: 0; }
+.rec-item-bordered { border-top: 1px solid var(--border); }
+.rec-magic-line { margin-bottom: 6px; font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); text-transform: none; letter-spacing: normal; }
+.rec-magic-line strong { color: var(--main-green); font-weight: 600; }
+.rec-title-line .detail-link { text-decoration: none; }
+.rec-name { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--text); }
+.rec-badge { padding: 0; background: none; border: 0; border-radius: 0; font-family: var(--font-sans); font-size: 11.5px; color: var(--text-dim); }
+.rec-reason { font-size: 13px; color: var(--buff-blue); line-height: 1.45; }
+.rec-subject-line { margin-top: 8px; }
+.rec-hint, .rec-footnote { font-size: 12px; color: var(--text-dim); }
+.rec-footnote { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+.artifact-priority-list { gap: 0; }
+.artifact-magic-group,
+.artifact-magic-group.boosters { padding: 12px 0; gap: 8px; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.artifact-magic-group:first-child { border-top: 0; padding-top: 0; }
+.artifact-magic-head { font-family: var(--font-serif); font-size: 17px; font-weight: 400; color: var(--text); }
+.artifact-magic-head .detail-link { text-decoration: none; color: inherit; }
+.artifact-magic-head svg { color: var(--gold); }
+.artifact-count { font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); }
+.artifact-mastery-line { font-size: 12.5px; color: var(--text-muted); }
+.artifact-mastery-line strong { color: var(--text); }
+.artifact-mastery-line .detail-link { text-decoration: none; }
+.artifact-effects summary { font-family: var(--font-sans); font-size: 12.5px; color: var(--text-muted); }
+.artifact-effects summary:hover { color: var(--text); }
+.artifact-effect-item { border-color: var(--border); }
+.artifact-effect-head .detail-link { text-decoration: none; }
+.artifact-effect-rarity { font-family: var(--font-sans); font-size: 11.5px; color: var(--text-dim); text-transform: none; letter-spacing: normal; }
+.artifact-effect-text { font-size: 13px; color: var(--buff-blue); }
+.artifact-effect-text.penalty { color: var(--pen-red); }
+.artifact-buildwide-note { padding: 12px 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; font-size: 12.5px; color: var(--text-muted); }
+.artifact-buildwide-note strong { color: var(--text); }
+.artifact-empty-note { font-size: 12.5px; }
+
+/* Combinator leftovers from phase 1: the no-match message spans the whole grid; "Clear filters" is a text button */
+.combos-list > .empty-results { grid-column: 1 / -1; }
+.btn-clear-active {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 240, 228, 0.25);
+  text-underline-offset: 3px;
+}
+.btn-clear-active:hover { color: var(--text); background: none; border: 0; }

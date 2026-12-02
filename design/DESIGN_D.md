@@ -143,6 +143,8 @@ Each point was judged on its own; not every suggestion was taken.
 3. Combination and detail sheets in the in-game card layout.
 4. Planner: Build / Run / Gear tabs. 5. Codex. 6. Desktop layout.
 
-Progress: steps 1-2 shipped in v22, step 3 in v23 (sheets, incl. the floating desktop sheet).
+Progress: steps 1-2 shipped in v22, step 3 in v23 (sheets, incl. the floating desktop sheet), step 4 in v24
+(Planner: Build / Run / Gear; Run is ordered by the run itself: class and subject for the ultimates, then
+leveling, then the artifact tracker; the empty build is one card plus the panels that work without a build).
 Each step: the 24 Playwright tests stay green, screenshots at 360 / 412 / 1280 are compared, nothing offline or
 CSP-related changes (the handwritten font is self-hosted like Inter).

@@ -1,7 +1,7 @@
-// Magic Survival — Fusion Codex (v0.9941): Artifact helpers, Build Planner tab, Reddit export, share URL.
+// Magic Survival — Fusion Codex (v0.9941): Artifact helpers, Build Planner tab (Build / Run / Gear), Reddit export, share URL.
 
-import { BASE_SLOT_LEVELS, ICONS, OVERMIND_ID, SHIELD_ID, escapeHtml, showToast, state } from './state.js';
-import { canMoveSlot, getArtifactName, getBonusSlotKinds, getClassSubjectMatches, getConflictsInPinned, getMagicArtifacts, getMagicName, getMasterySynergy, getMaxSlots, getRarityClass, getSlotLabel, getSubjectSummary, iconHtml, isBonusSlot, isMaterialKept, isPassiveMain, isRuleCombo, moveSlot, saveChecklistState, subjectIconId, syncHash, togglePin } from './build.js';
+import { BASE_SLOT_LEVELS, ICONS, OVERMIND_ID, SHIELD_ID, STORAGE_KEYS, escapeHtml, showToast, state } from './state.js';
+import { canMoveSlot, getArtifactName, getBonusSlotKinds, getClassSubjectMatches, getConflictsInPinned, getMagicArtifacts, getMagicName, getMasterySynergy, getMaxSlots, getRarityClass, getSlotLabel, getSubjectSummary, iconHtml, isBonusSlot, isMaterialKept, isPassiveMain, isRuleCombo, moveSlot, ordinal, saveChecklistState, subjectIconId, syncHash, togglePin } from './build.js';
 import { switchTab } from './combinator.js';
 import { artifactChipHtml, detailLink } from './details.js';
 import { renderUltimateChecklist } from './builds.js';
@@ -69,13 +69,14 @@ function renderPlanner() {
 
   const maxSlots = getMaxSlots();
 
-  // 0. Planner title reflects the slot count (3 base, +2 Gate of Creation, +1 Domain of Power)
-  const titleEl = document.getElementById('planner-title-text');
-  if (titleEl) titleEl.textContent = `${maxSlots}-Slot Build Planner`;
+  // 0. Slot count beside the Build / Run / Gear tabs; an empty build shows one card instead of empty panels
+  document.getElementById('tab-planner')?.classList.toggle('is-empty', state.pinned.length === 0);
+  const countEl = document.getElementById('planner-slot-count');
+  if (countEl) countEl.textContent = `${state.pinned.length} / ${maxSlots} slots`;
   const dopToggle = document.getElementById('toggle-domain-of-power');
   if (dopToggle) dopToggle.checked = state.domainOfPower;
 
-  // 1. Render Slots (3 base slots, +2 GoC Bonus while Gate of Creation is pinned, +1 DoP Bonus)
+  // 1. Slot cards in rows of 3 (Lv label, art, name, recipe; ✕ top-right, ‹ › at the bottom)
   slotsGrid.innerHTML = Array.from({ length: maxSlots }, (_, i) => {
     const cid = state.pinned[i];
     const slotLabel = getSlotLabel(i);
@@ -84,39 +85,30 @@ function renderPlanner() {
       const c = state.comboMap.get(cid);
       const mainM = getMagicName(c.main.magic_id);
       const matM = getMagicName(c.material.magic_id);
-      const matClass = isMaterialKept(c) ? 'recipe-text-main' : 'recipe-text-mat';
+      const recipe = isRuleCombo(c)
+        ? `<span class="rc-rule">${escapeHtml(mainM)} + ${escapeHtml(ordinal(c.recipe.slot))} slot only</span>`
+        : `<span class="rc-main">${escapeHtml(mainM)}</span> + <span class="${isMaterialKept(c) ? 'rc-main' : 'rc-mat'}">${escapeHtml(matM)}</span>`;
       return `
         <div class="planner-slot-card" data-slot-index="${i}">
-          <div class="${badgeClass}">${slotLabel}</div>
-          <img class="planner-slot-thumb" src="./assets/thumbs/${escapeHtml(c.id)}.webp" alt="" draggable="false" />
-          <div class="planner-slot-info">
-            <div class="planner-slot-name">${detailLink(`combo:${c.id}`, escapeHtml(c.name))}</div>
-            <div class="planner-slot-sub">
-              <div class="slot-magic-line">${detailLink(`magic:${c.main.magic_id}`, `${iconHtml('magic', c.main.magic_id, 'ico-sm')}<span class="recipe-text-main">${escapeHtml(mainM)} · ${escapeHtml(c.main.attribute)}</span>`, '', c.main.attribute)}</div>
-              <div class="slot-magic-line"><span class="slot-plus">+</span>${isRuleCombo(c)
-                ? `<span class="recipe-text-rule">${escapeHtml(c.material.attribute)}</span>`
-                : detailLink(`magic:${c.material.magic_id}`, `${iconHtml('magic', c.material.magic_id, 'ico-sm')}<span class="${matClass}">${escapeHtml(matM)} · ${escapeHtml(c.material.attribute)}</span>`, '', c.material.attribute)}</div>
-            </div>
-          </div>
-          <div class="slot-actions">
-            <button type="button" class="btn-remove-slot" data-unpin="${escapeHtml(c.id)}" title="Remove slot" aria-label="Remove ${escapeHtml(c.name)}">${ICONS.close}</button>
-            ${state.pinned.length > 1 ? `
-            <button type="button" class="btn-move-slot" data-move="${i}" data-dir="-1" title="Move up" aria-label="Move ${escapeHtml(c.name)} up"${canMoveSlot(i, -1) ? '' : ' disabled'}>${ICONS.arrowUp}</button>
-            <button type="button" class="btn-move-slot" data-move="${i}" data-dir="1" title="Move down" aria-label="Move ${escapeHtml(c.name)} down"${canMoveSlot(i, 1) ? '' : ' disabled'}>${ICONS.arrowDown}</button>` : ''}
-          </div>
-        </div>
-      `;
-    } else {
-      return `
-        <div class="planner-slot-card empty" data-slot-index="${i}">
-          <div class="${badgeClass}">${slotLabel}</div>
-          <div class="planner-empty-text">
-            <span class="planner-empty-plus">+</span>
-            <span>Slot ${i + 1} (${slotLabel}) — Tap to pick a fusion</span>
-          </div>
+          <span class="${badgeClass}">${slotLabel}</span>
+          <button type="button" class="btn-remove-slot" data-unpin="${escapeHtml(c.id)}" title="Remove from build" aria-label="Remove ${escapeHtml(c.name)}">${ICONS.close}</button>
+          ${detailLink(`combo:${c.id}`, `<img class="planner-slot-thumb" src="./assets/thumbs/${escapeHtml(c.id)}.webp" alt="" draggable="false" /><span class="planner-slot-name">${escapeHtml(c.name)}</span>`, 'planner-slot-open')}
+          <span class="planner-slot-recipe">${recipe}</span>
+          ${state.pinned.length > 1 ? `
+          <div class="slot-moves">
+            <button type="button" class="btn-move-slot" data-move="${i}" data-dir="-1" title="Move to the earlier slot" aria-label="Move ${escapeHtml(c.name)} to the earlier slot"${canMoveSlot(i, -1) ? '' : ' disabled'}>${ICONS.chevronLeft}</button>
+            <button type="button" class="btn-move-slot" data-move="${i}" data-dir="1" title="Move to the later slot" aria-label="Move ${escapeHtml(c.name)} to the later slot"${canMoveSlot(i, 1) ? '' : ' disabled'}>${ICONS.chevronRight}</button>
+          </div>` : ''}
         </div>
       `;
     }
+    return `
+      <button type="button" class="planner-slot-card empty" data-slot-index="${i}" aria-label="Slot ${i + 1}, ${slotLabel}: pick a combination">
+        <span class="${badgeClass}">${slotLabel}</span>
+        <span class="planner-empty-plus">+</span>
+        <span class="planner-empty-text">Pick a combination</span>
+      </button>
+    `;
   }).join('');
 
   slotsGrid.querySelectorAll('.btn-remove-slot').forEach(btn => {
@@ -225,13 +217,13 @@ function renderPlanner() {
             ${head}
             <div class="rec-title-line">
               ${detailLink(`class:${m.cls.id}`, `${iconHtml('class', m.cls.id, 'ico-md')}<span class="rec-name">${escapeHtml(m.cls.name)}</span>`)}
-              <span class="rec-badge">${m.isSpecialist ? 'CLASS' : 'RELATED CLASS'}</span>
+              <span class="rec-badge">${m.isSpecialist ? 'Class' : 'Related class'}</span>
             </div>
             <div class="rec-reason">${clsBonuses.map(escapeHtml).join(' · ')}</div>
             ${m.subject ? `
               <div class="rec-title-line rec-subject-line">
                 ${detailLink(`subject:${m.subject.id}`, `${iconHtml('subject', subjectIconId(m.subject), 'ico-md')}<span class="rec-name">${escapeHtml(m.subject.name)}</span>`)}
-                <span class="rec-badge">TEST SUBJECT</span>
+                <span class="rec-badge">Test subject</span>
               </div>
               <div class="rec-reason">${escapeHtml(getSubjectSummary(m.subject))}</div>
             ` : ''}
@@ -243,7 +235,7 @@ function renderPlanner() {
         <div class="rec-item rec-item-bordered">
           <div class="rec-title-line">
             ${detailLink(`class:${matches.archmage.id}`, `${iconHtml('class', matches.archmage.id, 'ico-md')}<span class="rec-name">${escapeHtml(matches.archmage.name)}</span>`)}
-            <span class="rec-badge">COMBINATION CLASS</span>
+            <span class="rec-badge">Combination class</span>
           </div>
           <div class="rec-reason">${matches.archmage.base_bonuses.concat(matches.archmage.mastery_bonuses).filter(b => b.includes('Combination')).map(escapeHtml).join(' · ')}</div>
         </div>
@@ -423,7 +415,51 @@ function resetChecklist() {
   showToast('In-run leveling checklist reset.', 'info');
 }
 
+// --- Build / Run / Gear views (the last one used is remembered on this device) ---
+const PLANNER_VIEWS = ['build', 'run', 'gear'];
+
+function setPlannerView(view, remember = true) {
+  const next = PLANNER_VIEWS.includes(view) ? view : 'build';
+  for (const v of PLANNER_VIEWS) {
+    const on = v === next;
+    document.getElementById(`planner-view-${v}`)?.classList.toggle('hidden', !on);
+    const tab = document.getElementById(`planner-tab-${v}`);
+    if (!tab) continue;
+    tab.classList.toggle('is-active', on);
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+  }
+  if (remember) {
+    try { localStorage.setItem(STORAGE_KEYS.PLANNER_VIEW, next); } catch { /* storage blocked: the view just is not remembered */ }
+  }
+}
+
+function initPlannerTabs() {
+  let saved = 'build';
+  try { saved = localStorage.getItem(STORAGE_KEYS.PLANNER_VIEW) || 'build'; } catch { /* storage blocked */ }
+  setPlannerView(saved, false);
+  const tabs = document.querySelector('.planner-tabs');
+  tabs?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-planner-view]');
+    if (btn) setPlannerView(btn.dataset.plannerView);
+  });
+  tabs?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const current = PLANNER_VIEWS.findIndex(v => document.getElementById(`planner-tab-${v}`)?.classList.contains('is-active'));
+    const next = PLANNER_VIEWS[(current + (e.key === 'ArrowRight' ? 1 : PLANNER_VIEWS.length - 1)) % PLANNER_VIEWS.length];
+    setPlannerView(next);
+    document.getElementById(`planner-tab-${next}`)?.focus();
+  });
+  document.getElementById('btn-browse-combos')?.addEventListener('click', () => switchTab('combinator'));
+  document.getElementById('planner-ult-row')?.addEventListener('click', () => {
+    setPlannerView('run');
+    document.getElementById('ultimate-check')?.scrollIntoView({ block: 'start' });
+  });
+}
+
 export {
+  initPlannerTabs,
+  setPlannerView,
   copyShareUrl,
   exportRedditMarkdown,
   renderArtifactEffectsList,

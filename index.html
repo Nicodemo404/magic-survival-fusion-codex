@@ -226,154 +226,128 @@
 
     <!-- TAB 2: BUILD PLANNER -->
     <main class="tab-pane" id="tab-planner">
-      <section class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span id="planner-title-text">3-Slot Build Planner</span>
-          </h2>
-          <span class="planner-levels-tag">Lv.25 / 50 / 75</span>
-        </div>
+      <!-- Design D: Build / Run / Gear as text tabs; each tool is one black panel with hairline rows -->
+      <div class="planner-tabs" role="tablist" aria-label="Build Planner">
+        <button type="button" class="planner-tab is-active" role="tab" id="planner-tab-build" data-planner-view="build" aria-selected="true" aria-controls="planner-view-build">Build</button>
+        <button type="button" class="planner-tab" role="tab" id="planner-tab-run" data-planner-view="run" aria-selected="false" aria-controls="planner-view-run" tabindex="-1">Run</button>
+        <button type="button" class="planner-tab" role="tab" id="planner-tab-gear" data-planner-view="gear" aria-selected="false" aria-controls="planner-view-gear" tabindex="-1">Gear</button>
+        <span class="planner-slot-count" id="planner-slot-count"></span>
+      </div>
 
-        <p class="panel-subtitle">Plan your run's combination magic choices (3 slots, +2 with Gate of Creation, +1 with Domain of Power), verify conflicts, and track artifact scaling.</p>
+      <!-- BUILD: slots, Domain of Power, ultimates, saved builds, export -->
+      <div class="planner-view" id="planner-view-build" role="tabpanel" aria-labelledby="planner-tab-build">
+        <section class="panel planner-empty only-empty" id="planner-empty">
+          <h2 class="planner-empty-title">No build yet</h2>
+          <p>Pin combinations with the star; they line up here in slot order (Lv.25, 50, 75).</p>
+          <button type="button" class="btn-action primary" id="btn-browse-combos">Browse combinations</button>
+        </section>
 
-        <!-- Domain of Power: Special artifact, "Gain 1 more Magic Combination chance. Increase Max Level by 1." -->
-        <label class="toggle-switch-wrapper planner-dop-toggle" for="toggle-domain-of-power">
-          <span class="toggle-switch-label">
-            <span class="planner-dop-title">Domain of Power</span>
-            <span class="planner-dop-hint">Special artifact · +1 combination slot · Max Level +1</span>
-          </span>
-          <span class="toggle-switch">
-            <input type="checkbox" id="toggle-domain-of-power" />
-            <span class="toggle-slider"></span>
-          </span>
-        </label>
+        <section class="planner-build needs-build" aria-labelledby="planner-title-text">
+          <h2 class="planner-build-title" id="planner-title-text">Your build</h2>
+          <div class="hidden" id="conflict-warning-container"></div>
+          <div class="hidden" id="planner-notes-container"></div>
+          <div class="planner-slots-grid" id="planner-slots-grid">
+            <!-- Rendered dynamically: 3 base slots, +2 with Gate of Creation, +1 with Domain of Power -->
+          </div>
+        </section>
 
-        <!-- Conflict Warning Banner -->
-        <div class="hidden" id="conflict-warning-container"></div>
+        <section class="panel planner-rows">
+          <!-- Domain of Power: Special artifact, "Gain 1 more Magic Combination chance. Increase Max Level by 1." -->
+          <label class="planner-row toggle-switch-wrapper planner-dop-toggle" for="toggle-domain-of-power">
+            <span class="toggle-switch-label">
+              <span class="planner-dop-title">Domain of Power</span>
+              <span class="planner-dop-hint">Special artifact · +1 combination slot · Max Level +1</span>
+            </span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="toggle-domain-of-power" />
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <button type="button" class="planner-row planner-row-link needs-build" id="planner-ult-row">
+            <span class="planner-row-label">Ultimates</span>
+            <span class="planner-row-value" id="planner-ult-summary"></span>
+          </button>
+          <div class="planner-row planner-row-stack" id="saved-builds">
+            <span class="planner-row-label">Saved builds</span>
+            <div class="saved-build-form needs-build">
+              <input type="text" class="build-name-input" id="build-name-input" maxlength="40" placeholder="Build name (e.g. DEM run)" autocomplete="off" aria-label="Build name" />
+              <button type="button" class="btn-action primary" id="btn-save-build">Save</button>
+            </div>
+            <div class="saved-builds-list" id="saved-builds-list"></div>
+          </div>
+        </section>
 
-        <!-- Combo-Specific Notes (e.g. Overmind restriction) -->
-        <div class="hidden" id="planner-notes-container"></div>
-
-        <!-- Slots Grid (3 base slots, +2 GoC Bonus with Gate of Creation, +1 DoP Bonus with Domain of Power) -->
-        <div class="planner-slots-grid" id="planner-slots-grid">
-          <!-- Rendered dynamically -->
-        </div>
-
-        <!-- Export & Share Buttons -->
-        <div class="planner-actions-row">
-          <button type="button" class="btn-action primary" id="btn-copy-reddit">
-            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>Copy Reddit Markdown Table</span>
+        <div class="planner-actions-row needs-build">
+          <button type="button" class="btn-action" id="btn-copy-reddit">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy for Reddit</span>
           </button>
           <button type="button" class="btn-action" id="btn-share-url">
-            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span>Copy Shareable Build URL</span>
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Copy build link</span>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- Saved Builds -->
-      <section class="panel" id="saved-builds">
-        <h3 class="panel-title panel-title-sm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><path d="M17 21v-8H7v8M7 3v5h8"></path></svg>
-          <span>Saved Builds</span>
-        </h3>
-        <p class="panel-subtitle">Name the pinned build and save it on this device; load it again any time.</p>
-        <div class="saved-build-form">
-          <input type="text" class="build-name-input" id="build-name-input" maxlength="40" placeholder="Build name (e.g. DEM run)" autocomplete="off" />
-          <button type="button" class="btn-action primary" id="btn-save-build">Save</button>
-        </div>
-        <div class="saved-builds-list" id="saved-builds-list"></div>
-      </section>
+      <!-- RUN: class and subject for the ultimates, leveling checklist, artifact tracker -->
+      <div class="planner-view hidden" id="planner-view-run" role="tabpanel" aria-labelledby="planner-tab-run">
+        <p class="planner-hint only-empty">Pin combinations to get the ultimate and leveling checklists. The run tracker below works without a build.</p>
 
-      <!-- Recommended Class & Subject Panel -->
-      <section class="panel">
-        <h3 class="panel-title panel-title-sm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10.5" stroke-width="1.2" opacity="0.6"></circle>
-            <path d="M 12 2.5 L 16.12 20.56 L 4.57 6.08 L 21.26 14.11 L 2.74 14.11 L 19.43 6.08 L 7.88 20.56 Z"></path>
-          </svg>
-          <span>Class &amp; Test Subject per Main Magic</span>
-        </h3>
-        <p class="panel-subtitle">The class and test subject tied to each pinned Main Magic, with their verified v0.9941 bonuses.</p>
-        <div id="recommendation-container">
-          <!-- Rendered dynamically -->
-        </div>
-      </section>
+        <section class="panel planner-tool needs-build" id="ultimate-check">
+          <h3 class="panel-title">Ultimate checklist</h3>
+          <p class="panel-subtitle">Pick the class and test subject of your run to see which ultimates you can reach.</p>
+          <div class="run-setup">
+            <select class="run-select" id="run-class-select" aria-label="Run class"></select>
+            <select class="run-select" id="run-subject-select" aria-label="Run test subject"></select>
+          </div>
+          <div class="ultimate-check-list" id="ultimate-check-list"></div>
+        </section>
 
-      <!-- Ultimate checklist -->
-      <section class="panel" id="ultimate-check">
-        <h3 class="panel-title panel-title-sm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"></polygon></svg>
-          <span>Ultimate Checklist</span>
-        </h3>
-        <p class="panel-subtitle">Pick the class and test subject of your run to see which pinned combinations can reach their ultimate.</p>
-        <div class="run-setup">
-          <select class="run-select" id="run-class-select" aria-label="Run class"></select>
-          <select class="run-select" id="run-subject-select" aria-label="Run test subject"></select>
-        </div>
-        <div class="ultimate-check-list" id="ultimate-check-list"></div>
-      </section>
+        <section class="panel planner-tool needs-build" id="leveling-check">
+          <div class="panel-header">
+            <h3 class="panel-title">Leveling checklist</h3>
+            <button type="button" class="btn-reset-filters" id="btn-reset-checklist">Reset</button>
+          </div>
+          <p class="panel-subtitle">The traits your build needs, grouped by magic. Tap a row once you have it.</p>
+          <div class="checklist-container" id="checklist-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
 
-      <!-- Artifact Priority Summary -->
-      <section class="panel">
-        <h3 class="panel-title panel-title-sm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v5l3 3"></path>
-          </svg>
-          <span>Artifact Priority (Main Magics)</span>
-        </h3>
-        <p class="panel-subtitle">Only artifacts scaling your <strong>Main Magics</strong> amplify combinations. Material magics are consumed and do not scale. Names and effects are the in-game Encyclopedia text; the Mastery synergy set is marked.</p>
-        <div class="artifact-priority-list" id="artifact-priority-list">
-          <!-- Rendered dynamically -->
-        </div>
-      </section>
+        <section class="panel planner-tool" id="run-tracker">
+          <div class="panel-header">
+            <h3 class="panel-title">Run tracker</h3>
+            <span id="tracker-count" class="tracker-count-label"></span>
+            <button type="button" class="btn-reset-filters" id="btn-tracker-clear">Clear</button>
+          </div>
+          <p class="panel-subtitle">Add the artifacts you pick up; it shows the active synergies and the ones a single artifact away.</p>
+          <input type="text" class="build-name-input" id="tracker-input" placeholder="Add an artifact…" autocomplete="off" spellcheck="false" aria-label="Add an artifact" />
+          <div class="tracker-suggest" id="tracker-suggest"></div>
+          <div class="tracker-owned" id="tracker-owned"></div>
+          <div class="tracker-results" id="tracker-results"></div>
+        </section>
+      </div>
 
-      <!-- In-run artifact & synergy tracker -->
-      <section class="panel" id="run-tracker">
-        <div class="panel-header">
-          <h3 class="panel-title panel-title-sm">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>
-            <span>Run Tracker: Synergies</span>
-          </h3>
-          <button type="button" class="btn-reset-filters" id="btn-tracker-clear">Clear Run</button>
-        </div>
-        <p class="panel-subtitle">Add the artifacts you hold in this run <span id="tracker-count" class="tracker-count-label"></span>; the tracker shows active synergies and the ones a single artifact away.</p>
-        <input type="text" class="build-name-input" id="tracker-input" placeholder="Add an artifact…" autocomplete="off" spellcheck="false" />
-        <div class="tracker-suggest" id="tracker-suggest"></div>
-        <div class="tracker-owned" id="tracker-owned"></div>
-        <div class="tracker-results" id="tracker-results"></div>
-      </section>
+      <!-- GEAR: class and test subject per Main Magic, artifact priority -->
+      <div class="planner-view hidden" id="planner-view-gear" role="tabpanel" aria-labelledby="planner-tab-gear">
+        <p class="planner-hint only-empty">Pin combinations to see the class, test subject and artifacts of each Main Magic.</p>
 
-      <!-- In-Run Leveling Checklist (Grouped by Base Magic) -->
-      <section class="panel">
-        <div class="panel-header">
-          <h3 class="panel-title panel-title-sm">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>In-Run Leveling Checklist</span>
-          </h3>
-          <button type="button" class="btn-reset-filters" id="btn-reset-checklist">Reset Run</button>
-        </div>
-        <p class="panel-subtitle">Grouped by base magic to easily track leveling during runs and highlight conflicts.</p>
-        <div class="checklist-container" id="checklist-container">
-          <!-- Rendered dynamically -->
-        </div>
-      </section>
+        <section class="panel planner-tool needs-build">
+          <h3 class="panel-title">Class &amp; test subject</h3>
+          <p class="panel-subtitle">The ones tied to each Main Magic in your build, with their v0.9941 bonuses.</p>
+          <div id="recommendation-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <section class="panel planner-tool needs-build">
+          <h3 class="panel-title">Artifact priority</h3>
+          <p class="panel-subtitle">Only artifacts of your <strong>Main Magics</strong> boost a combination; the material is consumed. In-game Encyclopedia text; the Mastery set is marked.</p>
+          <div class="artifact-priority-list" id="artifact-priority-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- TAB 3: CODEX -->

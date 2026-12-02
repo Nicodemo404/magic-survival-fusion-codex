@@ -26,7 +26,7 @@ def test_loads_clean_and_offline_only(app):
 @pytest.mark.parametrize("build", [DEM_BUILD, GOC_BUILD])
 def test_no_horizontal_scroll(app, width, build):
     a = app(build, width=width)
-    for tab in ("#nav-combinator", "#nav-planner", "#nav-codex"):
+    for tab in ("#nav-combinator", "#nav-planner", "#planner-tab-run", "#planner-tab-gear", "#nav-codex"):
         a.click(tab)
         assert a.js("document.documentElement.scrollWidth") <= width, tab
 
@@ -97,6 +97,7 @@ def test_reddit_export_rule_row(app):
 def test_detail_sheets_and_back(app):
     a = app(DEM_BUILD)
     a.click("#nav-planner")
+    a.click("#planner-tab-gear")
     a.click('#artifact-priority-list [data-detail^="artifact:"]')
     assert a.page.locator("#detail-modal.open").count() == 1
     first = a.page.locator("#modal-content .modal-title").first.inner_text()
@@ -166,6 +167,7 @@ def test_global_search_opens_sheet_and_back_keeps_query(app):
 def test_run_tracker_finds_synergies_and_persists(app):
     a = app()
     a.click("#nav-planner")
+    a.click("#planner-tab-run")
     for name in ("Dragon's Magic", "Dragon's Heart", "Dragontongue"):
         a.page.fill("#tracker-input", name)
         a.page.press("#tracker-input", "Enter")
@@ -174,7 +176,7 @@ def test_run_tracker_finds_synergies_and_persists(app):
     a.click("#tracker-results .tracker-add-missing")
     assert "ACTIVE SYNERGIES (1)" in a.page.locator("#tracker-results").inner_text().upper()
     a.page.reload(wait_until="networkidle")
-    a.click("#nav-planner")
+    a.click("#nav-planner")  # the Run view is remembered
     assert a.page.locator("#tracker-owned .tracker-owned-chip").count() == 4
 
 
@@ -192,6 +194,7 @@ def test_saved_build_round_trip(app):
 def test_ultimate_checklist(app):
     a = app("#build=empyrean_wrath,teleport")
     a.click("#nav-planner")
+    a.click("#planner-tab-run")
     assert a.page.locator("#ultimate-check-list .ult-check").count() == 2
     a.page.select_option("#run-class-select", "shaman")
     a.page.select_option("#run-subject-select", "subject_shaman")
@@ -238,6 +241,7 @@ def test_calculator_footer_fits_the_sheet(app):
 def test_tracker_count_never_exceeds_requirement(app):
     a = app()
     a.click("#nav-planner")
+    a.click("#planner-tab-run")
     for aid, name in (("philosophers_stone", "Philosopher"), ("ether", "Ether"), ("abyss", "Abyss"),
                       ("singularity", "Singularity"), ("pyramid", "Pyramid"), ("dragons_magic", "Dragon's Magic"),
                       ("dragons_heart", "Dragon's Heart"), ("dragontongue", "Dragontongue"), ("dragonscale", "Dragonscale")):
@@ -252,14 +256,19 @@ def test_tracker_count_never_exceeds_requirement(app):
 def test_saved_build_keeps_class_and_subject(app):
     a = app("#build=empyrean_wrath")
     a.click("#nav-planner")
+    a.click("#planner-tab-run")
     a.page.select_option("#run-class-select", "shaman")
     a.page.select_option("#run-subject-select", "subject_shaman")
+    a.click("#planner-tab-build")
     a.page.fill("#build-name-input", "Shaman run")
     a.click("#btn-save-build")
     assert "Shaman" in a.page.locator("#saved-builds-list .saved-build-sub").first.inner_text()
+    a.click("#planner-tab-run")
     a.page.select_option("#run-class-select", "")
     a.page.select_option("#run-subject-select", "")
+    a.click("#planner-tab-build")
     a.click('[data-build-load="0"]')
+    a.click("#planner-tab-run")
     assert a.page.locator("#run-class-select").input_value() == "shaman"
     assert a.page.locator("#ultimate-check-list .ult-check.ready").count() == 1
 
@@ -319,3 +328,47 @@ def test_sheet_body_scrolls_inside_a_still_card(app):
       b.scrollTop = 400; return [b.scrollTop > 0, d.getBoundingClientRect().top === top, d.scrollTop]; }""")
     assert moved == [True, True, 0]
     assert not re.search("[▲▼]", a.page.locator("#modal-content").inner_text())
+
+
+# --- Design D, phase 4 (v24): Planner as Build / Run / Gear ---
+
+def test_planner_views_switch_and_are_remembered(app):
+    a = app(DEM_BUILD)
+    a.click("#nav-planner")
+    assert a.page.locator("#planner-view-build").is_visible()
+    assert not a.page.locator("#planner-view-gear").is_visible()
+    a.click("#planner-tab-gear")
+    assert a.page.locator("#planner-tab-gear").get_attribute("aria-selected") == "true"
+    assert a.page.locator("#artifact-priority-list").is_visible()
+    a.page.reload(wait_until="networkidle")
+    a.click("#nav-planner")
+    assert a.page.locator("#planner-view-gear").is_visible()
+    assert not a.page.locator("#planner-view-build").is_visible()
+
+
+def test_empty_planner_is_one_card(app):
+    a = app()
+    a.click("#nav-planner")
+    assert a.page.locator("#planner-empty").is_visible()
+    assert not a.page.locator("#planner-slots-grid").is_visible()
+    assert not a.page.locator("#btn-copy-reddit").is_visible()
+    a.click("#planner-tab-run")
+    assert a.page.locator("#run-tracker").is_visible()  # the tracker works without a build
+    assert not a.page.locator("#ultimate-check").is_visible()
+    a.click("#planner-tab-build")
+    a.click("#btn-browse-combos")
+    assert a.page.locator("#tab-combinator.active").count() == 1
+
+
+def test_slot_cards_and_ultimate_row(app):
+    a = app("#build=empyrean_wrath,teleport")
+    a.click("#nav-planner")
+    assert a.page.locator("#planner-slot-count").inner_text() == "2 / 3 slots"
+    assert a.page.locator("#planner-slots-grid .planner-slot-card:not(.empty)").count() == 2
+    assert a.page.locator("#planner-ult-summary").inner_text() == "2 in this build · 0 ready"
+    a.click("#planner-ult-row")
+    assert a.page.locator("#ultimate-check").is_visible()
+    a.click("#planner-tab-build")
+    a.click('#planner-slots-grid .planner-slot-open[data-detail="combo:teleport"]')
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Teleport"
+

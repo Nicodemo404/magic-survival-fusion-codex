@@ -148,10 +148,17 @@ function renderUltimateChecklist() {
   const rows = state.pinned.map(id => state.comboMap.get(id)).filter(Boolean)
     .map(c => ({ c, u: (state.magicsData.ultimates || []).find(x => x.combination_id === c.id) }))
     .filter(r => r.u);
+  const summaryEl = document.getElementById('planner-ult-summary');
   if (rows.length === 0) {
     listEl.innerHTML = `<span class="placeholder-dim-text">${state.pinned.length ? 'None of the pinned combinations has an ultimate.' : 'Pin combinations to see their ultimates.'}</span>`;
+    if (summaryEl) summaryEl.textContent = 'None in this build';
     return;
   }
+  const readyCount = rows.filter(({ c, u }) => {
+    const { cls, subject } = ultimateRequirements(u, c);
+    return (!cls || setup.classId === cls.id) && (!subject || setup.subjectId === subject.id);
+  }).length;
+  if (summaryEl) summaryEl.textContent = `${rows.length} in this build · ${readyCount} ready`;
   const mark = (ok, label, spec, iconKind, iconId) => `
     <span class="ult-req ${ok ? 'ok' : 'missing'}">
       <span class="ult-req-mark">${ok ? '✓' : '✗'}</span>

@@ -3,7 +3,7 @@
 import { STORAGE_KEYS, shouldShowInstallBanner, showToast, state } from './state.js';
 import { isRuleCombo, loadPersistedState, setDomainOfPower } from './build.js';
 import { observePinnedStrip, populateMagicDropdowns, renderAttributeChips, renderCombinations, renderFiltersDrawer, resetAllFilters, switchTab, updateDock } from './combinator.js';
-import { copyShareUrl, exportRedditMarkdown, renderPlanner, resetChecklist } from './planner.js';
+import { copyShareUrl, exportRedditMarkdown, initPlannerTabs, renderPlanner, resetChecklist } from './planner.js';
 import { closeInspectorModal, closeLightbox } from './inspector.js';
 import { goBackDetail, openDetail } from './details.js';
 import { initGlobalSearch } from './search.js';
@@ -115,6 +115,7 @@ function setupEventListeners() {
   document.getElementById('btn-copy-reddit')?.addEventListener('click', exportRedditMarkdown);
   document.getElementById('btn-share-url')?.addEventListener('click', copyShareUrl);
   document.getElementById('btn-reset-checklist')?.addEventListener('click', resetChecklist);
+  initPlannerTabs();
 
   // Codex Tab Actions
   document.getElementById('btn-refresh-cache')?.addEventListener('click', refreshOfflineCache);

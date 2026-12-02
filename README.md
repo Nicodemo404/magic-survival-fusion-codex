@@ -19,7 +19,7 @@ Hosted on GitHub Pages with zero external runtime dependencies, self-contained a
 - Community sources: level-ups, talents and ultimate classes come from the Magic Survival Calculator data-mine by SunlessDriedTomatoes, cross-checked against the in-game capture (base stats and traits match 100%).
 - Share and Export: Share builds via URL hash (#build=...) and copy formatted Markdown tables ready for r/magic_survival.
 - Offline PWA: Pre-cached app shell and assets via Service Worker with isolated storage scope. Code and data are network-first (always the latest version online, cached copy offline); images stay cache-first.
-- Design D "Encyclopedia": black cut-paper cards with a chalk edge on the game's graphite backdrop, art-first combination tiles, the in-game text colours (green main, pink material) and handwritten Patrick Hand titles (spec: design/DESIGN_D.md).
+- Design D "Encyclopedia": black cut-paper cards with a chalk edge on the game's graphite backdrop, art-first combination tiles, the in-game text colours (green main, pink material) and handwritten Patrick Hand titles; detail sheets laid out like the in-game card; the Build Planner split into Build / Run / Gear (spec: design/DESIGN_D.md).
 - In-Game Card Inspector: Mechanics, buff stats, penalty stats, artifact scaling guidance, and full-resolution screenshot viewer.
 - Global Search: one search (header button or the / key) over every combination, ultimate, magic, artifact, synergy, class and test subject; each result opens its own sheet, and Back returns to the results.
 - Run Tracker: add the artifacts you hold during a run to see every active synergy and the ones a single artifact away (Magnum Opus lowers each requirement by one).
