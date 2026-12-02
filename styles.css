@@ -3498,3 +3498,287 @@ button.artifact-chip.is-current { box-shadow: 0 0 0 1px var(--gold) inset; }
   font-family: var(--font-mono);
 }
 .calc-results { margin-top: 8px; }
+
+/* ==========================================================================
+   DESIGN D · "Encyclopedia" (phase 1, v22)
+   Black cut-paper cards with a chalk edge on the game's graphite backdrop,
+   the in-game text colours, Patrick Hand titles. Spec: design/DESIGN_D.md.
+   This block redefines the tokens for the whole app and restyles the header,
+   the bottom bar and the Combinator; Planner, Codex and sheets follow in
+   later phases and only inherit the tokens for now.
+   ========================================================================== */
+:root {
+  --bg: #3a3a3a;                 /* graphite page (game backdrop #414141) */
+  --surface: #000000;            /* black card, like the in-game cards */
+  --surface-2: #000000;
+  --surface-3: #141414;          /* nested blocks inside a black card */
+  --surface-hover: #1a1a1a;
+  --border: #262626;             /* hairline inside black cards */
+  --border-light: #2e2e2e;
+  --border-active: #4a4a4a;
+  --edge-light: transparent;
+  --shadow-card: none;
+
+  --text: #f2f0e4;               /* cream, game title #f8f8e8 toned down */
+  --text-heading: #f2f0e4;
+  --text-bright: #f2f0e4;
+  --text-muted: #b3b1a6;         /* 9.8:1 on black, 5.3:1 on graphite */
+  --text-dim: #7f7d74;           /* black cards only */
+
+  --gold: #e8e0a8;               /* the game's number yellow: pinned star, counts, active switch */
+  --gold-bg: rgba(232, 224, 168, 0.10);
+  --gold-border: rgba(232, 224, 168, 0.35);
+
+  --main-green: #a8e098;         /* in-game Main colour */
+  --main-green-bg: rgba(168, 224, 152, 0.10);
+  --main-green-border: rgba(168, 224, 152, 0.35);
+  --mat-crimson: #d09898;        /* in-game Material colour */
+  --mat-crimson-bg: rgba(208, 152, 152, 0.10);
+  --mat-crimson-border: rgba(208, 152, 152, 0.35);
+  --buff-blue: #98c0d0;          /* in-game buff colour */
+  --buff-blue-bg: rgba(152, 192, 208, 0.10);
+  --pen-red: #e06868;            /* in-game penalty colour */
+  --rule-purple: #d898e8;        /* in-game DEM rule colour */
+
+  /* no category colours in Design D */
+  --aoe-teal: #b3b1a6;
+  --aoe-teal-bg: transparent;
+  --aoe-teal-border: #2e2e2e;
+  --nuke-amber: #b3b1a6;
+  --nuke-amber-bg: transparent;
+  --nuke-amber-border: #2e2e2e;
+
+  --font-serif: 'Patrick Hand', 'Segoe Print', cursive;   /* handwritten titles */
+  --font-mono: 'Inter', system-ui, sans-serif;            /* no monospace any more; numbers use tabular figures */
+
+  --radius-lg: 3px;
+  --radius-md: 3px;
+  --radius-sm: 3px;
+}
+
+html, body { background: var(--bg); }
+body { font-feature-settings: 'tnum' 1; }
+
+/* ---------- chalk paper: black card with a rough edge (static 9-slice SVG, no live filter) ---------- */
+.panel,
+.combo-card,
+.search-input-wrapper,
+.btn-filters-toggle,
+.filters-drawer,
+.bottom-nav {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bottom-nav { position: fixed; }
+.panel::before,
+.combo-card::before,
+.search-input-wrapper::before,
+.btn-filters-toggle::before,
+.filters-drawer::before,
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: 0; top: 0; right: 0; bottom: 0;
+  width: auto;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-radius: 0;
+  border-image: url(assets/ui/chalk-lg.svg) 12 fill / 12px round;
+  background: none;
+  opacity: 1;
+}
+.search-input-wrapper::before,
+.btn-filters-toggle::before { border-image-source: url(assets/ui/chalk-sm.svg); }
+.bottom-nav::before { border-image-source: url(assets/ui/chalk-top.svg); }
+
+/* ---------- old visual layers removed ---------- */
+header::after { content: none; }
+.ico { box-shadow: none; }
+.detail-link { text-decoration: underline solid rgba(242, 240, 228, 0.22); text-underline-offset: 3px; }
+.header-subtitle, .slot-label, .drawer-section-title, .filter-status-row, .status-label, .class-bonus-label,
+.modal-recipe-tag, .modal-mechanics-title, .artifact-effect-rarity, .artifact-index-subhead, .rec-magic-line,
+.num-compare-title, .magic-sub-title, .detail-kind, .how-src, .gsearch-kind {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-sans);
+}
+.panel-title, .modal-title, .card-title, .planner-slot-name { text-shadow: none; letter-spacing: 0.01em; }
+
+/* ---------- header: wordmark + search ---------- */
+header {
+  height: 56px;
+  padding: 0 60px 0 18px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.header-top { justify-content: flex-start; margin: 0; }
+.header-logo { display: none; }
+header h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text);
+  text-shadow: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.header-subtitle { display: none; }
+.header-search-btn { top: 8px; right: 10px; width: 40px; height: 40px; border: 0; background: none; color: var(--text-muted); }
+.header-search-btn:hover { color: var(--text); border: 0; }
+
+/* ---------- bottom bar: black strip, rough top edge, build count badge ---------- */
+.bottom-nav { padding: 8px 12px calc(8px + var(--safe-bottom)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav-tab, .nav-tab:hover, .nav-tab:active { background: none; border-color: transparent; box-shadow: none; color: var(--text-dim); }
+.nav-tab.active { background: none; border-color: transparent; box-shadow: none; color: var(--text); }
+.nav-tab.active .nav-icon, .nav-tab.active .nav-icon svg { color: var(--text); filter: none; }
+.nav-tab span { font-family: var(--font-sans); }
+.nav-count-badge { background: var(--gold); color: #000; font-family: var(--font-sans); font-weight: 600; box-shadow: none; border: 0; }
+
+/* ---------- Combinator toolbar: search + filters button, category words, count ---------- */
+.combo-toolbar { margin: 2px 0 0; }
+.combo-searchrow { display: flex; gap: 8px; }
+.search-input-wrapper { flex: 1; min-width: 0; height: 42px; margin: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.search-input-wrapper .search-icon { position: static; transform: none; color: var(--text-dim); }
+.search-input-wrapper .search-input {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+.search-input-wrapper .search-input::placeholder { color: var(--text-dim); }
+.btn-filters-toggle { width: 42px; height: 42px; padding: 0; justify-content: center; color: var(--text); flex: 0 0 auto; }
+.btn-filters-toggle .filters-label, .btn-filters-toggle .chevron-icon { display: none; }
+.btn-filters-toggle[aria-expanded="true"] { color: var(--gold); }
+.btn-filters-toggle .filter-count-badge { position: absolute; top: 3px; right: 3px; font-family: var(--font-sans); }
+.filters-drawer { margin-top: 8px; padding: 14px 14px 10px; }
+.filters-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.filters-drawer-head .panel-title { font-size: 20px; }
+.filters-drawer .recipe-color-key { margin-bottom: 10px; }
+.filters-drawer .combinator-controls { margin-bottom: 10px; }
+.filters-drawer .magic-select { background: var(--surface-3); border-color: var(--border); color: var(--text); }
+.filters-drawer .swap-btn { background: var(--surface-3); border-color: var(--border); color: var(--text-muted); }
+
+.combinator-control-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 4px 10px; }
+.category-segmented { display: flex; gap: 16px; padding: 0; background: none; border: 0; }
+.cat-pill { padding: 4px 0; background: none; border: 0; border-radius: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.cat-pill:hover { color: var(--text); background: none; }
+.cat-pill.active { color: var(--text); font-weight: 600; background: none; box-shadow: none; }
+.combo-count { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.filter-status-row { justify-content: flex-end; margin: 0 4px 8px; min-height: 0; color: var(--text-muted); font-size: 12px; }
+.filter-status-row:empty { display: none; }
+.partner-filter-bar { background: #000; border: 0; border-radius: 0; color: var(--text); }
+
+/* ---------- combination tiles: art first, centred like a small in-game card ---------- */
+.combos-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 10px 8px 10px;
+  margin: 0;
+  min-height: 0;
+  text-align: center;
+  cursor: pointer;
+}
+.combo-card:hover, .combo-card:active { background: transparent; border: 0; transform: none; box-shadow: none; }
+.combo-card .card-thumb {
+  width: 66%;
+  max-width: 124px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  border: 0;
+  background: #000;
+}
+.combo-card .card-title {
+  margin: 4px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.combo-card .card-recipe {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rc-main { color: var(--main-green); }
+.rc-mat { color: var(--mat-crimson); }
+.rc-rule { color: var(--rule-purple); }
+.combo-card .tile-ult {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.combo-card .btn-pin {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #595959;               /* the game's grey star */
+  box-shadow: none;
+}
+.combo-card .btn-pin svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.combo-card .btn-pin:hover { color: var(--text-muted); background: none; }
+.combo-card .btn-pin.pinned { color: var(--gold); background: none; border: 0; }
+.combo-card .conflict-tag {
+  margin-top: 4px;
+  padding: 0;
+  font-size: 10.5px;
+  color: var(--pen-red);
+  background: none;
+  border: 0;
+}
+.empty-results { color: var(--text-muted); }
+
+/* ---------- Design D polish: one-weight handwritten face, soft chips ---------- */
+body { font-synthesis: none; }   /* Patrick Hand has one weight: never fake a bold */
+.panel-title, .modal-title, .planner-slot-name, .card-title, .class-name, .magic-entry-name { font-weight: 400; }
+.filter-chip, .attr-chip {
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+.filter-chip:hover, .attr-chip:hover { color: var(--text); border: 0; }
+.filter-chip.active, .attr-chip.active { background: var(--text); color: #000; border: 0; font-weight: 600; }
+.filter-chip.active svg, .attr-chip.active svg { color: #000; }

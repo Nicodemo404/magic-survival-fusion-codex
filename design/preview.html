@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self';">
+<title>Fusion Codex · Redesign preview</title>
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/icons/icons.css">
+<link rel="stylesheet" href="preview.css">
+<script src="preview.js" defer></script>
+</head>
+<body>
+<header class="page-head">
+  <div>
+    <h1>Fusion Codex · redesign preview</h1>
+    <p>Real cards, icons and numbers from the v0.9941 data. Nothing here changes the app. Pick a palette, then the structure (search + filter sheet, Build / Run / Gear, desktop grid) goes into the real app step by step.</p>
+  </div>
+  <div class="switches">
+    <div class="view-switch"><button type="button" class="seg-btn on" data-view="phone">Phone 360</button><button type="button" class="seg-btn" data-view="desktop">Desktop 1280</button></div>
+    <div class="view-switch"><button type="button" class="seg-btn on" data-art="framed">Framed art</button><button type="button" class="seg-btn" data-art="blend">Blended art</button></div>
+  </div>
+</header>
+<main id="phone-view">
+  <section class="variant current">
+    <h2>Current app (v21, live and interactive)</h2><p>The real app in a 360 px frame. Scroll and tap it to compare.</p>
+    <div class="phones"><figure class="phone-wrap"><figcaption>Current</figcaption><iframe class="phone-frame" src="../index.html" title="Current app"></iframe></figure></div>
+  </section>
+  
+  <section class="variant own">
+    <h2>D · Encyclopedia (Claude's own direction)</h2>
+    <p>Built from the game's own card: black cut-paper cards with a chalk edge on the game's graphite backdrop, art-first tiles, the in-game text colours (green main, pink material, blue buffs, yellow numbers), the handwritten title face Patrick Hand and the game's grey star.</p>
+    <div class="phones">
+      
+    <figure class="phone-wrap">
+      <figcaption>Combinator</figcaption>
+      <div class="phone theme-d">
+      <header class="d-appbar">
+        <span class="d-wordmark">Magic Survival</span>
+        <span class="d-appbar-actions"><button type="button" class="d-icon" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="d-icon" aria-label="Offline and install"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
+      </header>
+      <div class="d-screen">
+        <div class="d-searchrow"><div class="d-search d-paper sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search combinations</span></div><button type="button" class="d-btn d-paper sm" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div>
+        <div class="d-chips"><span class="on">All</span><span>AoE</span><span>Nuke</span><span>Support</span><span class="d-count">63</span></div>
+        <div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/overmind.webp" alt="">
+          <h3 class="d-name">Overmind</h3>
+          <div class="d-recipe"><span class="d-main">Intelligence</span> + <span class="d-mat">Magic Circle</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/blaster.webp" alt="">
+          <h3 class="d-name">Blaster</h3>
+          <div class="d-recipe"><span class="d-main">Magic Bolt</span> + <span class="d-mat">Flash Shock</span></div>
+        </article></div>
+      </div><nav class="d-tabbar d-paper"><span class="d-tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span><b class="d-badge">3/3</b></span><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Combination sheet</figcaption>
+      <div class="phone theme-d">
+      <header class="d-appbar">
+        <span class="d-wordmark">Magic Survival</span>
+        <span class="d-appbar-actions"><button type="button" class="d-icon" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="d-icon" aria-label="Offline and install"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
+      </header>
+      <div class="d-dim"></div>
+      <div class="d-sheet d-paper">
+        <button type="button" class="d-icon d-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="d-sheet-scroll">
+        <img class="d-hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <h2 class="d-title">Empyrean Wrath</h2>
+        <div class="d-recipe d-long"><span class="d-main">Thunderstorm (Lightning Explosion)</span> + <span class="d-mat">Meteor (Meteor Shower)</span></div>
+        <hr class="d-rule-line">
+        <div class="d-text"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p class="d-buff">Increase Thunderstorm Damage by 5X</p><p class="d-buff">Increase the number of Thunderstorms by 3X</p></div>
+        <div class="d-section">Damage numbers</div>
+        <div class="d-numbers"><div class="d-nrow"><span>Thunderstorm base damage</span><span class="d-num">15</span></div><div class="d-nrow"><span>Thunderstorm cooldown</span><span class="d-num">2 s</span></div><div class="d-nrow"><span>Fusion multiplier</span><span class="d-num">×5</span></div><div class="d-nrow"><span>Fusion base damage</span><span class="d-num">75</span></div><div class="d-nrow"><span>Stormbringer ultimate ×6</span><span class="d-num">450</span></div></div>
+        <div class="d-ultline">Ultimate <span class="d-num">Stormbringer</span> needs the <span class="d-link">Shaman</span> class</div>
+        <div class="d-sheet-actions"><button type="button" class="d-star big is-on" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="d-textbtn">Find compatible</button></div></div>
+      </div><nav class="d-tabbar d-paper"><span class="d-tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span><b class="d-badge">3/3</b></span><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Build Planner · Build</figcaption>
+      <div class="phone theme-d">
+      <header class="d-appbar">
+        <span class="d-wordmark">Magic Survival</span>
+        <span class="d-appbar-actions"><button type="button" class="d-icon" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="d-icon" aria-label="Offline and install"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
+      </header>
+      <div class="d-screen">
+        <div class="d-seg"><span class="on">Build</span><span>Run</span><span>Gear</span></div>
+        <h2 class="d-heading">Your build</h2>
+        <div class="d-slots">
+          <div class="d-slot d-paper"><button type="button" class="d-slot-x" aria-label="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="d-lv">Lv.25</span><img class="d-slot-art" src="../assets/thumbs/empyrean_wrath.webp" alt=""><span class="d-slot-name">Empyrean Wrath</span><span class="d-slot-move"><button type="button" aria-label="Move left" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+          <div class="d-slot d-paper"><button type="button" class="d-slot-x" aria-label="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="d-lv">Lv.50</span><img class="d-slot-art" src="../assets/thumbs/overmind.webp" alt=""><span class="d-slot-name">Overmind</span><span class="d-slot-move"><button type="button" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" aria-label="Move right" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+          <div class="d-slot d-paper"><button type="button" class="d-slot-x" aria-label="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="d-lv">Lv.75</span><img class="d-slot-art" src="../assets/thumbs/deus_ex_machina.webp" alt=""><span class="d-slot-name">Deus Ex Machina</span><span class="d-slot-move"><button type="button" aria-label="Move left" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" aria-label="Move right" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div></div>
+        <div class="d-panel d-paper">
+          <div class="d-row"><div><div class="d-row-title">Domain of Power</div><div class="d-row-sub">Extra slot closed after Deus Ex Machina</div></div><span class="d-switch on"><span></span></span></div>
+          <hr class="d-rule-line">
+          <div class="d-row"><div class="d-row-title">Saved builds</div><span class="d-row-sub">2 saved <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <hr class="d-rule-line">
+          <div class="d-row"><div class="d-row-title">Ultimate</div><span class="d-row-sub"><span class="d-num">Stormbringer</span> · Shaman <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="d-actions"><button type="button" class="d-btn d-paper sm wide">Copy Reddit table</button><button type="button" class="d-btn d-paper sm wide">Share link</button></div>
+      </div><nav class="d-tabbar d-paper"><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="d-tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span><b class="d-badge">3/3</b></span><span class="d-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+    </div>
+  </section>
+  
+  <section class="variant own fonts">
+    <h2>Title font for D: six handwritten faces</h2>
+    <p>Same wordmark, sheet title, heading and six tiles; only the handwritten face changes. Sizes are tuned per
+    face so names look equally large. Ink Free is only a reference: it exists on Windows only and cannot ship.</p>
+    <div class="phones">
+      <figure class="phone-wrap"><figcaption>Ink Free (Windows only, reference)</figcaption><div class="phone short theme-d font-ink"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure><figure class="phone-wrap"><figcaption>Patrick Hand</figcaption><div class="phone short theme-d font-ph"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure><figure class="phone-wrap"><figcaption>Nanum Pen Script</figcaption><div class="phone short theme-d font-nanum"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure><figure class="phone-wrap"><figcaption>Shadows Into Light Two</figcaption><div class="phone short theme-d font-shadows"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure><figure class="phone-wrap"><figcaption>Caveat</figcaption><div class="phone short theme-d font-caveat"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure><figure class="phone-wrap"><figcaption>Coming Soon</figcaption><div class="phone short theme-d font-coming"><div class="d-screen flat"><div class="font-head"><span class="d-wordmark">Magic Survival</span><h2 class="d-title">Deus Ex Machina</h2><h2 class="d-heading">Your build</h2></div><div class="d-grid">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Omega">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/neutron_generation.webp" alt="">
+          <h3 class="d-name">Neutron Generation</h3>
+          <div class="d-recipe"><span class="d-main">Cyclone</span> + <span class="d-mat">Satellite</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Arc">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/heart_of_lightning.webp" alt="">
+          <h3 class="d-name">Heart of Lightning</h3>
+          <div class="d-recipe"><span class="d-main">Electric Shock</span> + <span class="d-mat">Energy Bolt</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article></div></div></div></figure>
+    </div>
+  </section>
+  
+  <section class="variant">
+    <h2>A · Charcoal &amp; Chalk</h2><p>Balanced charcoal with one muted ochre accent.</p>
+    <div class="phones">
+      
+    <figure class="phone-wrap">
+      <figcaption>Combinator</figcaption>
+      <div class="phone theme-a">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="searchrow"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search combinations</span></div><button type="button" class="btn-soft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button></div>
+        <div class="chips"><span class="chip on">All</span><span class="chip">AoE</span><span class="chip">Nuke</span><span class="chip">Support</span></div>
+        <div class="count">63 combinations</div>
+        
+      <article class="card is-pinned">
+        <img class="thumb" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Empyrean Wrath</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Nuke <span class="sep">·</span> <span class="ult">Stormbringer ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Telekinetic Sword</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Aura Blade ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-spirit ico-s" aria-hidden="true"></span><span class="rname">Spirit</span><span class="rattr">Magic Blade</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-electric_shock ico-s" aria-hidden="true"></span><span class="rname">Electric Shock</span><span class="rattr">Chain Lightning</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/overmind.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Overmind</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Support</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-intelligence ico-s" aria-hidden="true"></span><span class="rname">Intelligence</span><span class="rattr">Max Level</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_circle ico-s" aria-hidden="true"></span><span class="rname">Magic Circle</span><span class="rattr">Great Magic Circle</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Snowflake Blossom</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Zero Nova ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-frost_nova ico-s" aria-hidden="true"></span><span class="rname">Frost Nova</span><span class="rattr">Ice Age</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-tsunami ico-s" aria-hidden="true"></span><span class="rname">Tsunami</span><span class="rattr">Pole</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/blaster.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Blaster</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_bolt ico-s" aria-hidden="true"></span><span class="rname">Magic Bolt</span><span class="rattr">Magic Arrow</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-flash_shock ico-s" aria-hidden="true"></span><span class="rname">Flash Shock</span><span class="rattr">Wipeout</span></div></div>
+        </div>
+      </article>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Combination sheet</figcaption>
+      <div class="phone theme-a">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="sheet-backdrop"></div>
+      <div class="sheet">
+        <button type="button" class="icon-btn sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="sheet-scroll">
+        <img class="hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="sheet-head">
+          <div class="eyebrow">Nuke · Lightning</div>
+          <h2 class="sheet-title">Empyrean Wrath</h2>
+          <div class="sheet-sub"><span class="ult">Stormbringer ult</span> needs <span class="link">Shaman</span></div>
+        </div>
+        <section class="block"><h4>Recipe</h4>
+          <div class="recipe big"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+          <div class="legend"><span class="dot main"></span>Main, scales with its artifacts <span class="dot mat"></span>Material, consumed</div>
+        </section>
+        <section class="block"><h4>Damage numbers</h4><div class="nrow"><span>Thunderstorm base damage</span><span class="nval ">15</span></div><div class="nrow"><span>Thunderstorm cooldown</span><span class="nval ">2 s</span></div><div class="nrow"><span>Fusion multiplier (card)</span><span class="nval ">×5</span></div><div class="nrow"><span>Fusion base damage</span><span class="nval hi">75</span></div><div class="nrow"><span>Stormbringer ultimate ×6</span><span class="nval hi">450</span></div></section>
+        <section class="block"><h4>Card text</h4><div class="cardtext"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p>Increase Thunderstorm Damage by 5X</p><p>Increase the number of Thunderstorms by 3X</p></div></section>
+        <div class="actions"><button type="button" class="btn-primary">Pin to build</button><button type="button" class="btn-soft">Find compatible</button></div></div>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Build Planner · Build</figcaption>
+      <div class="phone theme-a">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="seg"><span class="on">Build</span><span>Run</span><span>Gear</span></div>
+        <div class="row-between"><h2 class="screen-title">Your build</h2><span class="count">3 / 3 slots</span></div>
+        <div class="slots">
+          <div class="slot"><span class="slot-lv">Lv.25</span><img class="slot-thumb" src="../assets/thumbs/empyrean_wrath.webp" alt=""><div class="slot-body"><div class="slot-name">Empyrean Wrath</div><div class="slot-sub">Thunderstorm + Meteor</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.50</span><img class="slot-thumb" src="../assets/thumbs/overmind.webp" alt=""><div class="slot-body"><div class="slot-name">Overmind</div><div class="slot-sub">Intelligence + Magic Circle</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.75</span><img class="slot-thumb" src="../assets/thumbs/deus_ex_machina.webp" alt=""><div class="slot-body"><div class="slot-name">Deus Ex Machina</div><div class="slot-sub">Overmind + Available only in the 3rd combination</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div></div>
+        <div class="toggle-row"><div><div class="slot-name">Domain of Power</div><div class="slot-sub">Its extra slot stays closed after Deus Ex Machina</div></div><span class="switch on"><span></span></span></div>
+        <div class="actions"><button type="button" class="btn-soft">Copy Reddit table</button><button type="button" class="btn-soft">Share link</button></div>
+        <div class="list-row"><span>Saved builds</span><span class="muted">2 saved</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+        <div class="list-row"><span>Ultimates for this build</span><span class="muted">Stormbringer</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+      </div><nav class="tabbar"><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+    </div>
+  </section>
+  <section class="variant">
+    <h2>B · Ink &amp; Slate</h2><p>Monochrome, no gold: the accent is a misty silver.</p>
+    <div class="phones">
+      
+    <figure class="phone-wrap">
+      <figcaption>Combinator</figcaption>
+      <div class="phone theme-b">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="searchrow"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search combinations</span></div><button type="button" class="btn-soft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button></div>
+        <div class="chips"><span class="chip on">All</span><span class="chip">AoE</span><span class="chip">Nuke</span><span class="chip">Support</span></div>
+        <div class="count">63 combinations</div>
+        
+      <article class="card is-pinned">
+        <img class="thumb" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Empyrean Wrath</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Nuke <span class="sep">·</span> <span class="ult">Stormbringer ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Telekinetic Sword</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Aura Blade ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-spirit ico-s" aria-hidden="true"></span><span class="rname">Spirit</span><span class="rattr">Magic Blade</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-electric_shock ico-s" aria-hidden="true"></span><span class="rname">Electric Shock</span><span class="rattr">Chain Lightning</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/overmind.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Overmind</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Support</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-intelligence ico-s" aria-hidden="true"></span><span class="rname">Intelligence</span><span class="rattr">Max Level</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_circle ico-s" aria-hidden="true"></span><span class="rname">Magic Circle</span><span class="rattr">Great Magic Circle</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Snowflake Blossom</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Zero Nova ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-frost_nova ico-s" aria-hidden="true"></span><span class="rname">Frost Nova</span><span class="rattr">Ice Age</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-tsunami ico-s" aria-hidden="true"></span><span class="rname">Tsunami</span><span class="rattr">Pole</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/blaster.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Blaster</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_bolt ico-s" aria-hidden="true"></span><span class="rname">Magic Bolt</span><span class="rattr">Magic Arrow</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-flash_shock ico-s" aria-hidden="true"></span><span class="rname">Flash Shock</span><span class="rattr">Wipeout</span></div></div>
+        </div>
+      </article>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Combination sheet</figcaption>
+      <div class="phone theme-b">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="sheet-backdrop"></div>
+      <div class="sheet">
+        <button type="button" class="icon-btn sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="sheet-scroll">
+        <img class="hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="sheet-head">
+          <div class="eyebrow">Nuke · Lightning</div>
+          <h2 class="sheet-title">Empyrean Wrath</h2>
+          <div class="sheet-sub"><span class="ult">Stormbringer ult</span> needs <span class="link">Shaman</span></div>
+        </div>
+        <section class="block"><h4>Recipe</h4>
+          <div class="recipe big"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+          <div class="legend"><span class="dot main"></span>Main, scales with its artifacts <span class="dot mat"></span>Material, consumed</div>
+        </section>
+        <section class="block"><h4>Damage numbers</h4><div class="nrow"><span>Thunderstorm base damage</span><span class="nval ">15</span></div><div class="nrow"><span>Thunderstorm cooldown</span><span class="nval ">2 s</span></div><div class="nrow"><span>Fusion multiplier (card)</span><span class="nval ">×5</span></div><div class="nrow"><span>Fusion base damage</span><span class="nval hi">75</span></div><div class="nrow"><span>Stormbringer ultimate ×6</span><span class="nval hi">450</span></div></section>
+        <section class="block"><h4>Card text</h4><div class="cardtext"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p>Increase Thunderstorm Damage by 5X</p><p>Increase the number of Thunderstorms by 3X</p></div></section>
+        <div class="actions"><button type="button" class="btn-primary">Pin to build</button><button type="button" class="btn-soft">Find compatible</button></div></div>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Build Planner · Build</figcaption>
+      <div class="phone theme-b">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="seg"><span class="on">Build</span><span>Run</span><span>Gear</span></div>
+        <div class="row-between"><h2 class="screen-title">Your build</h2><span class="count">3 / 3 slots</span></div>
+        <div class="slots">
+          <div class="slot"><span class="slot-lv">Lv.25</span><img class="slot-thumb" src="../assets/thumbs/empyrean_wrath.webp" alt=""><div class="slot-body"><div class="slot-name">Empyrean Wrath</div><div class="slot-sub">Thunderstorm + Meteor</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.50</span><img class="slot-thumb" src="../assets/thumbs/overmind.webp" alt=""><div class="slot-body"><div class="slot-name">Overmind</div><div class="slot-sub">Intelligence + Magic Circle</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.75</span><img class="slot-thumb" src="../assets/thumbs/deus_ex_machina.webp" alt=""><div class="slot-body"><div class="slot-name">Deus Ex Machina</div><div class="slot-sub">Overmind + Available only in the 3rd combination</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div></div>
+        <div class="toggle-row"><div><div class="slot-name">Domain of Power</div><div class="slot-sub">Its extra slot stays closed after Deus Ex Machina</div></div><span class="switch on"><span></span></span></div>
+        <div class="actions"><button type="button" class="btn-soft">Copy Reddit table</button><button type="button" class="btn-soft">Share link</button></div>
+        <div class="list-row"><span>Saved builds</span><span class="muted">2 saved</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+        <div class="list-row"><span>Ultimates for this build</span><span class="muted">Stormbringer</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+      </div><nav class="tabbar"><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+    </div>
+  </section>
+  <section class="variant">
+    <h2>C · Umber &amp; Ash</h2><p>Warmer sketchbook tones with a warm sand accent.</p>
+    <div class="phones">
+      
+    <figure class="phone-wrap">
+      <figcaption>Combinator</figcaption>
+      <div class="phone theme-c">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="searchrow"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search combinations</span></div><button type="button" class="btn-soft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span></button></div>
+        <div class="chips"><span class="chip on">All</span><span class="chip">AoE</span><span class="chip">Nuke</span><span class="chip">Support</span></div>
+        <div class="count">63 combinations</div>
+        
+      <article class="card is-pinned">
+        <img class="thumb" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Empyrean Wrath</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Nuke <span class="sep">·</span> <span class="ult">Stormbringer ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Telekinetic Sword</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Aura Blade ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-spirit ico-s" aria-hidden="true"></span><span class="rname">Spirit</span><span class="rattr">Magic Blade</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-electric_shock ico-s" aria-hidden="true"></span><span class="rname">Electric Shock</span><span class="rattr">Chain Lightning</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/overmind.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Overmind</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Support</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-intelligence ico-s" aria-hidden="true"></span><span class="rname">Intelligence</span><span class="rattr">Max Level</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_circle ico-s" aria-hidden="true"></span><span class="rname">Magic Circle</span><span class="rattr">Great Magic Circle</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Snowflake Blossom</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Zero Nova ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-frost_nova ico-s" aria-hidden="true"></span><span class="rname">Frost Nova</span><span class="rattr">Ice Age</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-tsunami ico-s" aria-hidden="true"></span><span class="rname">Tsunami</span><span class="rattr">Pole</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/blaster.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Blaster</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_bolt ico-s" aria-hidden="true"></span><span class="rname">Magic Bolt</span><span class="rattr">Magic Arrow</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-flash_shock ico-s" aria-hidden="true"></span><span class="rname">Flash Shock</span><span class="rattr">Wipeout</span></div></div>
+        </div>
+      </article>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Combination sheet</figcaption>
+      <div class="phone theme-c">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="sheet-backdrop"></div>
+      <div class="sheet">
+        <button type="button" class="icon-btn sheet-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="sheet-scroll">
+        <img class="hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="sheet-head">
+          <div class="eyebrow">Nuke · Lightning</div>
+          <h2 class="sheet-title">Empyrean Wrath</h2>
+          <div class="sheet-sub"><span class="ult">Stormbringer ult</span> needs <span class="link">Shaman</span></div>
+        </div>
+        <section class="block"><h4>Recipe</h4>
+          <div class="recipe big"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+          <div class="legend"><span class="dot main"></span>Main, scales with its artifacts <span class="dot mat"></span>Material, consumed</div>
+        </section>
+        <section class="block"><h4>Damage numbers</h4><div class="nrow"><span>Thunderstorm base damage</span><span class="nval ">15</span></div><div class="nrow"><span>Thunderstorm cooldown</span><span class="nval ">2 s</span></div><div class="nrow"><span>Fusion multiplier (card)</span><span class="nval ">×5</span></div><div class="nrow"><span>Fusion base damage</span><span class="nval hi">75</span></div><div class="nrow"><span>Stormbringer ultimate ×6</span><span class="nval hi">450</span></div></section>
+        <section class="block"><h4>Card text</h4><div class="cardtext"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p>Increase Thunderstorm Damage by 5X</p><p>Increase the number of Thunderstorms by 3X</p></div></section>
+        <div class="actions"><button type="button" class="btn-primary">Pin to build</button><button type="button" class="btn-soft">Find compatible</button></div></div>
+      </div><nav class="tabbar"><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+      
+    <figure class="phone-wrap">
+      <figcaption>Build Planner · Build</figcaption>
+      <div class="phone theme-c">
+      <header class="appbar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <button type="button" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </header>
+      <div class="screen">
+        <div class="seg"><span class="on">Build</span><span>Run</span><span>Gear</span></div>
+        <div class="row-between"><h2 class="screen-title">Your build</h2><span class="count">3 / 3 slots</span></div>
+        <div class="slots">
+          <div class="slot"><span class="slot-lv">Lv.25</span><img class="slot-thumb" src="../assets/thumbs/empyrean_wrath.webp" alt=""><div class="slot-body"><div class="slot-name">Empyrean Wrath</div><div class="slot-sub">Thunderstorm + Meteor</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.50</span><img class="slot-thumb" src="../assets/thumbs/overmind.webp" alt=""><div class="slot-body"><div class="slot-name">Overmind</div><div class="slot-sub">Intelligence + Magic Circle</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+          <div class="slot"><span class="slot-lv">Lv.75</span><img class="slot-thumb" src="../assets/thumbs/deus_ex_machina.webp" alt=""><div class="slot-body"><div class="slot-name">Deus Ex Machina</div><div class="slot-sub">Overmind + Available only in the 3rd combination</div></div><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div></div>
+        <div class="toggle-row"><div><div class="slot-name">Domain of Power</div><div class="slot-sub">Its extra slot stays closed after Deus Ex Machina</div></div><span class="switch on"><span></span></span></div>
+        <div class="actions"><button type="button" class="btn-soft">Copy Reddit table</button><button type="button" class="btn-soft">Share link</button></div>
+        <div class="list-row"><span>Saved builds</span><span class="muted">2 saved</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+        <div class="list-row"><span>Ultimates for this build</span><span class="muted">Stormbringer</span><span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div>
+      </div><nav class="tabbar"><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".55"/><path d="M12 3.5l3.4 14.9L5.9 6.6l13.7 6.6H4.4l13.7-6.6-9.5 11.8z"/></svg><span>Combinator</span></span><span class="tab on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></span><span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/></svg><span>Codex</span></span></nav></div>
+    </figure>
+    </div>
+  </section>
+</main>
+<main id="desktop-view" hidden>
+  <div class="desk-toolbar"><span>Palette</span><button type="button" class="seg-btn on" data-theme="d">D</button><button type="button" class="seg-btn" data-theme="a">A</button><button type="button" class="seg-btn" data-theme="b">B</button><button type="button" class="seg-btn" data-theme="c">C</button></div>
+  <div class="desk-stage" id="desk-stage">
+    <div class="desk theme-d" id="desk-d">
+      <header class="d-deskbar">
+        <span class="d-wordmark">Magic Survival</span>
+        <nav class="d-desktabs"><span class="on">Combinator</span><span>Build Planner</span><span>Codex</span></nav>
+        <div class="d-search d-paper desk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search everything</span></div>
+      </header>
+      <div class="d-deskbody">
+        <aside class="d-side d-paper">
+          <div class="d-section">Magics</div><div class="d-select">Any magic</div><div class="d-select">Any magic</div>
+          <div class="d-section">Category</div><div class="d-chips col"><span class="on">All</span><span class="">AoE</span><span class="">Nuke</span><span class="">Support</span></div>
+          <div class="d-section">Element</div><div class="d-chips col"><span class="on">All</span><span class="">Fire</span><span class="">Ice</span><span class="">Lightning</span><span class="">Arcane</span></div>
+        </aside>
+        <main class="d-deskmain"><div class="d-grid four">
+        <article class="d-tile d-paper is-pinned">
+          <span class="d-ult" title="Ultimate: Stormbringer">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+          <h3 class="d-name">Empyrean Wrath</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Aura Blade">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+          <h3 class="d-name">Telekinetic Sword</h3>
+          <div class="d-recipe"><span class="d-main">Spirit</span> + <span class="d-mat">Electric Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/overmind.webp" alt="">
+          <h3 class="d-name">Overmind</h3>
+          <div class="d-recipe"><span class="d-main">Intelligence</span> + <span class="d-mat">Magic Circle</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Zero Nova">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+          <h3 class="d-name">Snowflake Blossom</h3>
+          <div class="d-recipe"><span class="d-main">Frost Nova</span> + <span class="d-mat">Tsunami</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/deus_ex_machina.webp" alt="">
+          <h3 class="d-name">Deus Ex Machina</h3>
+          <div class="d-recipe"><span class="d-rule">Overmind + 3rd slot only</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/blaster.webp" alt="">
+          <h3 class="d-name">Blaster</h3>
+          <div class="d-recipe"><span class="d-main">Magic Bolt</span> + <span class="d-mat">Flash Shock</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/astrape.webp" alt="">
+          <h3 class="d-name">Astrape</h3>
+          <div class="d-recipe"><span class="d-main">Thunderstorm</span> + <span class="d-mat">Meteor</span></div>
+        </article>
+        <article class="d-tile d-paper">
+          <span class="d-ult" title="Ultimate: Equilibrium">Ult</span>
+          <button type="button" class="d-star" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>
+          <img class="d-art" src="../assets/thumbs/avatar.webp" alt="">
+          <h3 class="d-name">Avatar</h3>
+          <div class="d-recipe"><span class="d-main">Magic Bolt</span> + <span class="d-mat">Spirit</span></div>
+        </article></div></main>
+        <aside class="d-deskdetail d-paper">
+        <img class="d-hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <h2 class="d-title">Empyrean Wrath</h2>
+        <div class="d-recipe d-long"><span class="d-main">Thunderstorm (Lightning Explosion)</span> + <span class="d-mat">Meteor (Meteor Shower)</span></div>
+        <hr class="d-rule-line">
+        <div class="d-text"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p class="d-buff">Increase Thunderstorm Damage by 5X</p><p class="d-buff">Increase the number of Thunderstorms by 3X</p></div>
+        <div class="d-section">Damage numbers</div>
+        <div class="d-numbers"><div class="d-nrow"><span>Thunderstorm base damage</span><span class="d-num">15</span></div><div class="d-nrow"><span>Thunderstorm cooldown</span><span class="d-num">2 s</span></div><div class="d-nrow"><span>Fusion multiplier</span><span class="d-num">×5</span></div><div class="d-nrow"><span>Fusion base damage</span><span class="d-num">75</span></div><div class="d-nrow"><span>Stormbringer ultimate ×6</span><span class="d-num">450</span></div></div>
+        <div class="d-ultline">Ultimate <span class="d-num">Stormbringer</span> needs the <span class="d-link">Shaman</span> class</div>
+        <div class="d-sheet-actions"><button type="button" class="d-star big is-on" aria-label="Pinned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="d-textbtn">Find compatible</button></div></aside>
+      </div>
+    </div>
+    <div class="desk theme-a" id="desk">
+      <header class="desk-bar">
+        <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" opacity=".55"/><path d="M12 2.5l4.12 18.06L4.57 6.08l16.69 8.03H2.74l16.69-8.03L7.88 20.56z"/></svg></span><span class="brand-text"><strong>Magic Survival</strong><span>Fusion Codex · v0.9941</span></span></div>
+        <nav class="desk-tabs"><span class="on">Combinator</span><span>Build Planner</span><span>Codex</span></nav>
+        <div class="search desk-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search everything</span><kbd>/</kbd></div>
+      </header>
+      <div class="desk-body">
+        <aside class="desk-side">
+          <h4>Magics</h4>
+          <div class="select">Any magic</div><div class="select">Any magic</div>
+          <h4>Category</h4><div class="chips wrap"><span class="chip on">All</span><span class="chip">AoE</span><span class="chip">Nuke</span><span class="chip">Support</span></div>
+          <h4>Element</h4><div class="chips wrap"><span class="chip on">All</span><span class="chip">Fire</span><span class="chip">Ice</span><span class="chip">Lightning</span><span class="chip">Arcane</span><span class="chip">Storm</span></div>
+          <h4>Scaling</h4><div class="checks"><span>Cooldown</span><span>Size</span><span>Duration</span><span>Projectiles</span></div>
+        </aside>
+        <main class="desk-main"><div class="count">63 combinations</div><div class="desk-grid">
+      <article class="card is-pinned">
+        <img class="thumb" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Empyrean Wrath</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Nuke <span class="sep">·</span> <span class="ult">Stormbringer ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/telekinetic_sword.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Telekinetic Sword</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Aura Blade ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-spirit ico-s" aria-hidden="true"></span><span class="rname">Spirit</span><span class="rattr">Magic Blade</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-electric_shock ico-s" aria-hidden="true"></span><span class="rname">Electric Shock</span><span class="rattr">Chain Lightning</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/overmind.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Overmind</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Support</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-intelligence ico-s" aria-hidden="true"></span><span class="rname">Intelligence</span><span class="rattr">Max Level</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_circle ico-s" aria-hidden="true"></span><span class="rname">Magic Circle</span><span class="rattr">Great Magic Circle</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/snowflake_blossom.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Snowflake Blossom</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE <span class="sep">·</span> <span class="ult">Zero Nova ult</span></div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-frost_nova ico-s" aria-hidden="true"></span><span class="rname">Frost Nova</span><span class="rattr">Ice Age</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-tsunami ico-s" aria-hidden="true"></span><span class="rname">Tsunami</span><span class="rattr">Pole</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/blaster.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Blaster</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">AoE</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-magic_bolt ico-s" aria-hidden="true"></span><span class="rname">Magic Bolt</span><span class="rattr">Magic Arrow</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-flash_shock ico-s" aria-hidden="true"></span><span class="rname">Flash Shock</span><span class="rattr">Wipeout</span></div></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="../assets/thumbs/astrape.webp" alt="">
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title">Astrape</h3><button type="button" class="pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div>
+          <div class="card-meta">Nuke</div>
+          <div class="recipe"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Judgment</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Asteroid</span></div></div>
+        </div>
+      </article></div></main>
+        <aside class="desk-detail">
+        <img class="hero" src="../assets/thumbs/empyrean_wrath.webp" alt="">
+        <div class="sheet-head">
+          <div class="eyebrow">Nuke · Lightning</div>
+          <h2 class="sheet-title">Empyrean Wrath</h2>
+          <div class="sheet-sub"><span class="ult">Stormbringer ult</span> needs <span class="link">Shaman</span></div>
+        </div>
+        <section class="block"><h4>Recipe</h4>
+          <div class="recipe big"><div class="rline main"><span class="dot"></span><span class="ico ico-magic ico-magic-thunderstorm ico-s" aria-hidden="true"></span><span class="rname">Thunderstorm</span><span class="rattr">Lightning Explosion</span></div><div class="rline mat"><span class="dot"></span><span class="ico ico-magic ico-magic-meteor ico-s" aria-hidden="true"></span><span class="rname">Meteor</span><span class="rattr">Meteor Shower</span></div></div>
+          <div class="legend"><span class="dot main"></span>Main, scales with its artifacts <span class="dot mat"></span>Material, consumed</div>
+        </section>
+        <section class="block"><h4>Damage numbers</h4><div class="nrow"><span>Thunderstorm base damage</span><span class="nval ">15</span></div><div class="nrow"><span>Thunderstorm cooldown</span><span class="nval ">2 s</span></div><div class="nrow"><span>Fusion multiplier (card)</span><span class="nval ">×5</span></div><div class="nrow"><span>Fusion base damage</span><span class="nval hi">75</span></div><div class="nrow"><span>Stormbringer ultimate ×6</span><span class="nval hi">450</span></div></section>
+        <section class="block"><h4>Card text</h4><div class="cardtext"><p>The Thunderstorm&#x27;s explosion covers a wider range but does not expand.</p><p>Increase Thunderstorm Damage by 5X</p><p>Increase the number of Thunderstorms by 3X</p></div></section>
+        <div class="actions"><button type="button" class="btn-primary">Pin to build</button><button type="button" class="btn-soft">Find compatible</button></div></aside>
+      </div>
+    </div></div>
+</main>
+</body>
+</html>

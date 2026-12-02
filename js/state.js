@@ -10,9 +10,9 @@ const STORAGE_KEYS = {
 };
 
 const CACHE_PREFIX = 'ms-codex-';
-const CURRENT_CACHE_NAME = 'ms-codex-v09941-v21';
+const CURRENT_CACHE_NAME = 'ms-codex-v09941-v22';
 // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
-const APP_SHELL_ASSET_COUNT = 39;
+const APP_SHELL_ASSET_COUNT = 38;
 
 // --- Build Planner Slot Rules ---
 const BASE_SLOT_LEVELS = [25, 50, 75];
@@ -27,6 +27,7 @@ const RARITY_ORDER = ['Normal', 'Rare', 'Epic', 'Special', 'Legendary'];
 
 // --- Minimalist Chalk-Ink SVG Icons with Explicit Dimensions (ZERO Emojis) ---
 const ICONS = {
+  star: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
   arrowUp: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   arrowDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
   heptagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5" stroke-width="1.2" opacity="0.6"/><path d="M 12 2.5 L 16.12 20.56 L 4.57 6.08 L 21.26 14.11 L 2.74 14.11 L 19.43 6.08 L 7.88 20.56 Z"/></svg>',

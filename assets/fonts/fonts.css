@@ -1,6 +1,6 @@
 /* Local fonts (latin subset, woff2) so the app looks the same offline and without access to Google Fonts.
-   Inter and JetBrains Mono are variable fonts: one file covers every weight the app uses.
-   All three families are licensed under the SIL Open Font License 1.1, see LICENSE.md in this folder. */
+   Inter (variable, 400-700) for all UI text; Patrick Hand for the handwritten titles of Design D.
+   Both families are licensed under the SIL Open Font License 1.1, see LICENSE.md in this folder. */
 
 @font-face {
   font-family: 'Inter';
@@ -11,41 +11,9 @@
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('./jetbrains-mono-latin-var.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Philosopher';
+  font-family: 'Patrick Hand';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./philosopher-latin-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Philosopher';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./philosopher-latin-700.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Philosopher';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./philosopher-latin-400-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Philosopher';
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./philosopher-latin-700-italic.woff2') format('woff2');
+  src: url('./patrick-hand-latin-400.woff2') format('woff2');
 }

@@ -262,3 +262,29 @@ def test_saved_build_keeps_class_and_subject(app):
     a.click('[data-build-load="0"]')
     assert a.page.locator("#run-class-select").input_value() == "shaman"
     assert a.page.locator("#ultimate-check-list .ult-check.ready").count() == 1
+
+
+# --- Design D, phase 1 (v22) ---
+
+def test_pinned_combinations_stay_in_the_grid(app):
+    a = app(DEM_BUILD)
+    assert a.page.locator(".combo-card").count() == 63
+    assert a.page.locator(".combo-card .btn-pin.pinned").count() == 3
+    assert a.page.locator("#nav-planner-badge").inner_text() == "3/3"
+
+
+def test_filters_badge_counts_magic_selects(app):
+    a = app()
+    a.click("#btn-filters-toggle")
+    a.page.select_option("#select-magic-1", "thunderstorm")
+    a.page.wait_for_timeout(200)
+    assert a.page.locator("#filter-count-badge").inner_text() == "1"
+    assert all("Thunderstorm" in t for t in a.page.locator(".combo-card .card-recipe").all_inner_texts())
+
+
+def test_six_tiles_fit_on_a_phone(app):
+    a = app(width=360, height=760)
+    fit = a.js("""() => { const nav = document.querySelector('.bottom-nav').getBoundingClientRect();
+      return [...document.querySelectorAll('.combo-card')].map(x => x.getBoundingClientRect())
+        .filter(r => r.top >= 0 && r.bottom <= nav.top).length; }""")
+    assert fit >= 6, fit

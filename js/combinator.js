@@ -1,4 +1,4 @@
-// Magic Survival — Fusion Codex (v0.9941): Dock, tabs, Smart Combinator controls, filters, search, combination cards, Your Build strip.
+// Magic Survival — Fusion Codex (v0.9941): Planner tab badge, tabs, Combinator search and filters, combination tiles.
 
 import { BASE_SLOT_LEVELS, ICONS, escapeHtml, showToast, state } from './state.js';
 import { comboMagicIds, doesComboConflictWithPinned, getCategoryLabel, getConflictsInPinned, getMagicName, getMaxSlots, getShortSlotLabel, getUltimate, iconHtml, isBonusSlot, isMaterialKept, isPassiveMain, isRequiredPair, isRuleCombo, ordinal, togglePin } from './build.js';
@@ -275,10 +275,18 @@ function renderFiltersDrawer() {
   rolesGrid.querySelectorAll('[data-drawer-func]').forEach(btn => btn.addEventListener('click', () => handleFuncClick(btn)));
   scalingGrid.querySelectorAll('[data-drawer-func]').forEach(btn => btn.addEventListener('click', () => handleFuncClick(btn)));
 
-  // Update active filters badge & styling on the toggle button
+  updateFilterBadge();
+}
+
+// Filters-button badge: everything set inside the drawer (Magic 1 / Magic 2 live there in Design D)
+function updateFilterBadge() {
+  const badgeEl = document.getElementById('filter-count-badge');
+  const toggleBtn = document.getElementById('btn-filters-toggle');
   let activeFilterCount = state.filters.functional.size;
   if (state.filters.element !== 'all') activeFilterCount += 1;
   if (state.filters.hideConflicts) activeFilterCount += 1;
+  if (state.filters.slot1) activeFilterCount += 1;
+  if (state.filters.slot2) activeFilterCount += 1;
 
   if (badgeEl) {
     badgeEl.textContent = activeFilterCount;
@@ -405,6 +413,7 @@ function renderCombinations() {
   const partnerBar = document.getElementById('partner-filter-bar');
   const clearBtn = document.getElementById('btn-clear-active-filters');
   if (!listEl) return;
+  updateFilterBadge();
 
   // Check if any filter is active to show quick "Clear Filters"
   const hasActiveFilters = Boolean(
@@ -434,27 +443,13 @@ function renderCombinations() {
     }
   }
 
-  renderPinnedStrip();
-
-  // Pinned fusions live in the "Your Build" strip above the list, so the list shows the rest.
-  const allMatches = getFilteredCombinations();
-  const filtered = allMatches.filter(c => !state.pinned.includes(c.id));
+  // Design D: pinned combinations stay in the grid with a yellow star; the Planner tab badge shows the count.
+  const filtered = getFilteredCombinations();
   if (countEl) {
-    countEl.textContent = `${filtered.length} Combinations${state.pinned.length > 0 ? ` · ${state.pinned.length} pinned above` : ''}`;
+    countEl.textContent = `${filtered.length} combination${filtered.length === 1 ? '' : 's'}`;
   }
 
   if (filtered.length === 0) {
-    // Every match is already pinned: point to the "Your Build" strip instead of a false "no match" message.
-    if (allMatches.length > 0) {
-      listEl.innerHTML = `
-        <div class="empty-results">
-          <p>${allMatches.length === 1 ? `<strong>${escapeHtml(allMatches[0].name)}</strong> matches these filters and is` : `All ${allMatches.length} matching combinations are`} pinned in <strong>Your Build</strong> above.</p>
-          <button type="button" class="btn-action primary btn-centered" id="btn-empty-reset">Reset All Filters</button>
-        </div>
-      `;
-      document.getElementById('btn-empty-reset')?.addEventListener('click', () => resetAllFilters());
-      return;
-    }
     if (state.filters.slot1 && state.filters.slot2) {
       const m1 = state.magicMap.get(state.filters.slot1);
       const m2 = state.magicMap.get(state.filters.slot2);
@@ -514,47 +509,20 @@ function renderCombinations() {
     const isConflict = doesComboConflictWithPinned(combo);
     const mainName = getMagicName(combo.main.magic_id);
     const matName = getMagicName(combo.material.magic_id);
-
-    const catClass = combo.category.toLowerCase();
-    const catLabel = getCategoryLabel(combo.category);
-    const kept = isMaterialKept(combo);
+    const ult = getUltimate(combo.id);
+    // In-game colour code: green main, pink material (green when the passive is kept), purple for the DEM rule
+    const recipe = isRuleCombo(combo)
+      ? `<span class="rc-rule">${escapeHtml(mainName)} + ${escapeHtml(ordinal(combo.recipe.slot))} slot only</span>`
+      : `<span class="rc-main">${escapeHtml(mainName)}</span> + <span class="${isMaterialKept(combo) ? 'rc-main' : 'rc-mat'}">${escapeHtml(matName)}</span>`;
 
     return `
-      <div class="combo-card cat-${escapeHtml(catClass)} ${isPinned ? 'is-pinned' : ''} ${isConflict ? 'has-conflict' : ''}" data-id="${escapeHtml(combo.id)}">
-        <div class="card-thumb-wrapper">
-          <img class="card-thumb" src="./assets/thumbs/${escapeHtml(combo.id)}.webp" alt="" loading="lazy" draggable="false" />
-        </div>
-        <div class="card-content">
-          <div class="card-header-line">
-            <span class="card-title">${escapeHtml(combo.name)}</span>
-            <button type="button" class="btn-pin ${isPinned ? 'pinned' : ''}" data-pin-id="${escapeHtml(combo.id)}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${escapeHtml(combo.name)}" title="${isPinned ? 'Unpin from build' : 'Pin to build'}">
-              ${ICONS.pin}
-            </button>
-          </div>
-          <div class="card-meta">
-            <span class="cat-tag ${catClass}">${catLabel}</span>
-            ${getUltimate(combo.id) ? `<span class="ult-tag" title="Ultimate">Ult · ${escapeHtml(getUltimate(combo.id).ultimate)}</span>` : ''}
-            ${isConflict ? '<span class="conflict-tag">Shares a magic with your build</span>' : ''}
-          </div>
-          <div class="card-recipe">
-            <div class="recipe-line main" title="${isRuleCombo(combo) ? 'Required combination (must already be in your build)' : isPassiveMain(combo) ? 'Main Magic (Passive · build-wide, no spell-specific artifacts)' : 'Main Magic (Scales with artifacts)'}">
-              ${iconHtml('magic', combo.main.magic_id, 'ico-recipe')}
-              <span class="recipe-magic">${escapeHtml(mainName)}</span>
-              <span class="recipe-attr">${escapeHtml(combo.main.attribute)}</span>
-            </div>
-            ${isRuleCombo(combo) ? `
-            <div class="recipe-line rule" title="Slot rule">
-              <span class="recipe-plus">+</span>
-              <span class="recipe-attr">${escapeHtml(combo.material.attribute)}</span>
-            </div>` : `
-            <div class="recipe-line ${kept ? 'main kept' : 'material'}" title="${kept ? 'Passive Magic (Kept, not consumed)' : 'Material Magic (Consumed)'}">
-              <span class="recipe-plus">+</span>
-              ${iconHtml('magic', combo.material.magic_id, 'ico-recipe')}
-              <span class="recipe-magic">${escapeHtml(matName)}</span>
-              <span class="recipe-attr">${escapeHtml(combo.material.attribute)}</span>
-            </div>`}
-          </div>
-        </div>
+      <div class="combo-card cat-${escapeHtml(combo.category.toLowerCase())} ${isPinned ? 'is-pinned' : ''} ${isConflict ? 'has-conflict' : ''}" data-id="${escapeHtml(combo.id)}">
+        ${ult ? `<span class="tile-ult" title="Ultimate: ${escapeHtml(ult.ultimate)}">Ult</span>` : ''}
+        <button type="button" class="btn-pin ${isPinned ? 'pinned' : ''}" data-pin-id="${escapeHtml(combo.id)}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${escapeHtml(combo.name)}" title="${isPinned ? 'Unpin from build' : 'Pin to build'}">${ICONS.star}</button>
+        <img class="card-thumb" src="./assets/thumbs/${escapeHtml(combo.id)}.webp" alt="" loading="lazy" draggable="false" />
+        <span class="card-title">${escapeHtml(combo.name)}</span>
+        <span class="card-recipe">${recipe}</span>
+        ${isConflict ? '<span class="conflict-tag">Shares a magic with your build</span>' : ''}
       </div>
     `;
   }).join('');
@@ -570,56 +538,6 @@ function renderCombinations() {
       openInspectorModal(card.dataset.id);
     });
   });
-}
-
-// --- "Your Build" strip: pinned fusions stay on top of the Combinator so they are easy to remove ---
-function renderPinnedStrip() {
-  const strip = document.getElementById('pinned-strip');
-  if (!strip) return;
-  const pinned = state.pinned.map(id => state.comboMap.get(id)).filter(Boolean);
-  strip.classList.toggle('hidden', pinned.length === 0);
-  if (pinned.length === 0) {
-    strip.innerHTML = '';
-    return;
-  }
-  const conflictMagics = new Set(getConflictsInPinned().map(c => c.magicId));
-
-  strip.innerHTML = `
-    <div class="pinned-strip-head">
-      <span class="pinned-strip-title">${ICONS.pin}<span>Your Build</span></span>
-      <span class="pinned-strip-count">${pinned.length}/${getMaxSlots()}</span>
-      <button type="button" class="pinned-open-planner" id="btn-open-planner">Planner</button>
-    </div>
-    <div class="pinned-list">
-      ${pinned.map((c, i) => {
-        const conflict = conflictMagics.has(c.main.magic_id) || conflictMagics.has(c.material.magic_id);
-        return `
-          <div class="pinned-row ${conflict ? 'has-conflict' : ''}" data-id="${escapeHtml(c.id)}">
-            <span class="pinned-slot ${isBonusSlot(i) ? 'bonus' : ''}">${escapeHtml(getShortSlotLabel(i))}</span>
-            <img class="pinned-thumb" src="./assets/thumbs/${escapeHtml(c.id)}.webp" alt="" draggable="false" />
-            <div class="pinned-info">
-              <span class="pinned-name">${escapeHtml(c.name)}</span>
-              <span class="pinned-recipe">${iconHtml('magic', c.main.magic_id, 'ico-sm')}<span class="recipe-text-main">${escapeHtml(getMagicName(c.main.magic_id))}</span> + ${isRuleCombo(c) ? `<span class="recipe-text-rule">${escapeHtml(ordinal(c.recipe.slot))} slot only</span>` : `${iconHtml('magic', c.material.magic_id, 'ico-sm')}<span class="${isMaterialKept(c) ? 'recipe-text-main' : 'recipe-text-mat'}">${escapeHtml(getMagicName(c.material.magic_id))}</span>`}</span>
-            </div>
-            <button type="button" class="btn-unpin" data-unpin-id="${escapeHtml(c.id)}" aria-label="Remove ${escapeHtml(c.name)}" title="Remove from build">${ICONS.close}</button>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
-
-  strip.querySelectorAll('.pinned-row').forEach(row => {
-    row.addEventListener('click', (e) => {
-      const unpin = e.target.closest('.btn-unpin');
-      if (unpin) {
-        e.stopPropagation();
-        togglePin(unpin.dataset.unpinId);
-        return;
-      }
-      openInspectorModal(row.dataset.id);
-    });
-  });
-  document.getElementById('btn-open-planner')?.addEventListener('click', () => switchTab('planner'));
 }
 
 // --- Reset All Filters ---

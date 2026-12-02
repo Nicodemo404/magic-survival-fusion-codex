@@ -1,6 +1,6 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v21';
+const CACHE_NAME = 'ms-codex-v09941-v22';
 
 const APP_SHELL = [
   './',
@@ -28,11 +28,10 @@ const APP_SHELL = [
   './assets/icons/icons.css',
   './assets/fonts/fonts.css',
   './assets/fonts/inter-latin-var.woff2',
-  './assets/fonts/jetbrains-mono-latin-var.woff2',
-  './assets/fonts/philosopher-latin-400.woff2',
-  './assets/fonts/philosopher-latin-700.woff2',
-  './assets/fonts/philosopher-latin-400-italic.woff2',
-  './assets/fonts/philosopher-latin-700-italic.woff2',
+  './assets/fonts/patrick-hand-latin-400.woff2',
+  './assets/ui/chalk-lg.svg',
+  './assets/ui/chalk-sm.svg',
+  './assets/ui/chalk-top.svg',
   './assets/icons/magic.webp',
   './assets/icons/artifact.webp',
   './assets/icons/synergy.webp',

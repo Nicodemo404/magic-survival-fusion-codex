@@ -1,20 +1,20 @@
 # Fonts
 
-Latin-subset woff2 files downloaded from Google Fonts (fonts.gstatic.com) on 2026-11-29 and served locally.
+Latin-subset woff2 files downloaded from Google Fonts (fonts.gstatic.com) and served locally
+(Inter on 2026-11-29; Patrick Hand on 2026-11-30, chosen for Design D's handwritten titles).
+Philosopher and JetBrains Mono were used until v21 and were removed with Design D.
 
 | File | Family | Source project |
 |---|---|---|
 | `inter-latin-var.woff2` | Inter (variable, 400-700) | https://github.com/rsms/inter |
-| `jetbrains-mono-latin-var.woff2` | JetBrains Mono (variable, 500-700) | https://github.com/JetBrains/JetBrainsMono |
-| `philosopher-latin-400.woff2`, `-700`, `-400-italic`, `-700-italic` | Philosopher | https://fonts.google.com/specimen/Philosopher |
+| `patrick-hand-latin-400.woff2` | Patrick Hand | https://fonts.google.com/specimen/Patrick+Hand |
 
 Copyright notices:
 
 - Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
-- JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
-- Philosopher: Copyright the Philosopher Project Authors (designed by Jovanny Lemonad)
+- Patrick Hand: Copyright 2010-2012 Patrick Wagesreiter
 
-All three are licensed under the SIL Open Font License, Version 1.1, reproduced below.
+Both are licensed under the SIL Open Font License, Version 1.1, reproduced below.
 It is also available with a FAQ at: https://openfontlicense.org
 
 -----------------------------------------------------------
