@@ -389,8 +389,8 @@ function renderMagicIndex() {
             <div class="magic-trait">
               <div class="magic-trait-head"><span class="trait-lv">Lv.${t.level}</span><strong>${escapeHtml(t.name)}</strong></div>
               ${t.text ? `<div class="magic-trait-text">${escapeHtml(t.text)}</div>` : ''}
-              ${(t.buffs || []).map(b => `<div class="modal-buff-item">▲ ${escapeHtml(b)}</div>`).join('')}
-              ${(t.penalties || []).map(p => `<div class="modal-penalty-item">▼ ${escapeHtml(p)}</div>`).join('')}
+              ${(t.buffs || []).map(b => `<div class="modal-buff-item">${escapeHtml(b)}</div>`).join('')}
+              ${(t.penalties || []).map(p => `<div class="modal-penalty-item">${escapeHtml(p)}</div>`).join('')}
             </div>`).join('')}
           ${fusionsBtn}
         </div>

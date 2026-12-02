@@ -35,9 +35,6 @@ function openInspectorModal(comboId) {
     ? `<strong>Artifacts:</strong> Build-wide support fusion — <em>${escapeHtml(mainName)}</em> is a passive with no spell-specific artifacts, so this fusion doesn't scale with single-magic artifacts. <em>${escapeHtml(matName)}</em> ${matFate}.`
     : `<strong>Artifacts:</strong> Only <em>${escapeHtml(mainName)}</em> artifacts boost this fusion${mainArtifactsText}. <em>${escapeHtml(matName)}</em> ${matFate}.`;
   const comboNotes = getComboNotes(combo);
-  const comboNotesHtml = comboNotes.length > 0
-    ? `<div class="modal-notes-box">${comboNotes.map(n => `<div class="modal-note-item">${n}</div>`).join('')}</div>`
-    : '';
 
   const taxTags = (state.taxonomy && state.taxonomy.combination_tags) ? (state.taxonomy.combination_tags[combo.id] || {}) : {};
   const comboElements = (taxTags.elements || []).map(eid => {
@@ -51,77 +48,53 @@ function openInspectorModal(comboId) {
       return { id: fid, label: fObj ? fObj.label : fid };
     });
 
-  const tagsPillsHtml = [
-    ...comboElements.map(el => `<span class="modal-tag-pill element">${escapeHtml(el.label)}</span>`),
-    ...comboScalings.map(sc => `<span class="modal-tag-pill scaling">${escapeHtml(sc.label)}</span>`)
+  // Eyebrow: category, elements, scaling and the pinned slot as plain text (no coloured pills in Design D)
+  const eyebrow = [
+    escapeHtml(getCategoryLabel(combo.category)),
+    ...comboElements.map(el => escapeHtml(el.label)),
+    ...comboScalings.map(sc => escapeHtml(sc.label)),
+  ].join(' · ');
+  const pinnedNote = isPinned ? ` · <span class="sheet-pinned">pinned at ${escapeHtml(getSlotLabel(state.pinned.indexOf(combo.id)))}</span>` : '';
+
+  // Recipe line exactly like the in-game card: green main (trait) + pink material (trait); names open their sheets
+  const recipeHtml = isRuleCombo(combo)
+    ? renderRuleRecipeHtml(combo)
+    : `<div class="sheet-recipe">
+        ${detailLink(`magic:${combo.main.magic_id}`, `${escapeHtml(mainName)} (${escapeHtml(combo.main.attribute)})`, 'rc-main', combo.main.attribute)}
+        <span class="sheet-plus">+</span>
+        ${detailLink(`magic:${combo.material.magic_id}`, `${escapeHtml(matName)} (${escapeHtml(combo.material.attribute)})`, kept ? 'rc-main' : 'rc-mat', combo.material.attribute)}
+      </div>
+      <div class="sheet-recipe-note">${passiveMain ? 'Main is a passive: build-wide, no spell artifacts' : `Main Lv.${combo.main.level}, scales with its artifacts`} · ${kept ? `second magic Lv.${combo.material.level}, kept` : `material Lv.${combo.material.level}, consumed`}</div>`;
+
+  const cardText = [
+    ...(combo.mechanics || []).map(m => `<p>${highlightMechanicText(m)}</p>`),
+    ...(combo.buffs || []).map(b => `<p class="sheet-buff">${escapeHtml(b)}</p>`),
+    ...(combo.penalties || []).map(p => `<p class="sheet-pen">${escapeHtml(p)}</p>`),
   ].join('');
 
   content.innerHTML = `
-    <div class="modal-hero cat-${escapeHtml(combo.category.toLowerCase())}">
-      <img class="modal-hero-img" src="./assets/thumbs/${escapeHtml(combo.id)}.webp" alt="" draggable="false" />
-      <div class="modal-hero-info">
-        <div class="modal-badges-row">
-          <span class="cat-tag ${combo.category.toLowerCase()}">${escapeHtml(getCategoryLabel(combo.category))}</span>
-          ${isPinned ? `<span class="modal-pinned-tag">${ICONS.pin}<span>${escapeHtml(getSlotLabel(state.pinned.indexOf(combo.id)))}</span></span>` : ''}
-        </div>
-        <div class="modal-title">${escapeHtml(combo.name)}</div>
-        ${tagsPillsHtml ? `<div class="modal-tags-row">${tagsPillsHtml}</div>` : ''}
-      </div>
-    </div>
-
-    <button type="button" class="btn-view-card" id="btn-open-lightbox">
-      ${ICONS.zoom} <span>View In-Game Card</span>
-    </button>
-
-    ${isRuleCombo(combo) ? renderRuleRecipeHtml(combo) : ''}
-    <div class="modal-recipe-box${isRuleCombo(combo) ? ' hidden' : ''}">
-      <div class="modal-recipe-block main">
-        <div class="modal-recipe-tag">${passiveMain ? 'MAIN · PASSIVE (BUILD-WIDE)' : 'MAIN · ARTIFACT SCALED'}</div>
-        <div class="modal-recipe-val">${detailLink(`magic:${combo.main.magic_id}`, `${iconHtml('magic', combo.main.magic_id, 'ico-lg')}<span>${escapeHtml(mainName)} — ${escapeHtml(combo.main.attribute)} (Lv.${combo.main.level})</span>`, '', combo.main.attribute)}</div>
-      </div>
-      <div class="modal-recipe-block ${kept ? 'main kept' : 'material'}">
-        <div class="modal-recipe-tag">${kept ? 'SECOND MAGIC (PASSIVE · KEPT)' : 'MATERIAL · CONSUMED'}</div>
-        <div class="modal-recipe-val">${detailLink(`magic:${combo.material.magic_id}`, `${iconHtml('magic', combo.material.magic_id, 'ico-lg')}<span>${escapeHtml(matName)} — ${escapeHtml(combo.material.attribute)} (Lv.${combo.material.level})</span>`, '', combo.material.attribute)}</div>
-      </div>
-    </div>
-
-    ${renderComboNumbersHtml(combo)}
-
-    <div class="modal-mechanics-box">
-      <div class="modal-mechanics-title">In-Game Mechanics</div>
-      ${(combo.mechanics || []).map(m => `<div class="mechanics-text">• ${highlightMechanicText(m)}</div>`).join('')}
+    <div class="sheet-card">
+      <img class="sheet-art" src="./assets/thumbs/${escapeHtml(combo.id)}.webp" alt="" draggable="false" />
+      <div class="sheet-eyebrow">${eyebrow}${pinnedNote}</div>
+      <h2 class="modal-title">${escapeHtml(combo.name)}</h2>
+      ${recipeHtml}
+      <button type="button" class="sheet-textbtn" id="btn-open-lightbox">${ICONS.zoom}<span>View the in-game card</span></button>
+      <hr class="sheet-rule" />
+      <div class="sheet-cardtext">${cardText}</div>
     </div>
 
     ${renderHowItWorksHtml(combo)}
     ${renderSupportCalcHtml(combo)}
+    ${renderComboNumbersHtml(combo)}
 
-    ${combo.buffs && combo.buffs.length > 0 ? `
-      <div class="modal-buffs-box">
-        <div class="modal-section-tag buff">BUFF STATS:</div>
-        ${combo.buffs.map(b => `<div class="modal-buff-item">▲ ${escapeHtml(b)}</div>`).join('')}
-      </div>
-    ` : ''}
-
-    ${combo.penalties && combo.penalties.length > 0 ? `
-      <div class="modal-penalties-box">
-        <div class="modal-section-tag penalty">PENALTY STATS:</div>
-        ${combo.penalties.map(p => `<div class="modal-penalty-item">▼ ${escapeHtml(p)}</div>`).join('')}
-      </div>
-    ` : ''}
-
-    <div class="modal-scaling-note">
-      ${artifactNoteHtml}
+    <div class="sheet-notes">
+      <p>${artifactNoteHtml}</p>
+      ${comboNotes.map(n => `<p>${n}</p>`).join('')}
     </div>
 
-    ${comboNotesHtml}
-
-    <div class="modal-actions-grid">
-      <button type="button" class="btn-action" id="btn-modal-partner">
-        ${ICONS.heptagram} <span>Find Compatible</span>
-      </button>
-      <button type="button" class="btn-action ${isPinned ? 'primary' : ''}" id="btn-modal-pin">
-        ${ICONS.pin} <span>${isPinned ? 'Unpin Fusion' : 'Pin Fusion'}</span>
-      </button>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-star ${isPinned ? 'is-on' : ''}" id="btn-modal-pin" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${escapeHtml(combo.name)}" title="${isPinned ? 'Unpin from build' : 'Pin to build'}">${ICONS.star}<span>${isPinned ? 'Pinned' : 'Pin to build'}</span></button>
+      <button type="button" class="sheet-textbtn" id="btn-modal-partner">Find compatible combinations</button>
     </div>
   `;
   if (state.detailHistory.length) content.insertAdjacentHTML('afterbegin', detailBackHtml());
@@ -201,17 +174,10 @@ function renderHowItWorksHtml(combo) {
 
 function renderRuleRecipeHtml(combo) {
   const req = state.comboMap.get(combo.recipe.requires_combination_id);
+  const reqLink = req ? detailLink(`combo:${req.id}`, escapeHtml(req.name), 'rc-rule') : escapeHtml(combo.recipe.requires_combination_id);
   return `
-    <div class="modal-recipe-box">
-      <div class="modal-recipe-block main">
-        <div class="modal-recipe-tag">REQUIRES COMBINATION</div>
-        <div class="modal-recipe-val">${req ? detailLink(`combo:${req.id}`, `<img class="ico ico-lg ico-combo" src="./assets/thumbs/${escapeHtml(req.id)}.webp" alt="" draggable="false" /><span>${escapeHtml(req.name)} — in your build</span>`) : escapeHtml(combo.recipe.requires_combination_id)}</div>
-      </div>
-      <div class="modal-recipe-block material">
-        <div class="modal-recipe-tag">SLOT RULE</div>
-        <div class="modal-recipe-val"><span>Available only in the ${ordinal(combo.recipe.slot)} combination. No Magic Combination is possible after it.</span></div>
-      </div>
-    </div>`;
+    <div class="sheet-recipe">${reqLink}<span class="sheet-plus">+</span><span class="rc-rule">${escapeHtml(combo.material.attribute)}</span></div>
+    <div class="sheet-recipe-note">Needs ${req ? escapeHtml(req.name) : 'its combination'} in your build and the ${ordinal(combo.recipe.slot)} combination slot. No Magic Combination is possible after it.</div>`;
 }
 
 function renderComboNumbersHtml(combo) {
@@ -271,7 +237,7 @@ function renderComboNumbersHtml(combo) {
     const max = Math.max(...siblings.map(s => s.dmg));
     compareHtml = `
       <div class="num-compare">
-        <div class="num-compare-title">Same Main Magic · fusion base damage</div>
+        <div class="num-compare-title">Same Main Magic, fusion base damage</div>
         ${siblings.map(s => `
           <div class="num-bar-row ${s.c.id === combo.id ? 'current' : ''}">
             <span class="num-bar-name">${s.c.id === combo.id ? escapeHtml(s.c.name) : detailLink(`combo:${s.c.id}`, escapeHtml(s.c.name))}</span>
@@ -290,7 +256,7 @@ function renderComboNumbersHtml(combo) {
 
   return `
     <div class="modal-numbers-box">
-      <div class="modal-mechanics-title">Damage Numbers</div>
+      <div class="modal-mechanics-title">Damage numbers</div>
       ${rows.join('')}
       ${compareHtml}
       <div class="num-source">Encyclopedia base stats × card text (community method). Traits, artifacts, class and talents multiply on top.</div>

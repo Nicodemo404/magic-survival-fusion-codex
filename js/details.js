@@ -33,7 +33,7 @@ function detailHeadHtml(kind, iconId, kindLabel, title) {
 }
 
 function textLines(lines, cls = '') {
-  return (lines || []).map(t => `<div class="detail-text ${cls}">${cls === 'penalty' ? '▼' : '▲'} ${escapeHtml(t)}</div>`).join('');
+  return (lines || []).map(t => `<div class="detail-text ${cls}">${escapeHtml(t)}</div>`).join('');
 }
 
 function statSourcesFor(kind, id) {
@@ -77,7 +77,7 @@ function renderArtifactDetail(id) {
         <div class="detail-chip-row">${s.requires.map(r => state.artifactMap.get(r)).filter(Boolean).map(r => artifactChipHtml(r, r.id === id ? ' is-current' : '')).join('')}</div>
       </div>`).join(''))}
     ${detailSection('Boosts these magics', magics.length ? `<div class="detail-chip-row">${magics.map(mid => entityChipHtml('magic', mid, getMagicName(mid))).join('')}</div>` : '')}
-    ${boostsAll ? detailSection('Boosts', '<div class="detail-text">▲ Every Combination Magic</div>') : ''}
+    ${boostsAll ? detailSection('Boosts', '<div class="detail-text">Every Combination Magic</div>') : ''}
     ${detailSection('Starting artifact of', subjects.length ? `<div class="detail-chip-row">${subjects.map(s => entityChipHtml('subject', s.id, s.name)).join('')}</div>` : '')}
     ${statSourcesSectionHtml('artifact', a.id, a.name)}
   `;
@@ -105,8 +105,8 @@ function renderMagicDetail(id, trait = '') {
     <div class="magic-trait ${t.name === trait ? 'is-highlight' : ''}">
       <div class="magic-trait-head"><span class="trait-lv">Lv.${t.level}</span><strong>${escapeHtml(t.name)}</strong></div>
       ${t.text ? `<div class="magic-trait-text">${escapeHtml(t.text)}</div>` : ''}
-      ${(t.buffs || []).map(b => `<div class="modal-buff-item">▲ ${escapeHtml(b)}</div>`).join('')}
-      ${(t.penalties || []).map(p => `<div class="modal-penalty-item">▼ ${escapeHtml(p)}</div>`).join('')}
+      ${(t.buffs || []).map(b => `<div class="modal-buff-item">${escapeHtml(b)}</div>`).join('')}
+      ${(t.penalties || []).map(p => `<div class="modal-penalty-item">${escapeHtml(p)}</div>`).join('')}
     </div>`).join('');
   const arts = getMagicArtifacts(id);
   const mastery = getMasterySynergy(id);
@@ -160,7 +160,7 @@ function renderSubjectDetail(id) {
   const ults = ultimateTilesFor(u => u.required_subject_id === id);
   return `
     ${detailHeadHtml('subject', subjectIconId(s), 'Test Subject', s.name)}
-    ${detailSection('Bonus', `<div class="detail-text">▲ ${escapeHtml(s.bonus || getSubjectSummary(s))}</div>`)}
+    ${detailSection('Bonus', `<div class="detail-text">${escapeHtml(s.bonus || getSubjectSummary(s))}</div>`)}
     ${start ? detailSection('Starting artifact', `<div class="detail-chip-row">${artifactChipHtml(start)}</div>`) : ''}
     ${cls || s.magic_id ? detailSection('Related', `<div class="detail-chip-row">${cls ? entityChipHtml('class', cls.id, cls.name) : ''}${s.magic_id ? entityChipHtml('magic', s.magic_id, getMagicName(s.magic_id)) : ''}</div>`) : ''}
     ${detailSection('Ultimates that need this subject', ults ? `<div class="detail-combo-grid">${ults}</div>` : '')}

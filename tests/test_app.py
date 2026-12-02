@@ -288,3 +288,34 @@ def test_six_tiles_fit_on_a_phone(app):
       return [...document.querySelectorAll('.combo-card')].map(x => x.getBoundingClientRect())
         .filter(r => r.top >= 0 && r.bottom <= nav.top).length; }""")
     assert fit >= 6, fit
+
+
+# --- Design D, phase 3 (v23): sheets as in-game cards ---
+
+def test_sheet_recipe_opens_the_magic_at_its_trait(app):
+    a = app()
+    a.click('.combo-card[data-id="empyrean_wrath"] .card-title')
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Empyrean Wrath"
+    a.click("#modal-content .sheet-recipe .rc-main")
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Thunderstorm"
+    assert "Lightning Explosion" in a.page.locator("#modal-content .magic-trait.is-highlight").inner_text()
+    a.click("#modal-content .detail-back")
+    assert a.page.locator("#modal-content .modal-title").first.inner_text() == "Empyrean Wrath"
+
+
+def test_sheet_star_pins_the_combination(app):
+    a = app()
+    a.click('.combo-card[data-id="empyrean_wrath"] .card-title')
+    a.click("#btn-modal-pin")
+    assert a.page.locator("#btn-modal-pin.is-on").count() == 1
+    assert a.page.locator('.combo-card[data-id="empyrean_wrath"] .btn-pin.pinned').count() == 1
+
+
+def test_sheet_body_scrolls_inside_a_still_card(app):
+    a = app(width=360, height=760)
+    a.click('.combo-card[data-id="empyrean_wrath"] .card-title')
+    moved = a.js("""() => { const b = document.querySelector('#detail-modal .modal-body');
+      const d = document.querySelector('#detail-modal .modal-dialog'); const top = d.getBoundingClientRect().top;
+      b.scrollTop = 400; return [b.scrollTop > 0, d.getBoundingClientRect().top === top, d.scrollTop]; }""")
+    assert moved == [True, True, 0]
+    assert not re.search("[▲▼]", a.page.locator("#modal-content").inner_text())
