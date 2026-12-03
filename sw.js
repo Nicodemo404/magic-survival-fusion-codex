@@ -1,6 +1,7 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
-const CACHE_PREFIX = 'ms-codex-';
-const CACHE_NAME = 'ms-codex-v09941-v24';
+// 'ms-codex-v' matches only this app's caches (ms-codex-v09941-vN); the Persian copy on the same origin uses 'ms-codex-fa-'.
+const CACHE_PREFIX = 'ms-codex-v';
+const CACHE_NAME = 'ms-codex-v09941-v25';
 
 const APP_SHELL = [
   './',
@@ -194,7 +195,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if ((key.startsWith('ms-codex-') || key.startsWith('fusion-codex-')) && key !== CACHE_NAME) {
+          if ((key.startsWith(CACHE_PREFIX) || key.startsWith('fusion-codex-')) && key !== CACHE_NAME) {
             return caches.delete(key);
           }
         })

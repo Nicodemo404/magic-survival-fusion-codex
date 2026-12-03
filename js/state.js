@@ -10,8 +10,8 @@ const STORAGE_KEYS = {
   PLANNER_VIEW: 'ms_codex_v1_planner_view'
 };
 
-const CACHE_PREFIX = 'ms-codex-';
-const CURRENT_CACHE_NAME = 'ms-codex-v09941-v24';
+const CACHE_PREFIX = 'ms-codex-v'; // only this app's caches; the Persian copy on the same origin uses 'ms-codex-fa-'
+const CURRENT_CACHE_NAME = 'ms-codex-v09941-v25';
 // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
 const APP_SHELL_ASSET_COUNT = 38;
 
